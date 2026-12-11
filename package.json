@@ -155,7 +155,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^26.0.0",
+    "@ankhorage/contracts": "^28.5.0",
     "@ankhorage/project-detector": "^0.1.0",
     "@ankhorage/utility": "^1.4.0",
     "jsonc-parser": "^3.3.1",
