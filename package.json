@@ -167,10 +167,10 @@
     "@ankhorage/capability": "^0.2.1",
     "@ankhorage/devtools": "^2.18.8",
     "@ankhorage/paradox": "^0.1.26",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "@types/semver": "^7.8.0",
     "typescript": "~6.0.3"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }
