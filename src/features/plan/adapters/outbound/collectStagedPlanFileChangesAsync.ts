@@ -1,9 +1,7 @@
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { toPortablePath } from '@ankhorage/utility/node/path';
-import { isRecord } from '@ankhorage/utility/object';
 
 import type {
   ApmPlanBlocker,
@@ -11,6 +9,7 @@ import type {
   ApmPlanResolutionRequest,
 } from '../../../../types/plan.js';
 import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-staging.js';
+import { readOptionalTextAsync } from '../../utils/readOptionalTextAsync.js';
 
 /*** Collect exact staged manifest/lock changes while rejecting unreviewed manager mutations. */
 export async function collectStagedPlanFileChangesAsync(
@@ -71,16 +70,6 @@ function exactFileChange(
       : { beforeContent: file.beforeContent, beforeDigest: digest(file.beforeContent) }),
     ...(afterContent === undefined ? {} : { afterContent, afterDigest: digest(afterContent) }),
   };
-}
-
-/*** Read staged text while treating only absent output as a deleted or not-created file. */
-async function readOptionalTextAsync(filePath: string): Promise<string | undefined> {
-  try {
-    return await readFile(filePath, 'utf8');
-  } catch (error) {
-    if (isRecord(error) && error.code === 'ENOENT') return undefined;
-    throw error;
-  }
 }
 
 /*** Classify one exact file transition from original to staged content. */

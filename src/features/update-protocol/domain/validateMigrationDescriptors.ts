@@ -3,6 +3,7 @@ import { valid, validRange } from 'semver';
 import type { ApmUpdateDescriptor } from '../../../types/update-protocol.js';
 import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.js';
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
+import { findDuplicateIds } from '../utils/findDuplicateIds.js';
 
 /*** Validate local migration IDs, version edges, artifact roles, recovery and checksum history. */
 export function validateMigrationDescriptors(
@@ -22,8 +23,7 @@ function duplicateMigrationIds(
   descriptor: ApmUpdateDescriptor,
 ): readonly ApmUpdateProtocolBlocker[] {
   const ids = descriptor.migrations.map((migration) => migration.id);
-  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-  return duplicates.map((id) =>
+  return findDuplicateIds(ids).map((id) =>
     createProtocolBlocker({
       code: 'protocol.duplicate-migration-id',
       kind: 'migration',

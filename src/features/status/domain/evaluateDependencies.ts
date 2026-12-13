@@ -9,6 +9,9 @@ import type {
 } from '../../../types/status.js';
 import { buildDependencyPaths } from './buildDependencyPaths.js';
 import { evaluateDependencyFindings } from './evaluateDependencyFindings.js';
+import { findPackageAvailability } from './findPackageAvailability.js';
+
+const PACKAGE_INSTANCE = 'package instance';
 
 /*** Evaluate every lock instance and unresolved direct declaration for one install root. */
 export function evaluateDependencies(
@@ -30,7 +33,7 @@ export function evaluateDependencies(
     const packageId = globalPackageId(root.id, pkg.id);
     const declaration = declarationsByPackage.get(pkg.id);
     const installed = installedByPackage.get(pkg.id) ?? unknownInstallation(pkg.id);
-    const packageAvailability = findAvailability(packageId, pkg.name, availability);
+    const evidence = findPackageAvailability(packageId, pkg.name, availability, PACKAGE_INSTANCE);
     return {
       packageId,
       installRootId: root.id,
@@ -39,7 +42,7 @@ export function evaluateDependencies(
       ...(declaration === undefined ? {} : { declaration }),
       ...(pkg.version === undefined ? {} : { lockedVersion: pkg.version }),
       installed,
-      availability: packageAvailability,
+      availability: evidence,
       dependencyPaths: pathsByPackage.get(pkg.id) ?? [],
       findings: evaluateDependencyFindings({
         packageId,
@@ -47,7 +50,7 @@ export function evaluateDependencies(
         pkg,
         ...(declaration === undefined ? {} : { declaration }),
         installed,
-        availability: packageAvailability,
+        availability: evidence,
       }),
     };
   });
@@ -75,7 +78,12 @@ function unresolvedDeclaration(
   availabilityEvidence: ApmAvailabilityEvidence,
 ): ApmStatusDependency {
   const packageId = `decl:${root.id}:${declaration.ownerPath}:${declaration.name}`;
-  const availability = findAvailability(packageId, declaration.name, availabilityEvidence);
+  const availability = findPackageAvailability(
+    packageId,
+    declaration.name,
+    availabilityEvidence,
+    PACKAGE_INSTANCE,
+  );
   const findings: ApmStatusFinding[] = [
     {
       code: 'lock-stale',
@@ -98,22 +106,6 @@ function unresolvedDeclaration(
     dependencyPaths: [],
     findings,
   };
-}
-
-/*** Build unknown availability for a missing registry response rather than treating it as current. */
-function findAvailability(
-  packageId: string,
-  name: string,
-  availability: ApmAvailabilityEvidence,
-): ApmPackageAvailabilityEvidence {
-  return (
-    availability.packages.find((item) => item.packageId === packageId) ?? {
-      packageId,
-      name,
-      state: 'unknown',
-      reason: 'No availability evidence was returned for this package instance.',
-    }
-  );
 }
 
 /*** Provide explicit unknown installation evidence when an adapter omitted an instance. */

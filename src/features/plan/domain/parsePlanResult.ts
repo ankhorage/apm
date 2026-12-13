@@ -1,4 +1,6 @@
+import { isStringArray } from '@ankhorage/utility/array';
 import { isRecord } from '@ankhorage/utility/object';
+import { isOptionalString } from '@ankhorage/utility/string';
 
 import type {
   ApmPlanArtifactIdentity,
@@ -78,20 +80,20 @@ function isPackageSelection(value: unknown): boolean {
   const { target } = value;
   const selectorValid =
     typeof selector.name === 'string' &&
-    optionalString(selector.packageId) &&
-    optionalString(selector.installRootId) &&
-    optionalString(selector.ownerPath);
+    isOptionalString(selector.packageId) &&
+    isOptionalString(selector.installRootId) &&
+    isOptionalString(selector.ownerPath);
   if (!selectorValid) return false;
   if (target.kind === 'compatible') return true;
   if (target.kind === 'latest') {
-    return optionalBoolean(target.allowPrerelease) && optionalString(target.manifestRange);
+    return optionalBoolean(target.allowPrerelease) && isOptionalString(target.manifestRange);
   }
   return (
     target.kind === 'version' &&
     typeof target.version === 'string' &&
     optionalBoolean(target.allowPrerelease) &&
     optionalBoolean(target.allowDowngrade) &&
-    optionalString(target.manifestRange)
+    isOptionalString(target.manifestRange)
   );
 }
 
@@ -101,7 +103,7 @@ function isExecutor(value: unknown): boolean {
     isRecord(value) &&
     typeof value.apmVersion === 'string' &&
     (value.runtime === 'node' || value.runtime === 'browser' || value.runtime === 'other') &&
-    optionalString(value.runtimeVersion)
+    isOptionalString(value.runtimeVersion)
   );
 }
 
@@ -123,12 +125,12 @@ function isDependencyTarget(value: unknown): value is ApmPlanDependencyTarget {
     typeof value.packageId === 'string' &&
     typeof value.name === 'string' &&
     typeof value.direct === 'boolean' &&
-    optionalString(value.ownerPath) &&
+    isOptionalString(value.ownerPath) &&
     optionalDependencyKind(value.kind) &&
-    optionalString(value.currentRange) &&
-    optionalString(value.currentVersion) &&
+    isOptionalString(value.currentRange) &&
+    isOptionalString(value.currentVersion) &&
     typeof value.targetVersion === 'string' &&
-    optionalString(value.targetRange) &&
+    isOptionalString(value.targetRange) &&
     (value.source === 'compatible' || value.source === 'latest' || value.source === 'exact') &&
     typeof value.reason === 'string'
   );
@@ -140,10 +142,10 @@ function isFileChange(value: unknown): value is ApmPlanFileChange {
     isRecord(value) &&
     typeof value.path === 'string' &&
     (value.kind === 'create' || value.kind === 'update' || value.kind === 'delete') &&
-    optionalString(value.beforeDigest) &&
-    optionalString(value.afterDigest) &&
-    optionalString(value.beforeContent) &&
-    optionalString(value.afterContent)
+    isOptionalString(value.beforeDigest) &&
+    isOptionalString(value.afterDigest) &&
+    isOptionalString(value.beforeContent) &&
+    isOptionalString(value.afterContent)
   );
 }
 
@@ -153,10 +155,10 @@ function isArtifactIdentity(value: unknown): value is ApmPlanArtifactIdentity {
     isRecord(value) &&
     typeof value.id === 'string' &&
     typeof value.packageName === 'string' &&
-    optionalString(value.version) &&
+    isOptionalString(value.version) &&
     isArtifactSource(value.source) &&
-    optionalString(value.integrity) &&
-    optionalString(value.resolved)
+    isOptionalString(value.integrity) &&
+    isOptionalString(value.resolved)
   );
 }
 
@@ -166,12 +168,12 @@ function isResolvedPackage(value: unknown): value is ApmPlanResolvedPackage {
     isRecord(value) &&
     typeof value.id === 'string' &&
     typeof value.name === 'string' &&
-    optionalString(value.version) &&
+    isOptionalString(value.version) &&
     typeof value.direct === 'boolean' &&
     isArtifactSource(value.source) &&
-    optionalString(value.integrity) &&
+    isOptionalString(value.integrity) &&
     isStringArray(value.dependencies) &&
-    optionalString(value.peerContext)
+    isOptionalString(value.peerContext)
   );
 }
 
@@ -182,11 +184,11 @@ function isPlanBlocker(value: unknown): value is ApmPlanBlocker {
     typeof value.code === 'string' &&
     isRecord(value.scope) &&
     isPlanBlockerScopeKind(value.scope.kind) &&
-    optionalString(value.scope.id) &&
-    optionalString(value.scope.path) &&
+    isOptionalString(value.scope.id) &&
+    isOptionalString(value.scope.path) &&
     isStringArray(value.evidence) &&
     typeof value.reason === 'string' &&
-    optionalString(value.nextAction)
+    isOptionalString(value.nextAction)
   );
 }
 
@@ -198,7 +200,7 @@ function isStatusFinding(value: unknown): value is ApmStatusFinding {
     isStatusScope(value.scope) &&
     isStringArray(value.evidence) &&
     typeof value.reason === 'string' &&
-    optionalString(value.nextAction)
+    isOptionalString(value.nextAction)
   );
 }
 
@@ -211,7 +213,7 @@ function isStatusDiagnostic(value: unknown): value is ApmStatusDiagnostic {
     isStatusScope(value.scope) &&
     isStringArray(value.evidence) &&
     typeof value.reason === 'string' &&
-    optionalString(value.nextAction)
+    isOptionalString(value.nextAction)
   );
 }
 
@@ -226,8 +228,8 @@ function isStatusScope(value: unknown): boolean {
       value.kind === 'projection' ||
       value.kind === 'migration' ||
       value.kind === 'host') &&
-    optionalString(value.id) &&
-    optionalString(value.path)
+    isOptionalString(value.id) &&
+    isOptionalString(value.path)
   );
 }
 
@@ -282,16 +284,6 @@ function isArrayOf<T>(
   predicate: (entry: unknown) => entry is T,
 ): value is readonly T[] {
   return Array.isArray(value) && value.every(predicate);
-}
-
-/*** Validate string arrays without accepting mixed serialized data. */
-function isStringArray(value: unknown): value is readonly string[] {
-  return Array.isArray(value) && value.every((entry) => typeof entry === 'string');
-}
-
-/*** Validate exact-optional strings. */
-function optionalString(value: unknown): boolean {
-  return value === undefined || typeof value === 'string';
 }
 
 /*** Validate exact-optional booleans. */

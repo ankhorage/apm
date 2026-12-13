@@ -11,6 +11,9 @@ import type {
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
 import { parseBunPackagePath } from '../../domain/parseBunPackagePath.js';
+import { resolveBunPackageId } from '../../domain/resolveBunPackageId.js';
+import { optionalPackageId } from '../../utils/optionalPackageId.js';
+import { readStringEntries } from '../../utils/readStringEntries.js';
 import { isBunPackageOptionalOnCurrentHost } from './isBunPackageOptionalOnCurrentHost.js';
 import { readBunDirectResolutions } from './readBunDirectResolutions.js';
 import { resolveBunRequiredPackageIds } from './resolveBunRequiredPackageIds.js';
@@ -152,12 +155,12 @@ function readBunPackage(
   const metadata = isRecord(value[1]) ? value[1] : isRecord(value[2]) ? value[2] : {};
   const requiredDependencies = dependencyEdges(
     names,
-    readStringMap(metadata.dependencies),
+    readStringEntries(metadata.dependencies),
     packages,
   );
   const optionalDependencies = dependencyEdges(
     names,
-    readStringMap(metadata.optionalDependencies),
+    readStringEntries(metadata.optionalDependencies),
     packages,
   );
   return {
@@ -186,22 +189,8 @@ function dependencyEdges(
   return entries.map(([name, requested]) => ({
     name,
     requested,
-    ...optionalId(resolveBunPackageId(from, name, packages)),
+    ...optionalPackageId(resolveBunPackageId(from, name, packages)),
   }));
-}
-
-/*** Follow the nearest Bun placement, preserving nested/scoped instances instead of selecting by name. */
-function resolveBunPackageId(
-  from: readonly string[],
-  name: string,
-  packages: Readonly<Record<string, unknown>>,
-): string | undefined {
-  if (parseBunPackagePath(name)?.length !== 1) return undefined;
-  const candidates = Array.from({ length: from.length + 1 }, (_, index) =>
-    [...from.slice(0, from.length - index), name].join('/'),
-  );
-  const selected = candidates.find((candidate) => Object.hasOwn(packages, candidate));
-  return selected === undefined ? undefined : `bun:${selected}`;
 }
 
 /*** Parse Bun's package locator while retaining peer-variant data when present. */
@@ -235,19 +224,6 @@ function bunSource(value: string): ApmLockedPackageEvidence['source'] {
     return 'file';
   if (value.startsWith('git+') || value.startsWith('github:')) return 'git';
   return 'registry';
-}
-
-/*** Read string-valued dependency metadata from a Bun lock tuple. */
-function readStringMap(value: unknown): readonly [string, string][] {
-  if (!isRecord(value)) return [];
-  return Object.entries(value).flatMap(([name, entryValue]) =>
-    typeof entryValue === 'string' ? [[name, entryValue] as [string, string]] : [],
-  );
-}
-
-/*** Avoid adding undefined packageId properties under exact optional property semantics. */
-function optionalId(packageId: string | undefined): object {
-  return packageId === undefined ? {} : { packageId };
 }
 
 /*** Return missing/binary/malformed Bun lock evidence without invoking Bun. */

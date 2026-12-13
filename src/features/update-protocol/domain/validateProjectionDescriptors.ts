@@ -1,6 +1,7 @@
 import type { ApmProjectScope, ApmUpdateDescriptor } from '../../../types/update-protocol.js';
 import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.js';
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
+import { findDuplicateIds } from '../utils/findDuplicateIds.js';
 
 /*** Validate projection identities, extension requirements and static ownership conflicts. */
 export function validateProjectionDescriptors(
@@ -25,8 +26,7 @@ function duplicateProjectionIds(
   descriptor: ApmUpdateDescriptor,
 ): readonly ApmUpdateProtocolBlocker[] {
   const ids = descriptor.projections.map((projection) => projection.id);
-  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-  return duplicates.map((id) =>
+  return findDuplicateIds(ids).map((id) =>
     createProtocolBlocker({
       code: 'protocol.duplicate-projection-id',
       kind: 'projection',

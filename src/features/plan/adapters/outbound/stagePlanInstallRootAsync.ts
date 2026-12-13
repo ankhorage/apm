@@ -1,12 +1,12 @@
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { resolvePathWithinRoot, toPortablePath } from '@ankhorage/utility/node/path';
-import { isRecord } from '@ankhorage/utility/object';
 
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-staging.js';
+import { readOptionalTextAsync } from '../../utils/readOptionalTextAsync.js';
 
 const CONFIG_FILES = [
   '.npmrc',
@@ -94,16 +94,6 @@ async function stageOptionalFileAsync(
 async function writeStagedTextAsync(filePath: string, content: string): Promise<void> {
   await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, content, 'utf8');
-}
-
-/*** Read UTF-8 text while treating only ENOENT as intentionally absent input evidence. */
-async function readOptionalTextAsync(filePath: string): Promise<string | undefined> {
-  try {
-    return await readFile(filePath, 'utf8');
-  } catch (error) {
-    if (isRecord(error) && error.code === 'ENOENT') return undefined;
-    throw error;
-  }
 }
 
 /*** Convert absolute or relative evidence paths to a safe portable descendant path. */
