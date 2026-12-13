@@ -5,93 +5,93 @@ import type {
 } from './update-protocol.js';
 
 export type ApmUpdateProtocolBlockerCode =
-  | 'protocol.invalid-package-metadata'
-  | 'protocol.invalid-descriptor-path'
-  | 'protocol.invalid-descriptor'
-  | 'protocol.invalid-extension-export'
-  | 'protocol.invalid-project-scope'
-  | 'protocol.unsupported-version'
-  | 'protocol.unsupported-schema'
-  | 'protocol.owner-mismatch'
-  | 'protocol.invalid-version-range'
-  | 'protocol.history-overlap'
-  | 'protocol.history-ambiguous'
-  | 'protocol.history-unsupported'
+  | 'protocol.artifact-integrity-required'
   | 'protocol.downgrade-unsupported'
   | 'protocol.duplicate-migration-id'
   | 'protocol.duplicate-projection-id'
-  | 'protocol.migration-checksum-changed'
-  | 'protocol.migration-history-checksum-mismatch'
-  | 'protocol.migration-prerequisite-missing'
-  | 'protocol.migration-prerequisite-cycle'
-  | 'protocol.migration-path-missing'
-  | 'protocol.migration-path-ambiguous'
+  | 'protocol.extension-binding-mismatch'
+  | 'protocol.extension-required'
+  | 'protocol.extension-result-invalid'
+  | 'protocol.history-ambiguous'
+  | 'protocol.history-overlap'
+  | 'protocol.history-unsupported'
   | 'protocol.intermediate-version-required'
   | 'protocol.intermediate-version-unexpected'
-  | 'protocol.reversible-migration-missing-reverse'
+  | 'protocol.invalid-descriptor'
+  | 'protocol.invalid-descriptor-path'
+  | 'protocol.invalid-extension-export'
+  | 'protocol.invalid-package-metadata'
+  | 'protocol.invalid-project-scope'
+  | 'protocol.invalid-version-range'
+  | 'protocol.migration-checksum-changed'
+  | 'protocol.migration-history-checksum-mismatch'
+  | 'protocol.migration-path-ambiguous'
+  | 'protocol.migration-path-missing'
+  | 'protocol.migration-prerequisite-cycle'
+  | 'protocol.migration-prerequisite-missing'
+  | 'protocol.ota-evidence-required'
+  | 'protocol.owner-mismatch'
   | 'protocol.projection-ownership-conflict'
-  | 'protocol.extension-required'
-  | 'protocol.extension-binding-mismatch'
-  | 'protocol.extension-result-invalid'
-  | 'protocol.artifact-integrity-required'
-  | 'protocol.ota-evidence-required';
+  | 'protocol.reversible-migration-missing-reverse'
+  | 'protocol.unsupported-schema'
+  | 'protocol.unsupported-version';
 
 export interface ApmUpdateProtocolBlocker {
   readonly code: ApmUpdateProtocolBlockerCode;
-  readonly scope: {
-    readonly kind:
-      | 'package-metadata'
-      | 'descriptor'
-      | 'history'
-      | 'migration'
-      | 'projection'
-      | 'extension'
-      | 'effect';
-    readonly id?: string;
-  };
   readonly evidence: readonly string[];
   readonly reason: string;
+  readonly scope: {
+    readonly kind:
+      | 'descriptor'
+      | 'effect'
+      | 'extension'
+      | 'history'
+      | 'migration'
+      | 'package-metadata'
+      | 'projection';
+    readonly id?: string;
+  };
   readonly nextAction?: string;
 }
 
 export interface ApmPackageUpdateMetadataValidationResult {
+  readonly blockers: readonly ApmUpdateProtocolBlocker[];
   readonly valid: boolean;
   readonly metadata?: ApmPackageUpdateMetadata;
-  readonly blockers: readonly ApmUpdateProtocolBlocker[];
 }
 
 export interface ApmUpdateDescriptorValidationInput {
   readonly descriptor: unknown;
-  readonly previousDescriptors?: readonly ApmUpdateDescriptor[];
-  readonly relatedDescriptors?: readonly ApmUpdateDescriptor[];
   readonly expectedOwner?: {
     readonly name: string;
     readonly version: string;
   };
+  readonly previousDescriptors?: readonly ApmUpdateDescriptor[];
+  readonly relatedDescriptors?: readonly ApmUpdateDescriptor[];
 }
 
 export interface ApmUpdateDescriptorValidationResult {
+  readonly blockers: readonly ApmUpdateProtocolBlocker[];
   readonly valid: boolean;
   readonly descriptor?: ApmUpdateDescriptor;
-  readonly blockers: readonly ApmUpdateProtocolBlocker[];
 }
 
 export interface ApmCompletedMigrationEvidence {
-  readonly id: string;
   readonly checksum: string;
+  readonly id: string;
 }
 
 export interface ApmMigrationPathInput {
   readonly descriptor: ApmUpdateDescriptor;
   readonly sourceVersion: string;
-  readonly sourceStateRevision?: string;
-  readonly completedMigrations?: readonly ApmCompletedMigrationEvidence[];
   readonly targetVersion: string;
+  readonly completedMigrations?: readonly ApmCompletedMigrationEvidence[];
+  readonly sourceStateRevision?: string;
 }
 
 export interface ApmMigrationPathResult {
-  readonly supported: boolean;
-  readonly noMigrationRequired: boolean;
-  readonly migrations: readonly ApmMigrationDescriptor[];
   readonly blockers: readonly ApmUpdateProtocolBlocker[];
+  readonly migrations: readonly ApmMigrationDescriptor[];
+  readonly noMigrationRequired: boolean;
+  readonly supported: boolean;
 }

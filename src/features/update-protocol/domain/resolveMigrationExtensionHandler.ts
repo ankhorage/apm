@@ -5,12 +5,13 @@ import type {
 import type { ApmMigrationDescriptor } from '../../../types/update-protocol.js';
 import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.js';
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
+
 import { isApmUpdateExtension } from './isApmUpdateExtension.js';
 import { validateUpdateExtensionBinding } from './validateUpdateExtensionBinding.js';
 
 interface MigrationHandlerResolution {
-  readonly handler?: ApmMigrationHandler;
   readonly blockers: readonly ApmUpdateProtocolBlocker[];
+  readonly handler?: ApmMigrationHandler;
 }
 
 /*** Resolve one migration handler only after artifact binding and source/target context match. */

@@ -4,6 +4,7 @@ import { expect, test } from 'bun:test';
 
 import type { ApmPlanDigestPort, ApmPlanProtocolPort } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
+
 import { planAsync } from './planAsync.js';
 
 const DIGEST: ApmPlanDigestPort = {
@@ -34,7 +35,7 @@ test('required host upgrade blocks app diffs and explains the restart and re-pla
   expect(plan.steps).toEqual([]);
   expect(plan.blockers).toContainEqual({
     code: 'plan.host-upgrade-required',
-    scope: { kind: 'host', id: 'apm' },
+    scope: { id: 'apm', kind: 'host' },
     evidence: ['0.3.0', '0.4.0'],
     reason: 'Selected package-owned update metadata requires a newer APM host.',
     nextAction: 'Upgrade APM to 0.4.0, restart the host, then create a new plan.',
@@ -56,7 +57,7 @@ function hostPrerequisiteProtocolPort(): ApmPlanProtocolPort {
         blockers: [
           {
             code: 'plan.host-upgrade-required',
-            scope: { kind: 'host', id: 'apm' },
+            scope: { id: 'apm', kind: 'host' },
             evidence: ['0.3.0', '0.4.0'],
             reason: 'Selected package-owned update metadata requires a newer APM host.',
             nextAction: 'Upgrade APM to 0.4.0, restart the host, then create a new plan.',
@@ -99,11 +100,11 @@ function hostPackageFixture(): ApmStatusResult['hosts'][number] {
     name: '@ankhorage/apm',
     version: '0.3.0',
     availability: {
-      packageId: 'apm',
-      name: '@ankhorage/apm',
-      state: 'known',
-      latestVersion: '0.4.0',
       compatibleVersion: '0.4.0',
+      latestVersion: '0.4.0',
+      name: '@ankhorage/apm',
+      packageId: 'apm',
+      state: 'known',
     },
     findings: [hostUpdateFindingFixture()],
   };
@@ -113,7 +114,7 @@ function hostPackageFixture(): ApmStatusResult['hosts'][number] {
 function hostUpdateFindingFixture(): ApmStatusResult['findings'][number] {
   return {
     code: 'host-update',
-    scope: { kind: 'host', id: 'apm' },
+    scope: { id: 'apm', kind: 'host' },
     evidence: ['0.3.0', '0.4.0'],
     reason: 'A newer APM host is available.',
   };

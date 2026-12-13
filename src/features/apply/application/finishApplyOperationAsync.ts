@@ -1,14 +1,15 @@
+import type { ApmApplyRunOutcome } from '../../../types/apply-runtime.js';
 import type {
   ApmApplyBlocker,
   ApmApplyFailure,
   ApmApplyJournal,
   ApmApplyPorts,
 } from '../../../types/apply.js';
-import type { ApmApplyRunOutcome } from '../../../types/apply-runtime.js';
 import type { ApmPlanStep } from '../../../types/plan.js';
 import type { ApmStatusDiagnostic } from '../../../types/status.js';
 import { createApplyBlocker } from '../domain/createApplyBlocker.js';
 import { createApplyFailure } from '../domain/createApplyFailure.js';
+
 import { persistApplyJournalAsync } from './persistApplyJournalAsync.js';
 
 /*** Persist and report one terminal apply outcome after the last safe journal transition. */
@@ -30,29 +31,29 @@ export async function finishApplyOperationAsync(
 
 type FinishApplyOperationInput =
   | {
-      readonly kind: 'completed';
-      readonly journal: ApmApplyJournal;
-      readonly diagnostics: readonly ApmStatusDiagnostic[];
-    }
-  | {
-      readonly kind: 'cancelled';
-      readonly journal: ApmApplyJournal;
-      readonly step: ApmPlanStep;
-      readonly diagnostics: readonly ApmStatusDiagnostic[];
-    }
-  | {
-      readonly kind: 'failed';
-      readonly journal: ApmApplyJournal;
-      readonly step: ApmPlanStep;
-      readonly failure: ApmApplyFailure;
-      readonly diagnostics: readonly ApmStatusDiagnostic[];
-    }
-  | {
-      readonly kind: 'recovery-required';
-      readonly journal: ApmApplyJournal;
-      readonly step: ApmPlanStep;
       readonly blocker: ApmApplyBlocker;
       readonly diagnostics: readonly ApmStatusDiagnostic[];
+      readonly journal: ApmApplyJournal;
+      readonly kind: 'recovery-required';
+      readonly step: ApmPlanStep;
+    }
+  | {
+      readonly diagnostics: readonly ApmStatusDiagnostic[];
+      readonly failure: ApmApplyFailure;
+      readonly journal: ApmApplyJournal;
+      readonly kind: 'failed';
+      readonly step: ApmPlanStep;
+    }
+  | {
+      readonly diagnostics: readonly ApmStatusDiagnostic[];
+      readonly journal: ApmApplyJournal;
+      readonly kind: 'cancelled';
+      readonly step: ApmPlanStep;
+    }
+  | {
+      readonly diagnostics: readonly ApmStatusDiagnostic[];
+      readonly journal: ApmApplyJournal;
+      readonly kind: 'completed';
     };
 
 /*** Mark an operation completed only after every reviewed/deferred step is committed. */

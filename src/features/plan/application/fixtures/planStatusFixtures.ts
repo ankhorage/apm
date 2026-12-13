@@ -42,10 +42,10 @@ export function createNpmInstallRootFixture(
 
 interface NpmInstallRootFixtureOptions {
   readonly id?: string;
-  readonly rootPath?: string;
-  readonly packagePaths?: readonly string[];
-  readonly managerVersion?: string;
-  readonly lockPath?: string;
-  readonly lockFormat?: string;
   readonly lockEvidence?: readonly string[];
+  readonly lockFormat?: string;
+  readonly lockPath?: string;
+  readonly managerVersion?: string;
+  readonly packagePaths?: readonly string[];
+  readonly rootPath?: string;
 }

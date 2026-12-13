@@ -11,6 +11,7 @@ import type {
 } from '../../../types/plan.js';
 import type { ApmStatusDependency, ApmStatusResult } from '../../../types/status.js';
 import type { ApmReleaseEffect } from '../../../types/update-protocol.js';
+
 import { planAsync } from './planAsync.js';
 
 const DIGEST: ApmPlanDigestPort = {
@@ -88,8 +89,8 @@ function planInput() {
       selections: [
         {
           selector: {
-            name: '@fixture/runtime',
             installRootId: 'root',
+            name: '@fixture/runtime',
             ownerPath: 'package.json',
           },
           target: { kind: 'version' as const, version: '2.0.0', manifestRange: '^2.0.0' },
@@ -114,27 +115,27 @@ function resolutionResult(request: ApmPlanResolutionRequest): ApmPlanResolutionR
     manager: request.manager,
     files: [
       {
-        path: 'package.json',
-        kind: 'update',
-        beforeDigest: 'manifest-v1',
+        afterContent: '{"dependencies":{"@fixture/runtime":"^2.0.0"}}',
         afterDigest: 'manifest-v2',
         beforeContent: '{"dependencies":{"@fixture/runtime":"^1.0.0"}}',
-        afterContent: '{"dependencies":{"@fixture/runtime":"^2.0.0"}}',
+        beforeDigest: 'manifest-v1',
+        kind: 'update',
+        path: 'package.json',
       },
       {
-        path: 'package-lock.json',
-        kind: 'update',
-        beforeDigest: 'lock-v1',
         afterDigest: 'lock-v2',
+        beforeDigest: 'lock-v1',
+        kind: 'update',
+        path: 'package-lock.json',
       },
     ],
     packages: [resolvedPackage()],
     artifacts: [resolvedArtifact()],
     effects: {
-      projectWrites: false,
+      cache: 'manager-default',
       lifecycleScripts: false,
       network: 'allowed',
-      cache: 'manager-default',
+      projectWrites: false,
     },
     blockers: [],
     diagnostics: [],
@@ -184,7 +185,7 @@ function protocolPort(effects: readonly ApmReleaseEffect[]): ApmPlanProtocolPort
 
 /*** Build one required shipment effect with explicit owner/platform evidence. */
 function releaseRequirement(
-  kind: 'web-rebuild' | 'web-redeploy' | 'native-binary',
+  kind: 'native-binary' | 'web-rebuild' | 'web-redeploy',
   reason: string,
 ): ApmReleaseEffect {
   return {
@@ -230,10 +231,10 @@ function installRootFixture(
     rootPath: '/project',
     packagePaths: ['/project'],
     manager: {
-      state: 'selected',
       name: 'npm',
-      version: '11.0.0',
       source: 'package-manager-field',
+      state: 'selected',
+      version: '11.0.0',
     },
     lockfile: {
       state: 'supported',

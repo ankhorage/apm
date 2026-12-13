@@ -1,5 +1,6 @@
-import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type { ApmPackageManagerPlanCommand } from '../../../../types/plan-staging.js';
+import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
+
 import { buildPackageManagerPlanReconciliationCommand } from './buildPackageManagerPlanReconciliationCommand.js';
 
 /*** Build native lockfile-only package-manager commands with lifecycle execution disabled. */

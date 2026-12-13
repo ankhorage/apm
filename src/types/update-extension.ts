@@ -9,69 +9,69 @@ import type {
 import type { ApmUpdateProtocolBlocker } from './update-validation.js';
 
 export interface ApmExtensionArtifactIdentity {
-  readonly role: ApmMigrationArtifactRole;
-  readonly packageName: string;
-  readonly version: string;
-  readonly integrity: string;
   readonly descriptorDigest: string;
+  readonly integrity: string;
+  readonly packageName: string;
+  readonly role: ApmMigrationArtifactRole;
+  readonly version: string;
 }
 
 export interface ApmExtensionExecutionContext {
+  readonly artifact: ApmExtensionArtifactIdentity;
   readonly owner: string;
   readonly sourceVersion: string;
   readonly targetVersion: string;
-  readonly artifact: ApmExtensionArtifactIdentity;
 }
 
 export interface ApmProjectFileSnapshot {
-  readonly path: string;
   readonly exists: boolean;
-  readonly digest?: string;
-  readonly encoding?: 'utf8' | 'base64';
+  readonly path: string;
   readonly content?: string;
+  readonly digest?: string;
+  readonly encoding?: 'base64' | 'utf8';
 }
 
 export interface ApmExtensionProjectReadPort {
-  readonly readFileAsync: (path: string) => Promise<ApmProjectFileSnapshot>;
   readonly listFilesAsync: (scope: ApmProjectScope) => Promise<readonly ApmProjectFileSnapshot[]>;
+  readonly readFileAsync: (path: string) => Promise<ApmProjectFileSnapshot>;
 }
 
 export type ApmProjectMutation =
   | {
-      readonly id: string;
+      readonly afterDigest: string;
       readonly claim: ApmProjectScope;
+      readonly content: string;
+      readonly encoding: 'base64' | 'utf8';
+      readonly id: string;
       readonly kind: 'write-file';
       readonly path: string;
-      readonly encoding: 'utf8' | 'base64';
-      readonly content: string;
       readonly expectedBeforeDigest?: string;
-      readonly afterDigest: string;
     }
   | {
-      readonly id: string;
       readonly claim: ApmProjectScope;
+      readonly id: string;
       readonly kind: 'delete-file';
       readonly path: string;
       readonly expectedBeforeDigest?: string;
     }
   | {
-      readonly id: string;
       readonly claim: ApmProjectScope;
+      readonly id: string;
+      readonly kind: 'remove-json-pointer';
+      readonly path: string;
+      readonly pointer: string;
+      readonly afterDigest?: string;
+      readonly expectedBeforeDigest?: string;
+    }
+  | {
+      readonly claim: ApmProjectScope;
+      readonly id: string;
       readonly kind: 'set-json-pointer';
       readonly path: string;
       readonly pointer: string;
       readonly value: ApmJsonValue;
-      readonly expectedBeforeDigest?: string;
       readonly afterDigest?: string;
-    }
-  | {
-      readonly id: string;
-      readonly claim: ApmProjectScope;
-      readonly kind: 'remove-json-pointer';
-      readonly path: string;
-      readonly pointer: string;
       readonly expectedBeforeDigest?: string;
-      readonly afterDigest?: string;
     };
 
 export interface ApmExtensionProjectWritePort {
@@ -79,50 +79,50 @@ export interface ApmExtensionProjectWritePort {
 }
 
 export interface ApmExtensionVerificationResult {
-  readonly valid: boolean;
   readonly evidence: readonly string[];
+  readonly valid: boolean;
   readonly reason?: string;
 }
 
 export interface ApmMigrationPlanResult {
-  readonly migrationId: string;
-  readonly mutations: readonly ApmProjectMutation[];
   readonly evidence: readonly string[];
   readonly inputFingerprint: string;
+  readonly migrationId: string;
+  readonly mutations: readonly ApmProjectMutation[];
 }
 
 export interface ApmMigrationExecutionResult {
-  readonly migrationId: string;
   readonly appliedMutationIds: readonly string[];
   readonly evidence: readonly string[];
+  readonly migrationId: string;
 }
 
 export interface ApmMigrationPlanInput {
-  readonly descriptor: ApmMigrationDescriptor;
   readonly context: ApmExtensionExecutionContext;
+  readonly descriptor: ApmMigrationDescriptor;
   readonly project: ApmExtensionProjectReadPort;
 }
 
 export interface ApmMigrationExecutionInput {
-  readonly descriptor: ApmMigrationDescriptor;
   readonly context: ApmExtensionExecutionContext;
+  readonly descriptor: ApmMigrationDescriptor;
   readonly plan: ApmMigrationPlanResult;
   readonly project: ApmExtensionProjectReadPort & ApmExtensionProjectWritePort;
 }
 
 export interface ApmMigrationVerificationInput {
-  readonly descriptor: ApmMigrationDescriptor;
   readonly context: ApmExtensionExecutionContext;
+  readonly descriptor: ApmMigrationDescriptor;
   readonly plan: ApmMigrationPlanResult;
   readonly project: ApmExtensionProjectReadPort;
 }
 
 export interface ApmMigrationHandler {
   readonly id: string;
-  readonly planAsync: (input: ApmMigrationPlanInput) => Promise<ApmMigrationPlanResult>;
   readonly executeAsync: (
     input: ApmMigrationExecutionInput,
   ) => Promise<ApmMigrationExecutionResult>;
+  readonly planAsync: (input: ApmMigrationPlanInput) => Promise<ApmMigrationPlanResult>;
   readonly verifyAsync: (
     input: ApmMigrationVerificationInput,
   ) => Promise<ApmExtensionVerificationResult>;
@@ -130,49 +130,49 @@ export interface ApmMigrationHandler {
 
 export type ApmExtensionInvocationResult<T> =
   | {
-      readonly ok: true;
-      readonly value: T;
+      readonly blockers: readonly ApmUpdateProtocolBlocker[];
+      readonly ok: false;
     }
   | {
-      readonly ok: false;
-      readonly blockers: readonly ApmUpdateProtocolBlocker[];
+      readonly ok: true;
+      readonly value: T;
     };
 
 export interface ApmMigrationPlanInvocation {
-  readonly migration: ApmMigrationDescriptor;
   readonly context: ApmExtensionExecutionContext;
   readonly extension: unknown;
+  readonly migration: ApmMigrationDescriptor;
   readonly project: ApmExtensionProjectReadPort;
 }
 
 export interface ApmMigrationExecutionInvocation {
-  readonly migration: ApmMigrationDescriptor;
   readonly context: ApmExtensionExecutionContext;
   readonly extension: unknown;
+  readonly migration: ApmMigrationDescriptor;
   readonly plan: ApmMigrationPlanResult;
   readonly project: ApmExtensionProjectReadPort & ApmExtensionProjectWritePort;
 }
 
 export interface ApmProjectionInspectionResult {
+  readonly evidence: readonly string[];
+  readonly generatorFingerprint: string;
+  readonly inputFingerprint: string;
   readonly projectionId: string;
   readonly state: 'current' | 'stale' | 'unknown';
-  readonly inputFingerprint: string;
-  readonly generatorFingerprint: string;
-  readonly evidence: readonly string[];
   readonly reason?: string;
 }
 
 export interface ApmProjectionPlanResult {
-  readonly projectionId: string;
-  readonly mutations: readonly ApmProjectMutation[];
-  readonly inputFingerprint: string;
-  readonly generatorFingerprint: string;
   readonly evidence: readonly string[];
+  readonly generatorFingerprint: string;
+  readonly inputFingerprint: string;
+  readonly mutations: readonly ApmProjectMutation[];
+  readonly projectionId: string;
 }
 
 export interface ApmProjectionInput {
-  readonly descriptor: ApmProjectionDescriptor;
   readonly context: ApmExtensionExecutionContext;
+  readonly descriptor: ApmProjectionDescriptor;
   readonly project: ApmExtensionProjectReadPort;
 }
 
@@ -184,16 +184,16 @@ export interface ApmProjectionMaterializeInput extends ApmProjectionInput {
 export interface ApmProjectionHandler {
   readonly id: string;
   readonly inspectAsync: (input: ApmProjectionInput) => Promise<ApmProjectionInspectionResult>;
-  readonly planAsync: (input: ApmProjectionInput) => Promise<ApmProjectionPlanResult>;
   readonly materializeAsync: (input: ApmProjectionMaterializeInput) => Promise<void>;
+  readonly planAsync: (input: ApmProjectionInput) => Promise<ApmProjectionPlanResult>;
   readonly verifyAsync: (
     input: ApmProjectionMaterializeInput,
   ) => Promise<ApmExtensionVerificationResult>;
 }
 
 export interface ApmUpdateExtension {
-  readonly protocolVersion: ApmUpdateProtocolVersion;
   readonly descriptorDigest: string;
   readonly migrations: readonly ApmMigrationHandler[];
   readonly projections: readonly ApmProjectionHandler[];
+  readonly protocolVersion: ApmUpdateProtocolVersion;
 }

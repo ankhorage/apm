@@ -1,5 +1,6 @@
 import type { ApmApplyJournal, ApmApplyStepExecutionResult } from '../../../../types/apply.js';
 import type { ApmPlanStep } from '../../../../types/plan.js';
+
 import { restoreApplyStepSnapshotAsync } from './restoreApplyStepSnapshotAsync.js';
 
 /*** Restore exactly the reviewed file snapshot for one reversible local step. */

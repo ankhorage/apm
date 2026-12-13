@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import { resolveMigrationPath } from '@ankhorage/apm';
 import type { ApmMigrationDescriptor, ApmUpdateDescriptor } from '@ankhorage/apm/types';
-import { expect, test } from 'bun:test';
 
 const migrationV2: ApmMigrationDescriptor = {
   id: 'manifest-v2',
@@ -12,7 +13,7 @@ const migrationV2: ApmMigrationDescriptor = {
   prerequisites: [],
   affectedScopes: [{ kind: 'file', path: 'app.json' }],
   sideEffects: ['project-files'],
-  verification: [{ kind: 'extension', key: 'manifest', description: 'Verify manifest v2.' }],
+  verification: [{ description: 'Verify manifest v2.', key: 'manifest', kind: 'extension' }],
   recovery: { idempotent: true, restartable: true, reversible: false },
 };
 
@@ -23,10 +24,10 @@ const migrationV3: ApmMigrationDescriptor = {
   to: { packageVersion: '3.0.0', stateRevision: 'manifest-v3' },
   phase: 'post-install',
   implementation: { artifact: 'target' },
-  prerequisites: [{ owner: '@fixture/owner', migrationId: 'manifest-v2' }],
+  prerequisites: [{ migrationId: 'manifest-v2', owner: '@fixture/owner' }],
   affectedScopes: [{ kind: 'file', path: 'app.json' }],
   sideEffects: ['project-files'],
-  verification: [{ kind: 'extension', key: 'manifest', description: 'Verify manifest v3.' }],
+  verification: [{ description: 'Verify manifest v3.', key: 'manifest', kind: 'extension' }],
   recovery: { idempotent: true, restartable: true, reversible: false },
 };
 
@@ -36,11 +37,11 @@ const descriptor: ApmUpdateDescriptor = {
   owner: { name: '@fixture/owner', version: '3.0.0' },
   history: {
     supported: [
-      { sourceRange: '^1.0.0', stateRevision: 'manifest-v1', mode: 'automatic' },
-      { sourceRange: '^2.0.0', stateRevision: 'manifest-v2', mode: 'automatic' },
-      { sourceRange: '^3.0.0', stateRevision: 'manifest-v3', mode: 'no-migration' },
+      { mode: 'automatic', sourceRange: '^1.0.0', stateRevision: 'manifest-v1' },
+      { mode: 'automatic', sourceRange: '^2.0.0', stateRevision: 'manifest-v2' },
+      { mode: 'no-migration', sourceRange: '^3.0.0', stateRevision: 'manifest-v3' },
     ],
-    unsupported: [{ sourceRange: '<1.0.0', reason: 'Pre-v1 history is unsupported.' }],
+    unsupported: [{ reason: 'Pre-v1 history is unsupported.', sourceRange: '<1.0.0' }],
     downgrade: 'unsupported',
   },
   compatibility: [],

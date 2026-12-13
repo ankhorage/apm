@@ -11,6 +11,7 @@ import type {
 } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
 import { validateSavedPlanAsync } from '../domain/validateSavedPlanAsync.js';
+
 import { planExecutionFixtures } from './fixtures/planExecutionFixtures.js';
 import { createNpmInstallRootFixture } from './fixtures/planStatusFixtures.js';
 import { planAsync } from './planAsync.js';
@@ -118,12 +119,12 @@ function resolutionResult(): Awaited<ReturnType<ApmPlanResolutionPort['resolveAs
     managerVersion: '11.0.0',
     files: [
       {
-        path: 'package-lock.json',
-        kind: 'update',
-        beforeDigest: 'lock-before',
+        afterContent: '{"new":true}',
         afterDigest: 'lock-after',
         beforeContent: '{"old":true}',
-        afterContent: '{"new":true}',
+        beforeDigest: 'lock-before',
+        kind: 'update',
+        path: 'package-lock.json',
       },
     ],
     packages: [
@@ -140,17 +141,17 @@ function resolutionResult(): Awaited<ReturnType<ApmPlanResolutionPort['resolveAs
     artifacts: [
       {
         id: 'example-package@1.2.0',
-        packageName: 'example-package',
-        version: '1.2.0',
-        source: 'registry',
         integrity: 'sha512-example',
+        packageName: 'example-package',
+        source: 'registry',
+        version: '1.2.0',
       },
     ],
     effects: {
-      projectWrites: false,
+      cache: 'manager-default',
       lifecycleScripts: false,
       network: 'allowed',
-      cache: 'manager-default',
+      projectWrites: false,
     },
     blockers: [],
     diagnostics: [],
@@ -166,12 +167,12 @@ function protocolPortFixture(): ApmPlanProtocolPort {
         requiredSelections: [],
         files: [
           {
-            path: 'generated.json',
-            kind: 'update',
-            beforeDigest: 'generated-before',
+            afterContent: '{"version":2}',
             afterDigest: 'generated-after',
             beforeContent: '{}',
-            afterContent: '{"version":2}',
+            beforeDigest: 'generated-before',
+            kind: 'update',
+            path: 'generated.json',
           },
         ],
         artifacts: [],
@@ -298,17 +299,17 @@ function dependencyFixture(checkedAt: string): ApmStatusResult['dependencies'][n
     name: 'example-package',
     direct: true,
     declaration: {
-      ownerPath: 'package.json',
-      name: 'example-package',
-      range: '^1.0.0',
       kind: 'dependency',
+      name: 'example-package',
+      ownerPath: 'package.json',
+      range: '^1.0.0',
       resolvedPackageId: 'example-package@1.0.0',
     },
     lockedVersion: '1.0.0',
     installed: {
       packageId: 'example-package@1.0.0',
-      state: 'present',
       source: 'node-modules',
+      state: 'present',
       version: '1.0.0',
     },
     availability: {

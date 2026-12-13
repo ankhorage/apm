@@ -1,6 +1,7 @@
 import type { ApmApplyStepObservation } from '../../../../types/apply.js';
 import type { ApmPlanDigestPort, ApmPlanFileChange, ApmPlanStep } from '../../../../types/plan.js';
 import { reviewedFileChanges } from '../../domain/reviewedFileChanges.js';
+
 import { readPlanFileStateAsync } from './readPlanFileStateAsync.js';
 
 /*** Observe exact reviewed file pre/postconditions without mutating project state. */
@@ -37,7 +38,7 @@ export async function observeNodeFileStepAsync(
   };
 }
 
-type ChangeState = 'before' | 'after' | 'conflict' | 'unknown';
+type ChangeState = 'after' | 'before' | 'conflict' | 'unknown';
 
 interface FileChangeObservation {
   readonly path: string;

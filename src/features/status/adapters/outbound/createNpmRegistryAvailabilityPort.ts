@@ -6,6 +6,7 @@ import type {
   ApmRegistryAvailabilityOptions,
   ApmRegistryFetch,
 } from '../../../../types/registry.js';
+import type { ApmRegistryCacheEntry } from '../../../../types/status-registry.js';
 import type {
   ApmAvailabilityEvidence,
   ApmAvailabilityRequest,
@@ -13,8 +14,8 @@ import type {
   ApmStatusAvailabilityPort,
   ApmStatusDiagnostic,
 } from '../../../../types/status.js';
-import type { ApmRegistryCacheEntry } from '../../../../types/status-registry.js';
 import { readRegistryConfigAsync } from '../../../../utils/readRegistryConfigAsync.js';
+
 import { queryRegistryPackageGroupAsync } from './queryRegistryPackageGroupAsync.js';
 
 /*** Create a bounded npm-compatible registry adapter with redacted config and process-local TTL cache. */
@@ -43,13 +44,13 @@ export function createNpmRegistryAvailabilityPort(
 }
 
 interface RegistryContext {
-  readonly options: ApmRegistryAvailabilityOptions;
-  readonly fetchFn: ApmRegistryFetch;
-  readonly now: () => number;
-  readonly maxRequests: number;
-  readonly concurrency: number;
-  readonly cacheTtlMs: number;
   readonly cache: Map<string, ApmRegistryCacheEntry>;
+  readonly cacheTtlMs: number;
+  readonly concurrency: number;
+  readonly fetchFn: ApmRegistryFetch;
+  readonly maxRequests: number;
+  readonly options: ApmRegistryAvailabilityOptions;
+  readonly now: () => number;
 }
 
 /*** Inspect all registry groups through bounded batches while preserving original instance order. */

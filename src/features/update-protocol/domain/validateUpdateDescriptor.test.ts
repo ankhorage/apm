@@ -1,18 +1,19 @@
+import { expect, test } from 'bun:test';
+
 import { validateUpdateDescriptor } from '@ankhorage/apm';
 import type {
   ApmMigrationDescriptor,
   ApmProjectionDescriptor,
   ApmUpdateDescriptor,
 } from '@ankhorage/apm/types';
-import { expect, test } from 'bun:test';
 
 const baseDescriptor: ApmUpdateDescriptor = {
   protocolVersion: 1,
   schemaVersion: 1,
   owner: { name: '@fixture/owner', version: '3.0.0' },
   history: {
-    supported: [{ sourceRange: '^3.0.0', mode: 'no-migration' }],
-    unsupported: [{ sourceRange: '<3.0.0', reason: 'Historical state is not supported.' }],
+    supported: [{ mode: 'no-migration', sourceRange: '^3.0.0' }],
+    unsupported: [{ reason: 'Historical state is not supported.', sourceRange: '<3.0.0' }],
     downgrade: 'unsupported',
   },
   compatibility: [],
@@ -32,7 +33,7 @@ const migration: ApmMigrationDescriptor = {
   prerequisites: [],
   affectedScopes: [{ kind: 'file', path: 'app.json' }],
   sideEffects: ['project-files'],
-  verification: [{ kind: 'extension', key: 'manifest', description: 'Verify manifest v2.' }],
+  verification: [{ description: 'Verify manifest v2.', key: 'manifest', kind: 'extension' }],
   recovery: { idempotent: true, restartable: true, reversible: false },
 };
 
@@ -86,12 +87,12 @@ test('blocks prerequisite cycles across selected migration metadata', () => {
   const first: ApmMigrationDescriptor = {
     ...migration,
     id: 'first',
-    prerequisites: [{ owner: '@fixture/owner', migrationId: 'second' }],
+    prerequisites: [{ migrationId: 'second', owner: '@fixture/owner' }],
   };
   const second: ApmMigrationDescriptor = {
     ...migration,
     id: 'second',
-    prerequisites: [{ owner: '@fixture/owner', migrationId: 'first' }],
+    prerequisites: [{ migrationId: 'first', owner: '@fixture/owner' }],
   };
   const result = validateUpdateDescriptor({
     descriptor: { ...baseDescriptor, migrations: [first, second] },

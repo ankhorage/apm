@@ -5,6 +5,7 @@ import path from 'node:path';
 import { expect, test } from 'bun:test';
 
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
+
 import { inspectStagedPlanInventoryAsync } from './inspectStagedPlanInventoryAsync.js';
 
 test('re-inspects supported Bun text lock versions as complete staged plan graphs', async () => {

@@ -4,16 +4,16 @@ import path from 'node:path';
 
 import { expect, test } from 'bun:test';
 
-import type { ApmStatusInput, ApmStatusResult } from '../../../types/status.js';
 import type { ApmProjectStatusPort } from '../../../types/status-project.js';
+import type { ApmStatusInput, ApmStatusResult } from '../../../types/status.js';
 import { applyProjectAsync } from '../../apply/composition/applyProjectAsync.js';
 import { planProjectAsync } from '../../plan/composition/planProjectAsync.js';
 import { verifyProjectAsync } from '../../verify/composition/verifyProjectAsync.js';
 
 const PERMISSIONS = {
-  ownerCode: false,
-  lifecycleScripts: false,
   externalEffects: false,
+  lifecycleScripts: false,
+  ownerCode: false,
 } as const;
 
 test('reuses identical owner-aware status evidence for plan apply validation and verify', async () => {

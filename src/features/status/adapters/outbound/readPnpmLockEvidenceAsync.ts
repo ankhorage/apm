@@ -1,15 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { toPortablePath } from '@ankhorage/utility/node/path';
-import { isRecord } from '@ankhorage/utility/object';
 import { parseAllDocuments } from 'yaml';
 
-import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
+import { toPortablePath } from '@ankhorage/utility/node/path';
+import { isRecord } from '@ankhorage/utility/object';
+
 import type {
   ApmManagerInspectionInput,
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
+import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
 import { declaredNames } from '../../utils/declaredNames.js';
 import { optionalPackageId } from '../../utils/optionalPackageId.js';
@@ -52,8 +53,8 @@ export async function readPnpmLockEvidenceAsync(
 }
 
 interface PnpmDocument {
-  readonly lockfileVersion: unknown;
   readonly importers: Record<string, unknown>;
+  readonly lockfileVersion: unknown;
   readonly packages?: unknown;
   readonly snapshots?: unknown;
 }

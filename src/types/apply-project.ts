@@ -2,8 +2,8 @@ import type { ApmApplyCancellationPort, ApmApplyProgressPort, ApmApplyStepPort }
 import type { ApmProjectStatusPort } from './status-project.js';
 
 export interface ApmApplyProjectOptions {
+  readonly cancellation?: ApmApplyCancellationPort;
   readonly ownerStep?: ApmApplyStepPort;
   readonly progress?: ApmApplyProgressPort;
-  readonly cancellation?: ApmApplyCancellationPort;
   readonly status?: ApmProjectStatusPort;
 }

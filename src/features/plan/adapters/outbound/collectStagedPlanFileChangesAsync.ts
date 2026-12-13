@@ -3,12 +3,12 @@ import path from 'node:path';
 
 import { toPortablePath } from '@ankhorage/utility/node/path';
 
+import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-staging.js';
 import type {
   ApmPlanBlocker,
   ApmPlanFileChange,
   ApmPlanResolutionRequest,
 } from '../../../../types/plan.js';
-import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-staging.js';
 import { readOptionalTextAsync } from '../../utils/readOptionalTextAsync.js';
 
 /*** Collect exact staged manifest/lock changes while rejecting unreviewed manager mutations. */
@@ -17,8 +17,8 @@ export async function collectStagedPlanFileChangesAsync(
   stage: ApmPlanStage,
   manifestExpectations: ReadonlyMap<string, string>,
 ): Promise<{
-  readonly files: readonly ApmPlanFileChange[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly files: readonly ApmPlanFileChange[];
 }> {
   const results = await Promise.all(
     stage.files.map((file) => inspectStagedFileAsync(request, file, manifestExpectations)),
@@ -32,8 +32,8 @@ export async function collectStagedPlanFileChangesAsync(
 }
 
 interface StagedFileInspection {
-  readonly change?: ApmPlanFileChange;
   readonly blocker?: ApmPlanBlocker;
+  readonly change?: ApmPlanFileChange;
 }
 
 /*** Compare one staged file to original content, keeping configuration and manifest intent guarded. */

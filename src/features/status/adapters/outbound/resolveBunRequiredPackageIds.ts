@@ -1,5 +1,5 @@
-import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import type { ApmManagerInspectionInput } from '../../../../types/status-inventory.js';
+import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
 
 /*** Resolve Bun lock identities reached by at least one mandatory manifest and dependency path. */

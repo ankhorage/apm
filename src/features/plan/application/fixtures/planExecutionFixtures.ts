@@ -67,11 +67,11 @@ export const planExecutionFixtures = {
 } as const;
 
 interface ProjectionFixtureInput {
-  readonly projectionId: string;
-  readonly path: string;
-  readonly content: string;
-  readonly beforeDigest: string;
   readonly afterDigest: string;
+  readonly beforeDigest: string;
+  readonly content: string;
   readonly generatorFingerprint: string;
+  readonly path: string;
+  readonly projectionId: string;
   readonly version?: string;
 }

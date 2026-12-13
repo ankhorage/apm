@@ -2,10 +2,12 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { pathExists } from '@ankhorage/utility/node/fs';
 import { expect, test } from 'bun:test';
 
+import { pathExists } from '@ankhorage/utility/node/fs';
+
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
+
 import { applyStagedPlanTargetsAsync } from './applyStagedPlanTargetsAsync.js';
 import { collectStagedPlanFileChangesAsync } from './collectStagedPlanFileChangesAsync.js';
 import { restoreStagedPlanManifestExpectationsAsync } from './restoreStagedPlanManifestExpectationsAsync.js';
@@ -120,18 +122,18 @@ function requestFixture(rootPath: string): ApmPlanResolutionRequest {
     linker: 'node-modules',
     targets: [
       {
-        installRootId: '.',
-        packageId: 'node_modules/example-package',
-        name: 'example-package',
-        direct: true,
-        ownerPath: 'package.json',
-        kind: 'dependency',
         currentRange: '^1.0.0',
         currentVersion: '1.0.0',
-        targetVersion: '1.2.0',
-        targetRange: '^1.2.0',
-        source: 'exact',
+        direct: true,
+        installRootId: '.',
+        kind: 'dependency',
+        name: 'example-package',
+        ownerPath: 'package.json',
+        packageId: 'node_modules/example-package',
         reason: 'test',
+        source: 'exact',
+        targetRange: '^1.2.0',
+        targetVersion: '1.2.0',
       },
     ],
   };

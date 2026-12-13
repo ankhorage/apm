@@ -1,16 +1,17 @@
-import { isRecord } from '@ankhorage/utility/object';
 import { maxSatisfying, rsort, valid, validRange } from 'semver';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import type { ApmRegistryFetch } from '../../../../types/registry.js';
-import type {
-  ApmAvailabilityRequest,
-  ApmPackageAvailabilityEvidence,
-} from '../../../../types/status.js';
 import type {
   ApmRegistryCacheEntry,
   ApmRegistryConfig,
   ApmRegistryMetadata,
 } from '../../../../types/status-registry.js';
+import type {
+  ApmAvailabilityRequest,
+  ApmPackageAvailabilityEvidence,
+} from '../../../../types/status.js';
 import { createRegistryPackageRequest } from '../../../../utils/createRegistryPackageRequest.js';
 
 /*** Query one registry name once and retain every instance's distinct declared version constraint. */
@@ -39,14 +40,14 @@ export async function queryRegistryPackageGroupAsync(
 }
 
 interface QueryRegistryPackageInput {
-  readonly requests: readonly ApmAvailabilityRequest[];
-  readonly mode: 'refresh' | 'offline';
   readonly allowNetwork: boolean;
+  readonly cache: Map<string, ApmRegistryCacheEntry>;
+  readonly cacheTtlMs: number;
   readonly config: ApmRegistryConfig;
   readonly fetchFn: ApmRegistryFetch;
+  readonly mode: 'offline' | 'refresh';
+  readonly requests: readonly ApmAvailabilityRequest[];
   readonly now: () => number;
-  readonly cacheTtlMs: number;
-  readonly cache: Map<string, ApmRegistryCacheEntry>;
 }
 
 /*** Fetch fresh npm-compatible package metadata and cache only parsed semantic evidence. */

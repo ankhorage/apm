@@ -4,11 +4,11 @@ import path from 'node:path';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 import { isRecord } from '@ankhorage/utility/object';
 
-import type { ApmLockedPackageEvidence, ApmStatusDiagnostic } from '../../../../types/status.js';
 import type {
   ApmManagerInspectionInput,
   ApmManagerInspectionResult,
 } from '../../../../types/status-inventory.js';
+import type { ApmLockedPackageEvidence, ApmStatusDiagnostic } from '../../../../types/status.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
 import { declaredNames } from '../../utils/declaredNames.js';
 import { optionalPackageId } from '../../utils/optionalPackageId.js';

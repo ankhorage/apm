@@ -1,5 +1,6 @@
 import type { ApmApplyJournal, ApmApplyStepObservation } from '../../../types/apply.js';
 import type { ApmPlanStep } from '../../../types/plan.js';
+
 import { applyStepRecoveryPolicy } from './applyStepRecoveryPolicy.js';
 
 /*** Decide whether an observed reviewed step is already complete, executable, or requires recovery. */
@@ -19,10 +20,10 @@ export function decideApplyStepObservation(
 
 type ApplyStepObservationDecision =
   | { readonly action: 'commit' }
-  | { readonly action: 'recover-precondition' }
+  | { readonly action: 'execute' }
   | { readonly action: 'recover-journal' }
-  | { readonly action: 'recover-uncertain' }
-  | { readonly action: 'execute' };
+  | { readonly action: 'recover-precondition' }
+  | { readonly action: 'recover-uncertain' };
 
 /*** Identify durable states where an external effect may already have escaped before interruption. */
 function effectMayHaveStarted(state: ApmApplyJournal['steps'][number]['state']): boolean {

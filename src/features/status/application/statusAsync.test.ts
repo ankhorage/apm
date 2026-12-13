@@ -1,5 +1,6 @@
-import type { ProjectInspection } from '@ankhorage/project-detector/types';
 import { expect, test } from 'bun:test';
+
+import type { ProjectInspection } from '@ankhorage/project-detector/types';
 
 import type {
   ApmAvailabilityEvidence,
@@ -8,6 +9,7 @@ import type {
   ApmInstallRootInventory,
   ApmStatusPorts,
 } from '../../../types/status.js';
+
 import { statusAsync } from './statusAsync.js';
 
 const inspection: ProjectInspection = {
@@ -32,10 +34,10 @@ const installRoot: ApmInstallRootInventory = {
   rootPath: '/fixture',
   packagePaths: ['.'],
   manager: {
-    state: 'selected',
     name: 'npm',
-    version: '12.0.2',
     source: 'package-manager-field',
+    state: 'selected',
+    version: '12.0.2',
   },
   lockfile: {
     state: 'supported',
@@ -46,10 +48,10 @@ const installRoot: ApmInstallRootInventory = {
   },
   declarations: [
     {
-      ownerPath: 'package.json',
-      name: 'direct',
-      range: '^2.0.0',
       kind: 'dependency',
+      name: 'direct',
+      ownerPath: 'package.json',
+      range: '^2.0.0',
       resolvedPackageId: 'node_modules/direct',
     },
   ],
@@ -61,7 +63,7 @@ const installRoot: ApmInstallRootInventory = {
       source: 'registry',
       optional: false,
       dependencies: [
-        { name: 'transitive', requested: '^1.0.0', packageId: 'node_modules/transitive' },
+        { name: 'transitive', packageId: 'node_modules/transitive', requested: '^1.0.0' },
       ],
     },
     {
@@ -84,21 +86,21 @@ const installRoot: ApmInstallRootInventory = {
   installedPackages: [
     {
       packageId: 'node_modules/direct',
-      state: 'present',
       source: 'node-modules',
+      state: 'present',
       version: '1.0.0',
     },
     {
       packageId: 'node_modules/transitive',
-      state: 'present',
       source: 'node-modules',
+      state: 'present',
       version: '1.0.0',
     },
     {
       packageId: 'node_modules/missing',
-      state: 'absent',
-      source: 'node-modules',
       reason: 'package directory missing',
+      source: 'node-modules',
+      state: 'absent',
     },
   ],
   complete: true,
@@ -116,25 +118,25 @@ const availability: ApmAvailabilityEvidence = {
   diagnostics: [],
   packages: [
     {
-      packageId: '.::node_modules/direct',
-      name: 'direct',
-      state: 'known',
-      latestVersion: '3.0.0',
       compatibleVersion: '2.5.0',
+      latestVersion: '3.0.0',
+      name: 'direct',
+      packageId: '.::node_modules/direct',
+      state: 'known',
     },
     {
-      packageId: '.::node_modules/transitive',
-      name: 'transitive',
-      state: 'known',
-      latestVersion: '1.1.0',
       compatibleVersion: '1.1.0',
+      latestVersion: '1.1.0',
+      name: 'transitive',
+      packageId: '.::node_modules/transitive',
+      state: 'known',
     },
     {
-      packageId: '.::node_modules/missing',
-      name: 'missing',
-      state: 'known',
-      latestVersion: '1.0.0',
       compatibleVersion: '1.0.0',
+      latestVersion: '1.0.0',
+      name: 'missing',
+      packageId: '.::node_modules/missing',
+      state: 'known',
     },
   ],
 };
@@ -225,11 +227,11 @@ test('keeps host updates separate from application dependency updates', async ()
     packages: [
       ...availability.packages,
       {
-        packageId: 'host:apm',
-        name: '@ankhorage/apm',
-        state: 'known',
-        latestVersion: '0.2.0',
         compatibleVersion: '0.2.0',
+        latestVersion: '0.2.0',
+        name: '@ankhorage/apm',
+        packageId: 'host:apm',
+        state: 'known',
       },
     ],
   };
@@ -250,10 +252,10 @@ test('keeps host updates separate from application dependency updates', async ()
 
 /*** Build deterministic fake outbound ports for status behavior tests. */
 function createPorts(input: {
-  readonly inspection?: ProjectInspection;
-  readonly inventory: ApmDependencyInventory;
   readonly availability: ApmAvailabilityEvidence;
   readonly extensions: ApmExtensionEvidence;
+  readonly inventory: ApmDependencyInventory;
+  readonly inspection?: ProjectInspection;
 }): ApmStatusPorts {
   return {
     projectInspection: {

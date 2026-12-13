@@ -6,6 +6,7 @@ import { expect, test } from 'bun:test';
 
 import type { ApmRegistryFetch } from '../../../types/registry.js';
 import { createNpmRegistryAvailabilityPort } from '../adapters/outbound/createNpmRegistryAvailabilityPort.js';
+
 import { statusProjectAsync } from './statusProjectAsync.js';
 
 test('offline registry metadata stays unknown and does not mutate the inspected project', async () => {
@@ -61,9 +62,9 @@ function expectUnknownRegistryResult(result: Awaited<ReturnType<typeof statusPro
 }
 
 interface DependencyProjectFixture {
-  readonly rootPath: string;
-  readonly manifest: string;
   readonly lockfile: string;
+  readonly manifest: string;
+  readonly rootPath: string;
 }
 
 /*** Run one isolated locked dependency fixture and preserve its source files for mutation assertions. */

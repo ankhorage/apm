@@ -5,6 +5,7 @@ import path from 'node:path';
 import { expect, test } from 'bun:test';
 
 import type { ApmRegistryFetch } from '../../../../types/registry.js';
+
 import { createNpmRegistryAvailabilityPort } from './createNpmRegistryAvailabilityPort.js';
 
 test('uses npmrc registry/auth config and returns latest plus compatible semantic versions', async () => {
@@ -39,12 +40,12 @@ test('uses npmrc registry/auth config and returns latest plus compatible semanti
       mode: 'refresh',
       packages: [
         {
-          packageId: 'pkg',
-          name: 'pkg',
-          role: 'application',
-          source: 'registry',
           currentVersion: '1.0.0',
           declaredRange: '^1.0.0',
+          name: 'pkg',
+          packageId: 'pkg',
+          role: 'application',
+          source: 'registry',
         },
       ],
     });
@@ -73,7 +74,7 @@ test('offline cache miss makes availability incomplete without making a network 
     const result = await port.queryAvailabilityAsync({
       rootPath: root,
       mode: 'offline',
-      packages: [{ packageId: 'pkg', name: 'pkg', role: 'application', source: 'registry' }],
+      packages: [{ name: 'pkg', packageId: 'pkg', role: 'application', source: 'registry' }],
     });
 
     expect(calls).toEqual([]);
@@ -97,7 +98,7 @@ test('auth or network failures stay redacted and incomplete', async () => {
     const result = await port.queryAvailabilityAsync({
       rootPath: root,
       mode: 'refresh',
-      packages: [{ packageId: 'pkg', name: 'pkg', role: 'application', source: 'registry' }],
+      packages: [{ name: 'pkg', packageId: 'pkg', role: 'application', source: 'registry' }],
     });
 
     expect(result.complete).toBe(false);
@@ -122,12 +123,12 @@ test('workspace and file packages are complete without registry requests', async
       mode: 'refresh',
       packages: [
         {
-          packageId: 'workspace',
           name: 'workspace-pkg',
+          packageId: 'workspace',
           role: 'application',
           source: 'workspace',
         },
-        { packageId: 'file', name: 'file-pkg', role: 'application', source: 'file' },
+        { name: 'file-pkg', packageId: 'file', role: 'application', source: 'file' },
       ],
     });
 
@@ -156,7 +157,7 @@ async function withRegistryFixture(run: (root: string) => Promise<void>): Promis
 
 test('inspects more than 64 names with bounded concurrency and stable instance ordering', async () => {
   await withRegistryFixture(async (root) => {
-    const activity = { current: 0, peak: 0, calls: 0 };
+    const activity = { calls: 0, current: 0, peak: 0 };
     const port = createNpmRegistryAvailabilityPort({
       home: path.join(root, 'empty-home'),
       concurrency: 4,

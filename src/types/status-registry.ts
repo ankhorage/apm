@@ -5,13 +5,13 @@ export interface ApmRegistryConfig {
 }
 
 export interface ApmRegistryMetadata {
-  readonly latestVersion?: string;
   readonly versions: readonly string[];
+  readonly latestVersion?: string;
 }
 
 export interface ApmRegistryCacheEntry {
-  readonly fetchedAt: number;
   readonly checkedAt: string;
+  readonly fetchedAt: number;
   readonly metadata: ApmRegistryMetadata;
   readonly registry: string;
 }

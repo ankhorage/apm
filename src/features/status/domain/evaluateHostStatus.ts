@@ -7,6 +7,7 @@ import type {
   ApmStatusHostPackage,
   ApmStatusHostPackageResult,
 } from '../../../types/status.js';
+
 import { findPackageAvailability } from './findPackageAvailability.js';
 
 /*** Evaluate one host package separately from application dependency instances. */

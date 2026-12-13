@@ -7,6 +7,7 @@ import type {
   ApmStatusDependency,
   ApmStatusFinding,
 } from '../../../types/status.js';
+
 import { buildDependencyPaths } from './buildDependencyPaths.js';
 import { evaluateDependencyFindings } from './evaluateDependencyFindings.js';
 import { findPackageAvailability } from './findPackageAvailability.js';

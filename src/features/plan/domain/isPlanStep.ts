@@ -2,8 +2,8 @@ import { isStringArray } from '@ankhorage/utility/array';
 import { isRecord } from '@ankhorage/utility/object';
 import { isOptionalString } from '@ankhorage/utility/string';
 
-import type { ApmPlanStep } from '../../../types/plan.js';
 import type { ApmPlanStepExecution } from '../../../types/plan-execution.js';
+import type { ApmPlanStep } from '../../../types/plan.js';
 import { isApmMigrationDescriptor } from '../../update-protocol/domain/isApmMigrationDescriptor.js';
 import { isApmProjectionDescriptor } from '../../update-protocol/domain/isApmProjectionDescriptor.js';
 import { isApmProjectMutation } from '../../update-protocol/domain/isApmProjectMutation.js';

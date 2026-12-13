@@ -50,26 +50,26 @@
  * @readme
  */
 export const APM_STATUS_SUPPORT = {
-  runtime: { node: '>=24', developmentPackageManager: 'bun@1.4.2' },
+  runtime: { developmentPackageManager: 'bun@1.4.2', node: '>=24' },
   packageManagers: {
     npm: { lockfileVersions: [2, 3], linker: 'node-modules' },
     pnpm: { lockfileVersions: ['9.0'], linker: 'virtual-store' },
     yarn: { lockfileVersions: [8], linkers: ['pnp', 'node-modules'] },
     bun: { lockfileVersions: [1, 2], linkers: ['isolated', 'hoisted'] },
   },
-  registry: { protocol: 'npm-compatible', offlineCache: true },
+  registry: { offlineCache: true, protocol: 'npm-compatible' },
   operations: {
-    status: 'implemented',
-    plan: 'implemented',
     apply: 'unavailable',
+    plan: 'implemented',
+    status: 'implemented',
     verify: 'unavailable',
   },
 } as const;
 
 export const STATUS_LOCKFILES = [
-  { manager: 'npm', fileName: 'package-lock.json' },
-  { manager: 'pnpm', fileName: 'pnpm-lock.yaml' },
-  { manager: 'yarn', fileName: 'yarn.lock' },
-  { manager: 'bun', fileName: 'bun.lock' },
-  { manager: 'bun', fileName: 'bun.lockb' },
+  { fileName: 'package-lock.json', manager: 'npm' },
+  { fileName: 'pnpm-lock.yaml', manager: 'pnpm' },
+  { fileName: 'yarn.lock', manager: 'yarn' },
+  { fileName: 'bun.lock', manager: 'bun' },
+  { fileName: 'bun.lockb', manager: 'bun' },
 ] as const;

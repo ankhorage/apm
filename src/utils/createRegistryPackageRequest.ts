@@ -6,7 +6,7 @@ import type { ApmRegistryConfig } from '../types/status-registry.js';
 export function createRegistryPackageRequest(
   packageName: string,
   config: ApmRegistryConfig,
-): { readonly registry: string; readonly url: URL; readonly headers: Headers } {
+): { readonly headers: Headers; readonly registry: string; readonly url: URL } {
   const registry = ensureTrailingSlash(registryForPackage(packageName, config));
   const url = new URL(encodeURIComponent(packageName), registry);
   return { registry, url, headers: buildAuthHeaders(url, config) };

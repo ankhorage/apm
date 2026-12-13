@@ -10,10 +10,11 @@ import type { ApmStatusResult } from '../../../types/status.js';
 import { createSha256PlanDigestPort } from '../../plan/adapters/outbound/createSha256PlanDigestPort.js';
 import { createNodeApplyStepPort } from '../adapters/outbound/createNodeApplyStepPort.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
+
 import { runApplyStepsAsync } from './runApplyStepsAsync.js';
 
 const EXECUTOR = { apmVersion: '0.4.0', runtime: 'node' as const, runtimeVersion: '24.0.0' };
-const PERMISSIONS = { ownerCode: false, lifecycleScripts: false, externalEffects: false } as const;
+const PERMISSIONS = { externalEffects: false, lifecycleScripts: false, ownerCode: false } as const;
 
 test('failed required validation produces a durable failed operation', async () => {
   const rootPath = await mkdtemp(path.join(tmpdir(), 'apm-validation-failure-'));

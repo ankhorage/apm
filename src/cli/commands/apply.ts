@@ -39,21 +39,21 @@ export const apply = {
 } satisfies ApmCliCommand;
 
 interface ParsedApplyStart {
-  readonly mode: 'start';
-  readonly planPath: string;
   readonly json: boolean;
+  readonly mode: 'start';
   readonly permissions: ApmApplyPermissions;
+  readonly planPath: string;
 }
 
 interface ParsedApplyResume {
-  readonly mode: 'resume';
-  readonly rootPath: string;
-  readonly operationId: string;
   readonly json: boolean;
+  readonly mode: 'resume';
+  readonly operationId: string;
   readonly permissions: ApmApplyPermissions;
+  readonly rootPath: string;
 }
 
-type ParsedApplyArguments = ParsedApplyStart | ParsedApplyResume;
+type ParsedApplyArguments = ParsedApplyResume | ParsedApplyStart;
 
 /*** Parse mutually exclusive plan-start and durable-resume CLI modes. */
 function parseApplyArguments(argv: readonly string[]): ParsedApplyArguments {

@@ -4,6 +4,7 @@ import { expect, test } from 'bun:test';
 
 import type { ApmPlanDigestPort, ApmPlanProtocolPort } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
+
 import { planExecutionFixtures } from './fixtures/planExecutionFixtures.js';
 import { planAsync } from './planAsync.js';
 
@@ -50,12 +51,12 @@ function projectionProtocolPort(): ApmPlanProtocolPort {
         requiredSelections: [],
         files: [
           {
-            path: 'generated.json',
-            kind: 'update',
-            beforeDigest: 'old-generator-output',
+            afterContent: '{"version":2}',
             afterDigest: 'new-generator-output',
             beforeContent: '{"version":1}',
-            afterContent: '{"version":2}',
+            beforeDigest: 'old-generator-output',
+            kind: 'update',
+            path: 'generated.json',
           },
         ],
         artifacts: [],
@@ -120,7 +121,7 @@ function projectionStatusFixture(): ApmStatusResult {
     findings: [
       {
         code: 'projection-stale',
-        scope: { kind: 'projection', id: 'generated' },
+        scope: { id: 'generated', kind: 'projection' },
         evidence: ['generated.json'],
         reason: 'Projection generator fingerprint changed.',
       },

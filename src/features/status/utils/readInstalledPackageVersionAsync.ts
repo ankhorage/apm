@@ -38,10 +38,10 @@ export async function readInstalledPackageVersionAsync(
 
 interface InstalledPackageInput {
   readonly packageId: string;
-  readonly expectedName?: string;
   readonly packagePath: string;
-  readonly source: ApmInstalledPackageEvidence['source'];
   readonly serializedLocation: string;
+  readonly source: ApmInstalledPackageEvidence['source'];
+  readonly expectedName?: string;
 }
 
 /*** Validate the data-only installed manifest before recording identity and version evidence. */

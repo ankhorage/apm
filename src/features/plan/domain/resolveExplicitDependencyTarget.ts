@@ -16,7 +16,7 @@ export function resolveExplicitDependencyTarget(
   status: ApmStatusResult,
   dependency: ApmStatusDependency,
   selection: ApmPlanTargetSelection,
-): { readonly target?: ApmPlanDependencyTarget; readonly blockers: readonly ApmPlanBlocker[] } {
+): { readonly blockers: readonly ApmPlanBlocker[]; readonly target?: ApmPlanDependencyTarget } {
   const source = lockedSource(status, dependency);
   if (source !== 'registry') return { blockers: [nonRegistryBlocker(dependency, source)] };
   if (!dependency.direct && selection.kind === 'compatible') {
@@ -46,7 +46,7 @@ function directOrTransitiveTarget(
   selection: ApmPlanTargetSelection,
   currentVersion: string | undefined,
   targetVersion: string,
-): { readonly target?: ApmPlanDependencyTarget; readonly blockers: readonly ApmPlanBlocker[] } {
+): { readonly blockers: readonly ApmPlanBlocker[]; readonly target?: ApmPlanDependencyTarget } {
   const { declaration, direct, installRootId, name, packageId } = dependency;
   const base = {
     installRootId,

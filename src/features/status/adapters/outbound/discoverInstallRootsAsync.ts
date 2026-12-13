@@ -4,12 +4,12 @@ import type { ProjectInspection } from '@ankhorage/project-detector/types';
 import { pathExists } from '@ankhorage/utility/node/fs';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 
-import type { ApmPackageManagerName, ApmStatusDiagnostic } from '../../../../types/status.js';
 import type {
   ApmDiscoveredInstallRoot,
   ApmLockfileCandidate,
   ApmParsedPackageManifest,
 } from '../../../../types/status-inventory.js';
+import type { ApmPackageManagerName, ApmStatusDiagnostic } from '../../../../types/status.js';
 import { STATUS_LOCKFILES } from '../../constants/support.js';
 
 /*** Resolve nested independent install roots and package-manager selection from filesystem evidence. */
@@ -92,8 +92,8 @@ function selectManager(
 }
 
 interface ManagerSelection {
-  readonly manager: ApmDiscoveredInstallRoot['manager'];
   readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly manager: ApmDiscoveredInstallRoot['manager'];
 }
 
 interface ParsedPackageManager {

@@ -7,13 +7,14 @@ import type {
 import type { ApmMigrationDescriptor } from '../../../types/update-protocol.js';
 import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.js';
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
+
 import { isApmProjectMutation } from './isApmProjectMutation.js';
 import { mutationFitsClaim } from './mutationFitsClaim.js';
 import { projectScopesEqual } from './projectScopesEqual.js';
 
 interface MigrationPlanValidationResult {
-  readonly plan?: ApmMigrationPlanResult;
   readonly blockers: readonly ApmUpdateProtocolBlocker[];
+  readonly plan?: ApmMigrationPlanResult;
 }
 
 /*** Validate one runtime migration plan result before it becomes reviewable APM evidence. */

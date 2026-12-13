@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import {
   validateUpdateExtensionBinding,
   validateUpdateExtensionCapabilities,
@@ -10,7 +12,6 @@ import type {
   ApmUpdateDescriptor,
   ApmUpdateExtension,
 } from '@ankhorage/apm/types';
-import { expect, test } from 'bun:test';
 
 const sourceMigration = migration('source-migration', 'source');
 const targetMigration = migration('target-migration', 'target');
@@ -24,7 +25,7 @@ const descriptor: ApmUpdateDescriptor = {
   schemaVersion: 1,
   owner: { name: '@fixture/owner', version: '3.0.0' },
   history: {
-    supported: [{ sourceRange: '^2.0.0', mode: 'automatic' }],
+    supported: [{ mode: 'automatic', sourceRange: '^2.0.0' }],
     unsupported: [],
     downgrade: 'unsupported',
   },

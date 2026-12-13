@@ -4,6 +4,7 @@ import { expect, test } from 'bun:test';
 
 import type { ApmPlanDigestPort, ApmPlanResolutionPort } from '../../../types/plan.js';
 import type { ApmStatusDependency, ApmStatusResult } from '../../../types/status.js';
+
 import { planAsync } from './planAsync.js';
 
 const DIGEST: ApmPlanDigestPort = {
@@ -20,9 +21,9 @@ test('explicit transitive updates remain lock-only and keep OTA eligibility unkn
         selections: [
           {
             selector: {
+              installRootId: 'root',
               name: 'transitive-package',
               packageId: 'node_modules/parent/node_modules/transitive-package',
-              installRootId: 'root',
             },
             target: { kind: 'version', version: '1.1.0' },
           },
@@ -64,10 +65,10 @@ function transitiveResolutionPort(calls: string[]): ApmPlanResolutionPort {
         manager: request.manager,
         files: [
           {
-            path: 'package-lock.json',
-            kind: 'update',
-            beforeDigest: 'transitive-v1-lock',
             afterDigest: 'transitive-v1.1-lock',
+            beforeDigest: 'transitive-v1-lock',
+            kind: 'update',
+            path: 'package-lock.json',
           },
         ],
         packages: [
@@ -84,15 +85,15 @@ function transitiveResolutionPort(calls: string[]): ApmPlanResolutionPort {
           {
             id: 'root::node_modules/parent/node_modules/transitive-package',
             packageName: 'transitive-package',
-            version: '1.1.0',
             source: 'registry',
+            version: '1.1.0',
           },
         ],
         effects: {
-          projectWrites: false,
+          cache: 'manager-default',
           lifecycleScripts: false,
           network: 'allowed',
-          cache: 'manager-default',
+          projectWrites: false,
         },
         blockers: [],
         diagnostics: [],
@@ -136,25 +137,25 @@ function parentDependency(): ApmStatusDependency {
     name: 'parent',
     direct: true,
     declaration: {
-      ownerPath: 'package.json',
-      name: 'parent',
-      range: '^1.0.0',
       kind: 'dependency',
+      name: 'parent',
+      ownerPath: 'package.json',
+      range: '^1.0.0',
       resolvedPackageId: 'node_modules/parent',
     },
     lockedVersion: '1.0.0',
     installed: {
       packageId: 'node_modules/parent',
-      state: 'present',
       source: 'node-modules',
+      state: 'present',
       version: '1.0.0',
     },
     availability: {
-      packageId: 'node_modules/parent',
-      name: 'parent',
-      state: 'known',
-      latestVersion: '1.0.0',
       compatibleVersion: '1.0.0',
+      latestVersion: '1.0.0',
+      name: 'parent',
+      packageId: 'node_modules/parent',
+      state: 'known',
     },
     dependencyPaths: [['root::node_modules/parent']],
     findings: [],
@@ -192,7 +193,7 @@ function installRootFixture(
     id: 'root',
     rootPath: '/project',
     packagePaths: ['/project'],
-    manager: { state: 'selected', name: 'npm', version: '11.0.0', source: 'package-manager-field' },
+    manager: { name: 'npm', source: 'package-manager-field', state: 'selected', version: '11.0.0' },
     lockfile: {
       state: 'supported',
       path: '/project/package-lock.json',

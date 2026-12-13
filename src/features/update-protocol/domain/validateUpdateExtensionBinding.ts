@@ -3,6 +3,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import type { ApmExtensionArtifactIdentity } from '../../../types/update-extension.js';
 import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.js';
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
+
 import { isApmUpdateExtension } from './isApmUpdateExtension.js';
 
 /*** Validate loaded owner code against the exact immutable artifact identity selected by APM. */

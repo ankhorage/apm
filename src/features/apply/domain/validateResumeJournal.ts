@@ -1,6 +1,7 @@
 import type { ApmApplyBlocker, ApmApplyInput, ApmApplyJournal } from '../../../types/apply.js';
 import type { ApmPlanExecutorIdentity } from '../../../types/plan.js';
 import { executorMatches } from '../../plan/domain/executorMatches.js';
+
 import { createApplyBlocker } from './createApplyBlocker.js';
 
 /*** Validate journal identity and executor compatibility without treating applied changes as staleness. */
@@ -63,7 +64,7 @@ function executorIncompatibleBlocker(
 ): ApmApplyBlocker {
   return {
     code: 'apply.executor-incompatible',
-    scope: { kind: 'host', id: 'apm' },
+    scope: { id: 'apm', kind: 'host' },
     evidence: [executorKey(planned), executorKey(current)],
     reason:
       'Current APM/runtime executor does not match the executor frozen into the operation plan.',

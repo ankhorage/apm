@@ -1,5 +1,5 @@
-import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import type { ApmManagerInspectionInput } from '../../../../types/status-inventory.js';
+import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import { parseBunPackagePath } from '../../domain/parseBunPackagePath.js';
 import { resolveBunPackageId } from '../../domain/resolveBunPackageId.js';
 import { declarationPairs } from '../../utils/declarationPairs.js';

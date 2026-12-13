@@ -2,6 +2,7 @@ import type {
   ApmManagerInspectionInput,
   ApmManagerInspectionResult,
 } from '../../../../types/status-inventory.js';
+
 import { inspectYarnInstallationAsync } from './inspectYarnInstallationAsync.js';
 import { readYarnLockEvidenceAsync } from './readYarnLockEvidenceAsync.js';
 

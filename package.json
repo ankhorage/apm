@@ -1,17 +1,7 @@
 {
   "name": "@ankhorage/apm",
   "version": "0.8.17",
-  "type": "module",
   "description": "Headless project update analysis, planning, execution, recovery, and verification for Ankhorage tooling.",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/apm.git"
-  },
-  "homepage": "https://github.com/ankhorage/apm#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/apm/issues"
-  },
   "keywords": [
     "ankhorage",
     "cli",
@@ -21,14 +11,24 @@
     "typescript",
     "updates"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/apm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/apm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/apm/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE",
-    "CHANGELOG.md",
-    "examples"
-  ],
   "exports": {
     "./types": {
       "types": "./dist/types/public.d.ts",
@@ -55,20 +55,13 @@
   "bin": {
     "apm": "./dist/cli/runAsync.js"
   },
-  "publishConfig": {
-    "access": "public"
-  },
-  "engines": {
-    "node": ">=24"
-  },
-  "peerDependencies": {
-    "@ankhorage/ankh": "^0.13.1"
-  },
-  "peerDependenciesMeta": {
-    "@ankhorage/ankh": {
-      "optional": true
-    }
-  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "examples"
+  ],
   "ankh": {
     "category": "apm",
     "provider": "./dist/cli/provider.js",
@@ -140,18 +133,18 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "check-types": "tsc --noEmit -p tsconfig.json",
-    "typecheck": "bun run check-types",
-    "test": "bun test src",
-    "docs": "paradox",
     "changeset": "ankhorage-changeset",
-    "prepack": "bun run build",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "check-types": "tsc --noEmit -p tsconfig.json",
+    "docs": "paradox",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
     "knip:check": "ankhorage-knip",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "prepack": "bun run build",
+    "test": "bun test src",
+    "typecheck": "bun run check-types",
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
@@ -162,6 +155,14 @@
     "semver": "^7.8.6",
     "yaml": "^2.9.1"
   },
+  "peerDependencies": {
+    "@ankhorage/ankh": "^0.13.1"
+  },
+  "peerDependenciesMeta": {
+    "@ankhorage/ankh": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.10",
     "@ankhorage/capability": "^0.2.1",
@@ -171,6 +172,5 @@
     "@types/node": "^26.6.11",
     "@types/semver": "^7.8.0",
     "typescript": "~6.0.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import type { ApmCliContext } from '../types/cli.js';
+
 import { apply } from './commands/apply.js';
 import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';

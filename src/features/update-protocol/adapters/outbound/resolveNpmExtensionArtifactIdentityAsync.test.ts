@@ -6,11 +6,12 @@ import { expect, test } from 'bun:test';
 
 import type { ApmExtensionArtifactIdentityRequest } from '../../../../types/extension-artifact.js';
 import type { ApmRegistryFetch } from '../../../../types/registry.js';
+
 import { resolveNpmExtensionArtifactIdentityAsync } from './resolveNpmExtensionArtifactIdentityAsync.js';
 
 interface RecordedRequest {
+  readonly authorization: null | string;
   readonly url: string;
-  readonly authorization: string | null;
 }
 
 test('resolves exact dist integrity through project npmrc without leaking credentials', async () => {
@@ -28,11 +29,11 @@ test('resolves exact dist integrity through project npmrc without leaking creden
     expect(result).toEqual({
       state: 'resolved',
       artifact: {
-        role: 'target',
-        packageName: '@owner/package',
-        version: '2.0.0',
-        integrity: 'sha512-target-artifact',
         descriptorDigest: 'sha256:descriptor',
+        integrity: 'sha512-target-artifact',
+        packageName: '@owner/package',
+        role: 'target',
+        version: '2.0.0',
       },
       evidence: ['@owner/package', '2.0.0', 'sha512-target-artifact'],
     });
@@ -101,7 +102,7 @@ function createRecordingFetch(requests: RecordedRequest[]): ApmRegistryFetch {
   };
 }
 
-function requestUrl(input: string | URL | Request): string {
+function requestUrl(input: Request | string | URL): string {
   if (typeof input === 'string') return input;
   return input instanceof URL ? input.href : input.url;
 }

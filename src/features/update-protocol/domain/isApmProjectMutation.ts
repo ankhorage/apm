@@ -2,6 +2,7 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import type { ApmProjectMutation } from '../../../types/update-extension.js';
 import { isProtocolProjectPath } from '../utils/isProtocolProjectPath.js';
+
 import { isApmJsonValue } from './isApmJsonValue.js';
 import { isApmProjectScope } from './isApmProjectScope.js';
 

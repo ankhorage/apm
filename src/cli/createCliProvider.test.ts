@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import { createCliProvider } from './createCliProvider.js';
 
 describe('createCliProvider', () => {

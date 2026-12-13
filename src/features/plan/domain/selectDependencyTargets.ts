@@ -12,6 +12,7 @@ import type {
   ApmStatusDependency,
   ApmStatusResult,
 } from '../../../types/status.js';
+
 import { resolveExplicitDependencyTarget } from './resolveExplicitDependencyTarget.js';
 
 /*** Select deterministic dependency targets from one immutable status snapshot and policy. */
