@@ -35,41 +35,41 @@ export function parseBunPackageIdentity(key: string, value: unknown): BunPackage
 
 interface BunIdentity {
   readonly name: string;
-  readonly version?: string;
-  readonly peerContext?: string;
   readonly source: ApmLockedPackageEvidence['source'];
+  readonly peerContext?: string;
+  readonly version?: string;
 }
 
 type BunPackageIdentityResult =
+  | BunPackageIdentityRejection
   | {
-      readonly state: 'resolved';
       readonly identity: BunIdentity;
       readonly names: readonly string[];
-    }
-  | BunPackageIdentityRejection;
+      readonly state: 'resolved';
+    };
 
 interface BunPackageIdentityRejection {
-  readonly state: 'rejected';
-  readonly reason: string;
   readonly evidence: readonly string[];
+  readonly reason: string;
+  readonly state: 'rejected';
 }
 
 /*** Parse the package locator while retaining peer-variant identity for registry packages. */
 function parseLocator(locator: string, keyEvidence: string): LocatorResult {
   const match = /^(@[^/]+\/[^@]+|[^@]+)@(.+)$/u.exec(locator);
   if (match === null) {
-    return rejected(
-      `Bun lock instance locator format is unsupported. Instance: ${keyEvidence}.`,
-      [keyEvidence, 'locator:unsupported', boundedLocatorEvidence(locator)],
-    );
+    return rejected(`Bun lock instance locator format is unsupported. Instance: ${keyEvidence}.`, [
+      keyEvidence,
+      'locator:unsupported',
+      boundedLocatorEvidence(locator),
+    ]);
   }
-  const name = match[1];
-  const raw = match[2];
+  const [, name, raw] = match;
   if (name === undefined || raw === undefined) {
-    return rejected(
-      `Bun lock instance locator identity is incomplete. Instance: ${keyEvidence}.`,
-      [keyEvidence, 'locator:incomplete'],
-    );
+    return rejected(`Bun lock instance locator identity is incomplete. Instance: ${keyEvidence}.`, [
+      keyEvidence,
+      'locator:incomplete',
+    ]);
   }
   const source = bunSource(raw);
   const peerIndex = source === 'registry' ? raw.indexOf('+') : -1;
@@ -97,8 +97,7 @@ function parseLocator(locator: string, keyEvidence: string): LocatorResult {
 }
 
 type LocatorResult =
-  | { readonly state: 'resolved'; readonly identity: BunIdentity }
-  | BunPackageIdentityRejection;
+  BunPackageIdentityRejection | { readonly identity: BunIdentity; readonly state: 'resolved' };
 
 /*** Classify Bun locator sources before semantic-version handling. */
 function bunSource(value: string): ApmLockedPackageEvidence['source'] {

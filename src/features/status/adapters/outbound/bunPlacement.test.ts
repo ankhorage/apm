@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 import { expect, test } from 'bun:test';
+
+import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 
 import { inspectDependencyInventoryAsync } from '../../../../nodeApm.js';
 
@@ -14,13 +15,13 @@ test('retains scoped nested Bun instances, nearest edges and exact installed loc
       '@vendor/parent': [
         '@vendor/parent@1.0.0',
         '',
-        { dependencies: { dep: '^2.0.0', child: '*' } },
+        { dependencies: orderedDependencies(['dep', '^2.0.0'], ['child', '*']) },
       ],
       '@vendor/parent/dep': ['dep@2.0.0', '', {}],
       '@vendor/parent/child': [
         'child@1.0.0',
         '',
-        { dependencies: { dep: '^2.0.0', '@scope/leaf': '*' } },
+        { dependencies: orderedDependencies(['dep', '^2.0.0'], ['@scope/leaf', '*']) },
       ],
       '@scope/leaf': ['@scope/leaf@1.0.0', '', {}],
     });
@@ -156,6 +157,10 @@ function invalidInstanceDiagnostic(inventory: Awaited<ReturnType<typeof inspectA
   return inventory.diagnostics.find(({ code }) => code === 'status.lockfile.bun.invalid-instance');
 }
 
+function orderedDependencies(...entries: readonly (readonly [string, string])[]) {
+  return Object.fromEntries(entries);
+}
+
 /*** Exercise the Node inventory boundary with the published detector and a real isolated filesystem. */
 async function inspectAsync(root: string) {
   return inspectDependencyInventoryAsync({ inspection: await inspectProjectAsync(root) });
@@ -171,7 +176,7 @@ async function writeFixtureAsync(
     JSON.stringify({
       name: 'fixture',
       packageManager: 'bun@1.4.2',
-      dependencies: { dep: '^1.0.0', '@vendor/parent': '^1.0.0' },
+      dependencies: orderedDependencies(['dep', '^1.0.0'], ['@vendor/parent', '^1.0.0']),
     }),
   );
   await writeFile(

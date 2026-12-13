@@ -1,21 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { isRecord } from '@ankhorage/utility/object';
-import { parse as parseJsonc, type ParseError } from 'jsonc-parser';
+import { type ParseError, parse as parseJsonc } from 'jsonc-parser';
 
-import type {
-  ApmLockedPackageEvidence,
-  ApmStatusDiagnostic,
-} from '../../../../types/status.js';
+import { isRecord } from '@ankhorage/utility/object';
+
 import type {
   ApmManagerInspectionInput,
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
-import { parseBunPackagePath } from '../../domain/parseBunPackagePath.js';
+import type { ApmLockedPackageEvidence, ApmStatusDiagnostic } from '../../../../types/status.js';
 import { resolveBunPackageId } from '../../domain/resolveBunPackageId.js';
 import { optionalPackageId } from '../../utils/optionalPackageId.js';
 import { readStringEntries } from '../../utils/readStringEntries.js';
+
 import { isBunPackageOptionalOnCurrentHost } from './isBunPackageOptionalOnCurrentHost.js';
 import { parseBunPackageIdentity } from './parseBunPackageIdentity.js';
 import { readBunDirectResolutions } from './readBunDirectResolutions.js';
@@ -56,14 +54,14 @@ export async function readBunLockEvidenceAsync(
 
 interface BunLock {
   readonly lockfileVersion: 1 | 2;
-  readonly configVersion?: unknown;
   readonly packages: Record<string, unknown>;
+  readonly configVersion?: unknown;
 }
 
 interface ParsedBunTextLock {
-  readonly lock?: BunLock;
-  readonly raw: unknown;
   readonly parseErrorCount: number;
+  readonly raw: unknown;
+  readonly lock?: BunLock;
 }
 
 interface ParsedBunPackage {
@@ -206,39 +204,6 @@ function dependencyEdges(
     requested,
     ...optionalPackageId(resolveBunPackageId(from, name, packages)),
   }));
-}
-
-/*** Parse Bun's package locator while retaining peer-variant data when present. */
-function parseBunLocator(locator: string): BunIdentity | undefined {
-  const match = /^(@[^/]+\/[^@]+|[^@]+)@(.+)$/u.exec(locator);
-  if (match === null) return undefined;
-  const [, name, raw] = match;
-  if (name === undefined || raw === undefined) return undefined;
-  const source = bunSource(raw);
-  const peerIndex = source === 'registry' ? raw.indexOf('+') : -1;
-  const versionOrSource = peerIndex < 0 ? raw : raw.slice(0, peerIndex);
-  if (source === 'registry' && valid(versionOrSource) === null) return undefined;
-  return {
-    name,
-    ...(source === 'registry' ? { version: versionOrSource } : {}),
-    ...(peerIndex < 0 ? {} : { peerContext: raw.slice(peerIndex) }),
-    source,
-  };
-}
-
-/*** Classify Bun locator sources before semantic-version handling. */
-function bunSource(value: string): ApmLockedPackageEvidence['source'] {
-  if (value.startsWith('workspace:')) return 'workspace';
-  if (
-    value.startsWith('file:') ||
-    value.startsWith('./') ||
-    value.startsWith('../') ||
-    path.posix.isAbsolute(value) ||
-    path.win32.isAbsolute(value)
-  )
-    return 'file';
-  if (value.startsWith('git+') || value.startsWith('github:')) return 'git';
-  return 'registry';
 }
 
 /*** Return missing/binary/malformed Bun lock evidence without invoking Bun. */
