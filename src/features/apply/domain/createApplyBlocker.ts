@@ -24,48 +24,48 @@ export function createApplyBlocker(input: CreateApplyBlockerInput): ApmApplyBloc
 }
 
 type CreateApplyBlockerInput =
-  | ApplyStateBlockerInput
-  | ApplyRecoveryBlockerInput
   | ApplyFailedInput
+  | ApplyRecoveryBlockerInput
+  | ApplyStateBlockerInput
   | { readonly kind: 'plan-incomplete'; readonly plan: ApmPlanResult };
 
 type ApplyStateBlockerInput =
   | { readonly kind: 'cancelled'; readonly step: ApmPlanStep }
-  | { readonly kind: 'prerequisite-incomplete'; readonly step: ApmPlanStep }
+  | { readonly kind: 'journal-step-missing'; readonly step: ApmPlanStep }
   | {
       readonly kind: 'precondition-changed';
-      readonly step: ApmPlanStep;
       readonly observation: ApmApplyStepObservation;
+      readonly step: ApmPlanStep;
     }
-  | { readonly kind: 'journal-step-missing'; readonly step: ApmPlanStep };
+  | { readonly kind: 'prerequisite-incomplete'; readonly step: ApmPlanStep };
 
 type ApplyRecoveryBlockerInput =
   | {
-      readonly kind: 'uncertain-effect';
-      readonly step: ApmPlanStep;
-      readonly observation: ApmApplyStepObservation;
-    }
-  | {
-      readonly kind: 'unknown-execution';
-      readonly step: ApmPlanStep;
       readonly execution: ApmApplyStepExecutionResult;
-    }
-  | {
       readonly kind: 'output-mismatch';
-      readonly step: ApmPlanStep;
-      readonly execution: ApmApplyStepExecutionResult;
       readonly observation: ApmApplyStepObservation;
+      readonly step: ApmPlanStep;
     }
   | {
+      readonly execution: ApmApplyStepExecutionResult;
       readonly kind: 'rollback-failed';
       readonly step: ApmPlanStep;
+    }
+  | {
       readonly execution: ApmApplyStepExecutionResult;
+      readonly kind: 'unknown-execution';
+      readonly step: ApmPlanStep;
+    }
+  | {
+      readonly kind: 'uncertain-effect';
+      readonly observation: ApmApplyStepObservation;
+      readonly step: ApmPlanStep;
     };
 
 interface ApplyFailedInput {
+  readonly failure: ApmApplyFailure;
   readonly kind: 'step-failed';
   readonly step: ApmPlanStep;
-  readonly failure: ApmApplyFailure;
 }
 
 /*** Classify cancellation, prerequisite and project-precondition journal state failures. */

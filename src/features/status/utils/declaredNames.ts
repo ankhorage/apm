@@ -1,4 +1,5 @@
 import type { ApmManagerInspectionInput } from '../../../types/status-inventory.js';
+
 import { declarationPairs } from './declarationPairs.js';
 
 /*** List unique declared dependency names across all manifest dependency sections. */

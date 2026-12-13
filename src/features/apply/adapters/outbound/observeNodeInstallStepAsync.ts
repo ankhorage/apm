@@ -7,6 +7,7 @@ import type {
   ApmLockedPackageEvidence,
 } from '../../../../types/status.js';
 import { packageInstanceId } from '../../../../utils/packageInstanceId.js';
+
 import { inspectApplyDependencyInventoryAsync } from './inspectApplyDependencyInventoryAsync.js';
 
 /*** Observe whether the frozen lock graph is fully materialized for one reviewed install step. */
@@ -101,7 +102,7 @@ function packageObservation(
   return { state: 'pending', evidence: observations.map(({ id }) => id) };
 }
 
-type PackageState = 'satisfied' | 'pending' | 'unknown' | 'conflict';
+type PackageState = 'conflict' | 'pending' | 'satisfied' | 'unknown';
 
 interface PackageObservation {
   readonly id: string;

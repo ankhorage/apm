@@ -57,7 +57,7 @@ function commandExitCode(error: unknown): number {
 }
 
 /*** Read bounded child output without dynamic object indexing. */
-function commandOutput(error: unknown, field: 'stdout' | 'stderr'): string {
+function commandOutput(error: unknown, field: 'stderr' | 'stdout'): string {
   if (!isRecord(error)) return '';
   const value = field === 'stdout' ? error.stdout : error.stderr;
   return typeof value === 'string' ? value.slice(0, MAX_BUFFER_BYTES) : '';

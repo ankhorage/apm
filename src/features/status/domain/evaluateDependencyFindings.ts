@@ -20,12 +20,12 @@ export function evaluateDependencyFindings(
 }
 
 interface EvaluateDependencyFindingsInput {
+  readonly availability: ApmPackageAvailabilityEvidence;
+  readonly installed: ApmInstalledPackageEvidence;
   readonly packageId: string;
-  readonly lockfilePath?: string;
   readonly pkg: ApmLockedPackageEvidence;
   readonly declaration?: ApmDependencyDeclaration;
-  readonly installed: ApmInstalledPackageEvidence;
-  readonly availability: ApmPackageAvailabilityEvidence;
+  readonly lockfilePath?: string;
 }
 
 /*** Detect declaration/lock divergence only when both sides are semantic-version evidence. */
@@ -159,6 +159,6 @@ function constraintBlockedFinding(
 }
 
 /*** Build the common package scope for status findings. */
-function packageScope(packageId: string): { readonly kind: 'package'; readonly id: string } {
+function packageScope(packageId: string): { readonly id: string; readonly kind: 'package' } {
   return { kind: 'package', id: packageId };
 }

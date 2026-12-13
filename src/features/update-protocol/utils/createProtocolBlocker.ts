@@ -6,10 +6,10 @@ import type {
 /*** Build one immutable structured protocol blocker for domain validation. */
 export function createProtocolBlocker(input: {
   readonly code: ApmUpdateProtocolBlockerCode;
-  readonly kind: ApmUpdateProtocolBlocker['scope']['kind'];
-  readonly id?: string;
   readonly evidence: readonly string[];
+  readonly kind: ApmUpdateProtocolBlocker['scope']['kind'];
   readonly reason: string;
+  readonly id?: string;
   readonly nextAction?: string;
 }): ApmUpdateProtocolBlocker {
   return {

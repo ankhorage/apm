@@ -8,6 +8,7 @@ import type {
   ApmStatusHostPackage,
   ApmStatusResult,
 } from '../../../types/status.js';
+
 import { evaluateDependencies } from './evaluateDependencies.js';
 import { evaluateExtensionFindings } from './evaluateExtensionFindings.js';
 import { evaluateHostStatus } from './evaluateHostStatus.js';
@@ -51,11 +52,11 @@ export function evaluateStatus(input: EvaluateStatusInput): ApmStatusResult {
 }
 
 interface EvaluateStatusInput {
-  readonly inspection: ProjectInspection;
-  readonly inventory: ApmDependencyInventory;
   readonly availability: ApmAvailabilityEvidence;
   readonly extensions: ApmExtensionEvidence;
   readonly hostPackages: readonly ApmStatusHostPackage[];
+  readonly inspection: ProjectInspection;
+  readonly inventory: ApmDependencyInventory;
 }
 
 /*** Build the stable project summary from read-only Project Detector evidence. */

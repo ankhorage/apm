@@ -6,6 +6,7 @@ import type {
   ApmStatusDependency,
   ApmStatusResult,
 } from '../../../types/status.js';
+
 import { selectDependencyTargets } from './selectDependencyTargets.js';
 
 const SAFE_POLICY: ApmPlanPolicy = {
@@ -113,10 +114,10 @@ function rootFixture(
     rootPath: `/project/${dependency.installRootId}`,
     packagePaths: [`/project/${dependency.installRootId}`],
     manager: {
-      state: 'selected',
       name: 'npm',
-      version: '11.19.0',
       source: 'package-manager-field',
+      state: 'selected',
+      version: '11.19.0',
     },
     linker: 'node-modules',
     lockfile: {

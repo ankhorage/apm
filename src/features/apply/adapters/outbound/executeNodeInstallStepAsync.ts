@@ -1,12 +1,13 @@
 import type { ApmApplyJournal, ApmApplyStepExecutionResult } from '../../../../types/apply.js';
 import type { ApmPlanStep } from '../../../../types/plan.js';
 import { runPackageManagerCommandAsync } from '../../../../utils/runPackageManagerCommandAsync.js';
+
 import { buildPackageManagerInstallCommand } from './buildPackageManagerInstallCommand.js';
 
 type InstallExecution = Extract<ApmPlanStep['execution'], { readonly kind: 'install' }>;
 
 type ManagerIdentityResult =
-  { readonly observedVersion: string } | { readonly failure: ApmApplyStepExecutionResult };
+  { readonly failure: ApmApplyStepExecutionResult } | { readonly observedVersion: string };
 
 /*** Materialize the exact reviewed lock graph with the frozen package manager and script policy. */
 export async function executeNodeInstallStepAsync(
@@ -95,7 +96,7 @@ function invalidInstallStep(stepId: string): ApmApplyStepExecutionResult {
 function commandFailure(
   stepId: string,
   manager: string,
-  phase: 'version' | 'install',
+  phase: 'install' | 'version',
   exitCode: number,
 ): ApmApplyStepExecutionResult {
   return {

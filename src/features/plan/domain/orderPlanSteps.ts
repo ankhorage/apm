@@ -2,8 +2,8 @@ import type { ApmPlanBlocker, ApmPlanStep } from '../../../types/plan.js';
 
 /*** Topologically order plan steps with stable lexical tie-breaking and explicit cycle blockers. */
 export function orderPlanSteps(steps: readonly ApmPlanStep[]): {
-  readonly steps: readonly ApmPlanStep[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly steps: readonly ApmPlanStep[];
 } {
   const byId = new Map(steps.map((step) => [step.id, step]));
   const missing = steps.flatMap((step) =>

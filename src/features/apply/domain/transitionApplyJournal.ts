@@ -22,16 +22,16 @@ export function transitionApplyJournal(input: TransitionApplyJournalInput): ApmA
 
 interface TransitionApplyJournalInput {
   readonly journal: ApmApplyJournal;
-  readonly stepId: string;
-  readonly state: ApmApplyStepState;
   readonly now: string;
+  readonly state: ApmApplyStepState;
+  readonly stepId: string;
+  readonly clearFailure?: boolean;
+  readonly clearOperationFailure?: boolean;
   readonly evidence?: readonly string[];
   readonly failure?: ApmApplyFailure;
   readonly incrementAttempts?: boolean;
   readonly journalStatus?: ApmApplyJournalStatus;
   readonly operationFailure?: ApmApplyFailure;
-  readonly clearFailure?: boolean;
-  readonly clearOperationFailure?: boolean;
 }
 
 type ApplyStepJournal = ApmApplyJournal['steps'][number];

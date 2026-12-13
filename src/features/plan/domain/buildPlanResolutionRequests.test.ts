@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import type { ApmPlanPolicy } from '../../../types/plan.js';
 import type { ApmStatusDependency, ApmStatusResult } from '../../../types/status.js';
+
 import { buildPlanResolutionRequests } from './buildPlanResolutionRequests.js';
 
 const POLICY: ApmPlanPolicy = {
@@ -57,10 +58,10 @@ function statusFixture(dependency: ApmStatusDependency): ApmStatusResult {
         rootPath: '/project',
         packagePaths: ['/project'],
         manager: {
-          state: 'selected',
           name: 'bun',
-          version: '1.4.2',
           source: 'package-manager-field',
+          state: 'selected',
+          version: '1.4.2',
         },
         linker: 'isolated',
         lockfile: {
@@ -94,16 +95,16 @@ function optionalTransitiveDependency(): ApmStatusDependency {
     lockedVersion: '1.0.0',
     installed: {
       packageId: 'bun:optional-transitive',
-      state: 'absent',
-      source: 'bun-store',
       reason: 'Optional platform package is not installed on this host.',
+      source: 'bun-store',
+      state: 'absent',
     },
     availability: {
-      packageId: '.::bun:optional-transitive',
-      name: 'optional-transitive',
-      state: 'known',
-      latestVersion: '1.0.0',
       compatibleVersion: '1.0.0',
+      latestVersion: '1.0.0',
+      name: 'optional-transitive',
+      packageId: '.::bun:optional-transitive',
+      state: 'known',
     },
     dependencyPaths: [['.::bun:parent', '.::bun:optional-transitive']],
     findings: [],
@@ -118,18 +119,18 @@ function requiredAbsentDependency(): ApmStatusDependency {
     name: 'required-package',
     direct: true,
     declaration: {
-      ownerPath: 'package.json',
-      name: 'required-package',
-      range: '^1.0.0',
       kind: 'dependency',
+      name: 'required-package',
+      ownerPath: 'package.json',
+      range: '^1.0.0',
       resolvedPackageId: 'bun:required-package',
     },
     lockedVersion: '1.0.0',
     installed: {
       packageId: 'bun:required-package',
-      state: 'absent',
-      source: 'bun-store',
       reason: 'Required package is missing.',
+      source: 'bun-store',
+      state: 'absent',
     },
     availability: {
       packageId,

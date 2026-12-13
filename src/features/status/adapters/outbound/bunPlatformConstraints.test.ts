@@ -3,8 +3,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
 
-import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 import { expect, test } from 'bun:test';
+
+import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 
 import { inspectDependencyInventoryAsync } from '../../../../nodeApm.js';
 import type {
@@ -51,7 +52,7 @@ async function writePlatformFixtureAsync(root: string): Promise<void> {
     JSON.stringify({
       name: 'fixture',
       packageManager: 'bun@1.4.2',
-      dependencies: { required: '^1.0.0', 'excluded-by-os': '^1.0.0' },
+      dependencies: { 'excluded-by-os': '^1.0.0', required: '^1.0.0' },
     }),
   );
   await writeFile(

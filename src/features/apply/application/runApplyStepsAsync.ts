@@ -1,16 +1,17 @@
+import type { ApmApplyRunOutcome } from '../../../types/apply-runtime.js';
 import type {
   ApmApplyJournal,
   ApmApplyPorts,
   ApmApplyStepExecutionResult,
   ApmApplyStepObservation,
 } from '../../../types/apply.js';
-import type { ApmApplyRunOutcome } from '../../../types/apply-runtime.js';
 import type { ApmPlanStep } from '../../../types/plan.js';
 import type { ApmStatusDiagnostic } from '../../../types/status.js';
 import { applyStepRecoveryPolicy } from '../domain/applyStepRecoveryPolicy.js';
 import { createApplyBlocker } from '../domain/createApplyBlocker.js';
 import { createApplyFailure } from '../domain/createApplyFailure.js';
 import { decideApplyStepObservation } from '../domain/decideApplyStepObservation.js';
+
 import { finishApplyOperationAsync } from './finishApplyOperationAsync.js';
 import { persistApplyJournalAsync } from './persistApplyJournalAsync.js';
 
@@ -93,7 +94,7 @@ async function handleObservedStepAsync(
 
 /*** Convert one non-executable observation decision to its stable recovery blocker. */
 function observedRecoveryBlocker(
-  decision: 'recover-precondition' | 'recover-journal' | 'recover-uncertain',
+  decision: 'recover-journal' | 'recover-precondition' | 'recover-uncertain',
   step: ApmPlanStep,
   observation: ApmApplyStepObservation,
 ) {

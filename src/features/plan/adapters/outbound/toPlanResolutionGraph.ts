@@ -14,9 +14,9 @@ export function toPlanResolutionGraph(
   root: ApmInstallRootInventory,
   installRootId: string,
 ): {
-  readonly packages: readonly ApmPlanResolvedPackage[];
   readonly artifacts: readonly ApmPlanArtifactIdentity[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly packages: readonly ApmPlanResolvedPackage[];
 } {
   const directIds = new Set(
     root.declarations.flatMap(({ resolvedPackageId }) =>

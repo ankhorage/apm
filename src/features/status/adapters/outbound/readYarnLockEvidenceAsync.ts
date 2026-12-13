@@ -1,13 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { isRecord } from '@ankhorage/utility/object';
 import { parse as parseYaml } from 'yaml';
+
+import { isRecord } from '@ankhorage/utility/object';
 
 import type {
   ApmManagerInspectionInput,
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
+
 import { parseYarnLockEvidence } from './parseYarnLockEvidence.js';
 
 /*** Read Yarn Berry v8 lock evidence without loading PnP runtime code. */

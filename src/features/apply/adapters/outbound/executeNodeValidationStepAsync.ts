@@ -2,8 +2,9 @@ import { resolvePathWithinRoot } from '@ankhorage/utility/node/path';
 import { runProcessWithTimeout } from '@ankhorage/utility/node/process';
 
 import type { ApmApplyJournal, ApmApplyStepExecutionResult } from '../../../../types/apply.js';
-import type { ApmPlanStep } from '../../../../types/plan.js';
 import type { ApmPlanValidationCheck } from '../../../../types/plan-execution.js';
+import type { ApmPlanStep } from '../../../../types/plan.js';
+
 import { observeNodeInstallStepAsync } from './observeNodeInstallStepAsync.js';
 
 const DEFAULT_VALIDATION_TIMEOUT_MS = 120_000;

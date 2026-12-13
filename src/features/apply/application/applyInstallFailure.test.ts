@@ -11,9 +11,10 @@ import { createSha256PlanDigestPort } from '../../plan/adapters/outbound/createS
 import { createNodeApplyJournalPort } from '../adapters/outbound/createNodeApplyJournalPort.js';
 import { createNodeApplyStepPort } from '../adapters/outbound/createNodeApplyStepPort.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
+
 import { runApplyStepsAsync } from './runApplyStepsAsync.js';
 
-const PERMISSIONS = { ownerCode: false, lifecycleScripts: false, externalEffects: false } as const;
+const PERMISSIONS = { externalEffects: false, lifecycleScripts: false, ownerCode: false } as const;
 
 test('failed frozen install preserves unrelated files and leaves durable failure state', async () => {
   const rootPath = await mkdtemp(path.join(tmpdir(), 'apm-install-failure-'));

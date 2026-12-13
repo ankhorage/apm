@@ -12,54 +12,54 @@ import type {
 
 export type ApmPlanValidationCheck =
   | {
+      readonly args: readonly string[];
+      readonly executable: string;
       readonly id: string;
-      readonly kind: 'dependency-state';
+      readonly kind: 'command';
+      readonly cwd?: string;
+      readonly timeoutMs?: number;
     }
   | {
       readonly id: string;
-      readonly kind: 'command';
-      readonly executable: string;
-      readonly args: readonly string[];
-      readonly cwd?: string;
-      readonly timeoutMs?: number;
+      readonly kind: 'dependency-state';
     };
 
 export type ApmPlanStepExecution =
   | {
-      readonly kind: 'dependency-files';
-      readonly filePaths: readonly string[];
-    }
-  | {
-      readonly kind: 'install';
-      readonly installRootPath: string;
-      readonly manager: ApmPackageManagerName;
-      readonly managerVersion?: string;
-      readonly linker?: string;
-      readonly packageIds: readonly string[];
-      readonly lifecycleScripts: boolean;
-    }
-  | {
-      readonly kind: 'migration';
-      readonly descriptor: ApmMigrationDescriptor;
       readonly artifact: ApmExtensionArtifactIdentity;
+      readonly descriptor: ApmMigrationDescriptor;
+      readonly kind: 'migration';
       readonly plan: ApmMigrationPlanResult;
     }
   | {
-      readonly kind: 'projection';
-      readonly descriptor: ApmProjectionDescriptor;
       readonly artifact: ApmExtensionArtifactIdentity;
+      readonly descriptor: ApmProjectionDescriptor;
+      readonly kind: 'projection';
       readonly plan: ApmProjectionPlanResult;
     }
   | {
-      readonly kind: 'validation';
       readonly checks: readonly ApmPlanValidationCheck[];
+      readonly kind: 'validation';
     }
   | {
-      readonly kind: 'host-restart';
+      readonly effect: ApmReleaseEffect;
+      readonly kind: 'follow-up';
+    }
+  | {
+      readonly filePaths: readonly string[];
+      readonly kind: 'dependency-files';
+    }
+  | {
       readonly hostId: string;
+      readonly kind: 'host-restart';
       readonly requiredVersion: string;
     }
   | {
-      readonly kind: 'follow-up';
-      readonly effect: ApmReleaseEffect;
+      readonly installRootPath: string;
+      readonly kind: 'install';
+      readonly lifecycleScripts: boolean;
+      readonly manager: ApmPackageManagerName;
+      readonly packageIds: readonly string[];
+      readonly linker?: string;
+      readonly managerVersion?: string;
     };

@@ -2,26 +2,29 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 import { expect, test } from 'bun:test';
 
+import { inspectProjectAsync } from '@ankhorage/project-detector/node';
+
 import { inspectDependencyInventoryAsync } from '../../../../nodeApm.js';
+
+const CHILD_LOCK_DEPENDENCIES = Object.fromEntries([
+  ['dep', '^2.0.0'],
+  ['@scope/leaf', '*'],
+]);
+
+const PARENT_LOCK_DEPENDENCIES = Object.fromEntries([
+  ['dep', '^2.0.0'],
+  ['child', '*'],
+]);
 
 test('retains scoped nested Bun instances, nearest edges and exact installed locations', async () => {
   await withFixtureAsync(async (root) => {
     await writeFixtureAsync(root, {
       dep: ['dep@1.0.0', '', {}],
-      '@vendor/parent': [
-        '@vendor/parent@1.0.0',
-        '',
-        { dependencies: { dep: '^2.0.0', child: '*' } },
-      ],
+      '@vendor/parent': ['@vendor/parent@1.0.0', '', { dependencies: PARENT_LOCK_DEPENDENCIES }],
       '@vendor/parent/dep': ['dep@2.0.0', '', {}],
-      '@vendor/parent/child': [
-        'child@1.0.0',
-        '',
-        { dependencies: { dep: '^2.0.0', '@scope/leaf': '*' } },
-      ],
+      '@vendor/parent/child': ['child@1.0.0', '', { dependencies: CHILD_LOCK_DEPENDENCIES }],
       '@scope/leaf': ['@scope/leaf@1.0.0', '', {}],
     });
     await installAsync(root, 'node_modules/dep', 'dep', '1.0.0');
@@ -140,7 +143,7 @@ async function writeFixtureAsync(
     JSON.stringify({
       name: 'fixture',
       packageManager: 'bun@1.4.2',
-      dependencies: { dep: '^1.0.0', '@vendor/parent': '^1.0.0' },
+      dependencies: { '@vendor/parent': '^1.0.0', dep: '^1.0.0' },
     }),
   );
   await writeFile(

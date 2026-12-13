@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { ApmManagerInspectionInput } from '../../../../types/status-inventory.js';
+
 import { parseYarnLockEvidence } from './parseYarnLockEvidence.js';
 
 test('keeps Yarn root workspace as importer evidence without materializing it as a package', () => {
@@ -45,15 +46,15 @@ function managerInputFixture(): ApmManagerInspectionInput {
       id: '.',
       rootPath: '/project',
       manager: {
-        state: 'selected',
         name: 'yarn',
-        version: '4.9.2',
         source: 'package-manager-field',
+        state: 'selected',
+        version: '4.9.2',
       },
       lockfileCandidates: [
         {
-          manager: 'yarn',
           fileName: 'yarn.lock',
+          manager: 'yarn',
           path: '/project/yarn.lock',
         },
       ],

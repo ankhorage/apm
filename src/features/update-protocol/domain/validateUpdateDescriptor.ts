@@ -7,6 +7,7 @@ import type {
 } from '../../../types/update-validation.js';
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
 import { isProtocolPackageSubpath } from '../utils/isProtocolPackageSubpath.js';
+
 import { parseUpdateDescriptor } from './parseUpdateDescriptor.js';
 import { validateCompatibilityConstraints } from './validateCompatibilityConstraints.js';
 import { validateHistoryDescriptor } from './validateHistoryDescriptor.js';

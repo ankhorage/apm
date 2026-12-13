@@ -3,16 +3,16 @@ export type ApmUpdateProtocolVersion = 1;
 export type ApmUpdateDescriptorSchemaVersion = 1;
 
 export type ApmJsonValue =
-  | null
   | boolean
+  | null
   | number
-  | string
   | readonly ApmJsonValue[]
+  | string
   | { readonly [key: string]: ApmJsonValue };
 
 export interface ApmPackageUpdateMetadata {
-  readonly protocolVersion: ApmUpdateProtocolVersion;
   readonly descriptor: string;
+  readonly protocolVersion: ApmUpdateProtocolVersion;
 }
 
 export interface ApmUpdateOwnerIdentity {
@@ -21,25 +21,25 @@ export interface ApmUpdateOwnerIdentity {
 }
 
 export interface ApmSupportedSourceHistory {
+  readonly mode: 'automatic' | 'no-migration';
   readonly sourceRange: string;
   readonly stateRevision?: string;
-  readonly mode: 'automatic' | 'no-migration';
 }
 
 export interface ApmUnsupportedSourceHistory {
-  readonly sourceRange: string;
   readonly reason: string;
+  readonly sourceRange: string;
   readonly nextAction?: string;
 }
 
 export interface ApmUpdateHistoryDescriptor {
+  readonly downgrade: 'manual' | 'unsupported';
   readonly supported: readonly ApmSupportedSourceHistory[];
   readonly unsupported: readonly ApmUnsupportedSourceHistory[];
-  readonly downgrade: 'unsupported' | 'manual';
 }
 
 export interface ApmCompatibilityConstraint {
-  readonly kind: 'package' | 'node' | 'host' | 'framework';
+  readonly kind: 'framework' | 'host' | 'node' | 'package';
   readonly name: string;
   readonly range: string;
   readonly reason?: string;
@@ -55,7 +55,7 @@ export interface ApmMigrationTarget {
   readonly stateRevision?: string;
 }
 
-export type ApmMigrationArtifactRole = 'source' | 'target' | 'intermediate';
+export type ApmMigrationArtifactRole = 'intermediate' | 'source' | 'target';
 
 export interface ApmMigrationImplementation {
   readonly artifact: ApmMigrationArtifactRole;
@@ -63,11 +63,15 @@ export interface ApmMigrationImplementation {
 }
 
 export interface ApmMigrationPrerequisite {
-  readonly owner: string;
   readonly migrationId: string;
+  readonly owner: string;
 }
 
 export type ApmProjectScope =
+  | {
+      readonly kind: 'dynamic';
+      readonly scope: string;
+    }
   | {
       readonly kind: 'file';
       readonly path: string;
@@ -76,19 +80,15 @@ export type ApmProjectScope =
       readonly kind: 'json-pointer';
       readonly path: string;
       readonly pointer: string;
-    }
-  | {
-      readonly kind: 'dynamic';
-      readonly scope: string;
     };
 
 export type ApmMigrationSideEffect =
-  'project-files' | 'package-manifest' | 'package-installation' | 'external-service' | 'manual';
+  'external-service' | 'manual' | 'package-installation' | 'package-manifest' | 'project-files';
 
 export interface ApmMigrationVerificationRequirement {
+  readonly description: string;
   readonly kind: 'extension' | 'manual';
   readonly key?: string;
-  readonly description: string;
 }
 
 export interface ApmMigrationRecoveryDescriptor {
@@ -99,54 +99,54 @@ export interface ApmMigrationRecoveryDescriptor {
 }
 
 export interface ApmMigrationDescriptor {
-  readonly id: string;
+  readonly affectedScopes: readonly ApmProjectScope[];
   readonly checksum: string;
   readonly from: ApmMigrationSource;
-  readonly to: ApmMigrationTarget;
-  readonly phase: 'pre-install' | 'post-install';
+  readonly id: string;
   readonly implementation: ApmMigrationImplementation;
+  readonly phase: 'post-install' | 'pre-install';
   readonly prerequisites: readonly ApmMigrationPrerequisite[];
-  readonly affectedScopes: readonly ApmProjectScope[];
-  readonly sideEffects: readonly ApmMigrationSideEffect[];
-  readonly verification: readonly ApmMigrationVerificationRequirement[];
   readonly recovery: ApmMigrationRecoveryDescriptor;
+  readonly sideEffects: readonly ApmMigrationSideEffect[];
+  readonly to: ApmMigrationTarget;
+  readonly verification: readonly ApmMigrationVerificationRequirement[];
 }
 
 export interface ApmProjectionDescriptor {
-  readonly id: string;
   readonly claims: readonly ApmProjectScope[];
+  readonly id: string;
   readonly requiresExtension: boolean;
   readonly reason?: string;
 }
 
 export type ApmReleaseRequirementEffectKind =
-  'web-rebuild' | 'web-redeploy' | 'native-binary' | 'backend-prerequisite' | 'manual-review';
+  'backend-prerequisite' | 'manual-review' | 'native-binary' | 'web-rebuild' | 'web-redeploy';
 
 export interface ApmReleaseRequirementEffect {
-  readonly kind: ApmReleaseRequirementEffectKind;
-  readonly requirement: 'required' | 'not-required' | 'unknown';
   readonly evidence: readonly string[];
+  readonly kind: ApmReleaseRequirementEffectKind;
   readonly reason: string;
+  readonly requirement: 'not-required' | 'required' | 'unknown';
 }
 
 export interface ApmOtaEligibilityEffect {
-  readonly kind: 'ota-eligibility';
   readonly eligibility: 'eligible' | 'not-eligible' | 'unknown';
   readonly evidence: readonly string[];
+  readonly kind: 'ota-eligibility';
   readonly reason: string;
 }
 
-export type ApmReleaseEffect = ApmReleaseRequirementEffect | ApmOtaEligibilityEffect;
+export type ApmReleaseEffect = ApmOtaEligibilityEffect | ApmReleaseRequirementEffect;
 
 export interface ApmUpdateDescriptor {
+  readonly compatibility: readonly ApmCompatibilityConstraint[];
+  readonly effects: readonly ApmReleaseEffect[];
+  readonly history: ApmUpdateHistoryDescriptor;
+  readonly migrations: readonly ApmMigrationDescriptor[];
+  readonly owner: ApmUpdateOwnerIdentity;
+  readonly projections: readonly ApmProjectionDescriptor[];
   readonly protocolVersion: ApmUpdateProtocolVersion;
   readonly schemaVersion: ApmUpdateDescriptorSchemaVersion;
-  readonly owner: ApmUpdateOwnerIdentity;
-  readonly history: ApmUpdateHistoryDescriptor;
-  readonly compatibility: readonly ApmCompatibilityConstraint[];
-  readonly migrations: readonly ApmMigrationDescriptor[];
-  readonly projections: readonly ApmProjectionDescriptor[];
-  readonly effects: readonly ApmReleaseEffect[];
   readonly extension?: {
     readonly export: string;
   };

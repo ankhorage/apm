@@ -7,7 +7,7 @@ export function applyStatePaths(rootPath: string, operationId: string): ApplyOpe
 export function applyStatePaths(
   rootPath: string,
   operationId?: string,
-): ApplyStatePaths | ApplyOperationPaths {
+): ApplyOperationPaths | ApplyStatePaths {
   const apmRoot = path.join(path.resolve(rootPath), '.apm');
   const operationsRoot = path.join(apmRoot, 'operations');
   const base = {
@@ -27,12 +27,12 @@ export function applyStatePaths(
 
 interface ApplyStatePaths {
   readonly apmRoot: string;
-  readonly operationsRoot: string;
   readonly lockPath: string;
+  readonly operationsRoot: string;
 }
 
 interface ApplyOperationPaths extends ApplyStatePaths {
-  readonly operationRoot: string;
   readonly journalPath: string;
+  readonly operationRoot: string;
   readonly snapshotsRoot: string;
 }

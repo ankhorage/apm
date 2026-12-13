@@ -6,8 +6,8 @@ import { expect, test } from 'bun:test';
 
 import metadata from '../../../../package.json' with { type: 'json' };
 import type { ApmApplyJournal, ApmApplyPorts, ApmApplyStepPort } from '../../../types/apply.js';
-import type { ApmPlanResult, ApmPlanStep } from '../../../types/plan.js';
 import type { ApmPlanStepExecution } from '../../../types/plan-execution.js';
+import type { ApmPlanResult, ApmPlanStep } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
 import type { ApmMigrationDescriptor } from '../../../types/update-protocol.js';
 import { createSha256PlanDigestPort } from '../../plan/adapters/outbound/createSha256PlanDigestPort.js';
@@ -16,14 +16,15 @@ import { createNodeApplyJournalPort } from '../adapters/outbound/createNodeApply
 import { createNodeApplyLockPort } from '../adapters/outbound/createNodeApplyLockPort.js';
 import { createNodeApplyStepPort } from '../adapters/outbound/createNodeApplyStepPort.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
+
 import { applyAsync } from './applyAsync.js';
 
 const DIGEST = createSha256PlanDigestPort();
-const PERMISSIONS = { ownerCode: false, lifecycleScripts: false, externalEffects: false } as const;
+const PERMISSIONS = { externalEffects: false, lifecycleScripts: false, ownerCode: false } as const;
 const OWNER_PERMISSIONS = {
-  ownerCode: true,
-  lifecycleScripts: false,
   externalEffects: false,
+  lifecycleScripts: false,
+  ownerCode: true,
 } as const;
 const EXECUTOR = {
   apmVersion: metadata.version,
@@ -138,7 +139,7 @@ function migrationExecution(): Extract<ApmPlanStepExecution, { readonly kind: 'm
     prerequisites: [],
     affectedScopes: [{ kind: 'file', path: 'owned.json' }],
     sideEffects: ['project-files'],
-    verification: [{ kind: 'manual', description: 'Verify owned file.' }],
+    verification: [{ description: 'Verify owned file.', kind: 'manual' }],
     recovery: { idempotent: true, restartable: true, reversible: true },
   };
   const execution = planExecutionFixtures.migration(descriptor);
@@ -231,7 +232,7 @@ function emptyPlan(rootPath: string, fingerprint: string): ApmPlanResult {
 /*** Convert a fresh journal to durable process-interruption state after its effect started. */
 function interruptedJournal(
   plan: ApmPlanResult,
-  permissions: typeof PERMISSIONS | typeof OWNER_PERMISSIONS,
+  permissions: typeof OWNER_PERMISSIONS | typeof PERMISSIONS,
   operationId: string,
 ): ApmApplyJournal {
   const journal = createApplyJournal(plan, permissions, operationId, now());

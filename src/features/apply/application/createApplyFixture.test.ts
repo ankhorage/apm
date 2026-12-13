@@ -8,6 +8,7 @@ import type {
 import type { ApmPlanResult, ApmPlanStep } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
+
 import { applyAsync } from './applyAsync.js';
 
 /*** Provide independently owned fake ports and immutable reviewed states for apply/recovery behavior. */
@@ -26,24 +27,24 @@ export function createApplyFixture() {
   };
 }
 
-const PERMISSIONS = { ownerCode: false, lifecycleScripts: false, externalEffects: false } as const;
+const PERMISSIONS = { externalEffects: false, lifecycleScripts: false, ownerCode: false } as const;
 const EXECUTOR = { apmVersion: '0.4.0', runtime: 'node' as const, runtimeVersion: '24.0.0' };
 
 interface ApplyFixtureState {
-  journal?: ApmApplyJournal;
-  planValidationBlockers: Awaited<ReturnType<ApmApplyPorts['planValidation']['validateAsync']>>;
-  lockResult: ApmApplyLockAcquireResult;
-  recoveredLockResult: ApmApplyLockAcquireResult;
-  observation: ApmApplyStepObservation;
-  execution: ApmApplyStepExecutionResult;
   createdJournals: number;
-  writtenJournals: number;
-  releaseCalls: number;
-  observedStepIds: string[];
-  executedStepIds: string[];
-  lockCalls: number;
-  recoverCalls: number;
   executeCalls: number;
+  executedStepIds: string[];
+  execution: ApmApplyStepExecutionResult;
+  lockCalls: number;
+  lockResult: ApmApplyLockAcquireResult;
+  observation: ApmApplyStepObservation;
+  observedStepIds: string[];
+  planValidationBlockers: Awaited<ReturnType<ApmApplyPorts['planValidation']['validateAsync']>>;
+  recoverCalls: number;
+  recoveredLockResult: ApmApplyLockAcquireResult;
+  releaseCalls: number;
+  writtenJournals: number;
+  journal?: ApmApplyJournal;
 }
 
 /*** Build in-memory apply ports around independently owned fake boundaries. */
@@ -153,12 +154,12 @@ function planFixture(): ApmPlanResult {
     targets: [],
     files: [
       {
-        path: 'package.json',
-        kind: 'update',
-        beforeDigest: 'before',
+        afterContent: '{"updated":true}',
         afterDigest: 'after',
         beforeContent: '{}',
-        afterContent: '{"updated":true}',
+        beforeDigest: 'before',
+        kind: 'update',
+        path: 'package.json',
       },
     ],
     packages: [],

@@ -1,8 +1,8 @@
-import type { ApmPlanBlocker, ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type {
   ApmPackageManagerPlanCommand,
   ApmPlanCommandResult,
 } from '../../../../types/plan-staging.js';
+import type { ApmPlanBlocker, ApmPlanResolutionRequest } from '../../../../types/plan.js';
 
 /*** Classify native package-manager failures without embedding raw credential-bearing output. */
 export function toPlanCommandFailureBlocker(

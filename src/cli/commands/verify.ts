@@ -21,9 +21,9 @@ export const verify = {
 } satisfies ApmCliCommand;
 
 interface ParsedVerifyArguments {
-  readonly rootPath: string;
-  readonly operationId: string;
   readonly json: boolean;
+  readonly operationId: string;
+  readonly rootPath: string;
 }
 
 /*** Parse one explicit durable operation ID plus optional project directory. */

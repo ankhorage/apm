@@ -1,3 +1,4 @@
+import type { ApmApplyRunOutcome } from '../../../types/apply-runtime.js';
 import type {
   ApmApplyBlocker,
   ApmApplyInput,
@@ -6,12 +7,12 @@ import type {
   ApmApplyPorts,
   ApmApplyResult,
 } from '../../../types/apply.js';
-import type { ApmApplyRunOutcome } from '../../../types/apply-runtime.js';
 import type { ApmPlanBlocker } from '../../../types/plan.js';
 import { applyPermissionBlockers } from '../domain/applyPermissionBlockers.js';
 import { createApplyBlocker } from '../domain/createApplyBlocker.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
 import { validateResumeJournal } from '../domain/validateResumeJournal.js';
+
 import { persistApplyJournalAsync } from './persistApplyJournalAsync.js';
 import { runApplyStepsAsync } from './runApplyStepsAsync.js';
 
@@ -252,7 +253,7 @@ function toApplyValidationBlocker(blocker: ApmPlanBlocker): ApmApplyBlocker {
   const executor = blocker.code === 'plan.executor-incompatible';
   return {
     code: executor ? 'apply.executor-incompatible' : 'apply.plan-stale',
-    scope: executor ? { kind: 'host', id: 'apm' } : { kind: 'project' },
+    scope: executor ? { id: 'apm', kind: 'host' } : { kind: 'project' },
     evidence: blocker.evidence,
     reason: blocker.reason,
     ...(blocker.nextAction === undefined ? {} : { nextAction: blocker.nextAction }),

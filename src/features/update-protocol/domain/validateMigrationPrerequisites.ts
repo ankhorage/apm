@@ -16,8 +16,8 @@ export function validateMigrationPrerequisites(
 }
 
 interface MigrationNode {
-  readonly owner: string;
   readonly migration: ApmMigrationDescriptor;
+  readonly owner: string;
 }
 
 /*** Build one stable node map for all selected owner descriptors. */

@@ -1,6 +1,7 @@
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { ApmMigrationDescriptor } from '../../../types/update-protocol.js';
+
 import { isApmProjectScope } from './isApmProjectScope.js';
 
 /*** Validate one migration descriptor from untrusted static protocol data. */

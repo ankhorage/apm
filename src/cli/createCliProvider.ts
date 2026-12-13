@@ -2,6 +2,7 @@ import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 import type { Capability } from '@ankhorage/contracts/capability';
 
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import { apply } from './commands/apply.js';
 import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';

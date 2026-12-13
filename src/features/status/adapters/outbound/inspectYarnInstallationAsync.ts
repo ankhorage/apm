@@ -1,18 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { pathExists } from '@ankhorage/utility/node/fs';
-import { isRecord } from '@ankhorage/utility/object';
 import { parse as parseYaml } from 'yaml';
 
-import type {
-  ApmInstalledPackageEvidence,
-  ApmLockedPackageEvidence,
-} from '../../../../types/status.js';
+import { pathExists } from '@ankhorage/utility/node/fs';
+import { isRecord } from '@ankhorage/utility/object';
+
 import type {
   ApmManagerInspectionInput,
   ApmManagerInstallationEvidence,
 } from '../../../../types/status-inventory.js';
+import type {
+  ApmInstalledPackageEvidence,
+  ApmLockedPackageEvidence,
+} from '../../../../types/status.js';
 
 /*** Inspect Yarn installation markers without importing or executing `.pnp.cjs`. */
 export async function inspectYarnInstallationAsync(

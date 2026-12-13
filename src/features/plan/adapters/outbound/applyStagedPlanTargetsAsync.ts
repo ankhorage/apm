@@ -1,11 +1,12 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { resolvePathWithinRoot, toPortablePath } from '@ankhorage/utility/node/path';
 import { applyEdits, modify } from 'jsonc-parser';
 
-import type { ApmPlanDependencyTarget, ApmPlanResolutionRequest } from '../../../../types/plan.js';
+import { resolvePathWithinRoot, toPortablePath } from '@ankhorage/utility/node/path';
+
 import type { ApmPlanStage } from '../../../../types/plan-staging.js';
+import type { ApmPlanDependencyTarget, ApmPlanResolutionRequest } from '../../../../types/plan.js';
 
 /*** Freeze reviewed manifest expectations, then pin direct resolver input to exact target versions. */
 export async function applyStagedPlanTargetsAsync(
@@ -104,9 +105,9 @@ function dependencySection(
 
 /*** Preserve the manifest's dominant indentation and line-ending style. */
 function formattingOptions(content: string): {
+  readonly eol: string;
   readonly insertSpaces: true;
   readonly tabSize: number;
-  readonly eol: string;
 } {
   const indentation = /\n( +)"/u.exec(content)?.[1]?.length ?? 2;
   return {

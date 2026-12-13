@@ -44,11 +44,11 @@ export function createApplyFailure(input: CreateApplyFailureInput): ApmApplyFail
 }
 
 type CreateApplyFailureInput =
-  | { readonly kind: 'execution-exception'; readonly error: unknown }
+  | { readonly blocker: ApmApplyBlocker; readonly kind: 'blocker' }
+  | { readonly error: unknown; readonly kind: 'execution-exception' }
   | {
+      readonly execution: ApmApplyStepExecutionResult;
       readonly kind: 'known-execution';
       readonly step: ApmPlanStep;
-      readonly execution: ApmApplyStepExecutionResult;
     }
-  | { readonly kind: 'blocker'; readonly blocker: ApmApplyBlocker }
   | { readonly kind: 'cancelled'; readonly step: ApmPlanStep };

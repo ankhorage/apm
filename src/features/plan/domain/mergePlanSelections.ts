@@ -34,15 +34,15 @@ export function mergePlanSelections(
 }
 
 interface PlanSelectionMergeResult {
-  readonly policy: ApmPlanPolicy;
-  readonly changed: boolean;
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly changed: boolean;
+  readonly policy: ApmPlanPolicy;
 }
 
 interface PlanSelectionMergeState {
-  readonly selections: readonly ApmPlanPackageSelection[];
-  readonly changed: boolean;
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly changed: boolean;
+  readonly selections: readonly ApmPlanPackageSelection[];
 }
 
 /*** Merge one selection without mutating prior policy or silently overriding an existing target. */

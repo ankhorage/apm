@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import type {
   ApmExtensionExecutionContext,
   ApmExtensionProjectReadPort,
@@ -5,7 +7,6 @@ import type {
   ApmMigrationHandler,
   ApmUpdateExtension,
 } from '@ankhorage/apm/types';
-import { expect, test } from 'bun:test';
 
 import { executeMigrationExtensionAsync } from './executeMigrationExtensionAsync.js';
 import { planMigrationExtensionAsync } from './planMigrationExtensionAsync.js';
@@ -20,7 +21,7 @@ const migration: ApmMigrationDescriptor = {
   prerequisites: [],
   affectedScopes: [{ kind: 'json-pointer', path: 'app.json', pointer: '/schemaVersion' }],
   sideEffects: ['project-files'],
-  verification: [{ kind: 'extension', key: 'config-v2', description: 'Verify config schema v2.' }],
+  verification: [{ description: 'Verify config schema v2.', key: 'config-v2', kind: 'extension' }],
   recovery: { idempotent: true, restartable: true, reversible: false },
 };
 
@@ -29,11 +30,11 @@ const context: ApmExtensionExecutionContext = {
   sourceVersion: '1.5.0',
   targetVersion: '2.0.0',
   artifact: {
-    role: 'target',
-    packageName: '@fixture/owner',
-    version: '2.0.0',
-    integrity: 'sha512-target-artifact',
     descriptorDigest: 'sha256-target-descriptor',
+    integrity: 'sha512-target-artifact',
+    packageName: '@fixture/owner',
+    role: 'target',
+    version: '2.0.0',
   },
 };
 

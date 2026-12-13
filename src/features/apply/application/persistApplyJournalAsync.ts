@@ -27,27 +27,27 @@ export async function persistApplyJournalAsync(
   return next;
 }
 
-type PersistApplyJournalInput = PersistApplyStepInput | PersistApplyOperationInput;
+type PersistApplyJournalInput = PersistApplyOperationInput | PersistApplyStepInput;
 
 interface PersistApplyStepInput {
-  readonly kind: 'step';
   readonly journal: ApmApplyJournal;
-  readonly step: ApmPlanStep;
+  readonly kind: 'step';
   readonly state: ApmApplyStepState;
+  readonly step: ApmPlanStep;
+  readonly clearFailure?: boolean;
   readonly evidence?: readonly string[];
   readonly failure?: ApmApplyFailure;
   readonly incrementAttempts?: boolean;
-  readonly clearFailure?: boolean;
   readonly journalStatus?: ApmApplyJournalStatus;
   readonly operationFailure?: ApmApplyFailure;
 }
 
 interface PersistApplyOperationInput {
-  readonly kind: 'operation';
   readonly journal: ApmApplyJournal;
+  readonly kind: 'operation';
   readonly state: ApmApplyJournalStatus;
-  readonly failure?: ApmApplyFailure;
   readonly clearFailure?: boolean;
+  readonly failure?: ApmApplyFailure;
 }
 
 /*** Apply one immutable step transition before writing the durable journal. */

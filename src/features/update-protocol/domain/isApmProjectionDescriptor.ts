@@ -1,6 +1,7 @@
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { ApmProjectionDescriptor } from '../../../types/update-protocol.js';
+
 import { isApmProjectScope } from './isApmProjectScope.js';
 
 /*** Validate one projection descriptor from static protocol data. */

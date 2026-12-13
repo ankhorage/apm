@@ -2,14 +2,14 @@ import path from 'node:path';
 
 import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 
-import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type { ApmPlanStage } from '../../../../types/plan-staging.js';
+import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type { ApmInstallRootInventory, ApmStatusDiagnostic } from '../../../../types/status.js';
 import { inspectDependencyInventoryAsync } from '../../../status/adapters/outbound/inspectDependencyInventoryAsync.js';
 
 export interface ApmStagedPlanInventoryInspection {
-  readonly root?: ApmInstallRootInventory;
   readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly root?: ApmInstallRootInventory;
 }
 
 /*** Re-inspect the staged native lock graph using the same tested status adapters as project status. */

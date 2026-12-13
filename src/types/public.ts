@@ -1,13 +1,14 @@
-export type * from './apply.js';
 export type * from './apply-project.js';
+export type * from './apply.js';
 export type * from './extension-artifact.js';
-export type * from './plan.js';
 export type * from './plan-execution.js';
+export type * from './plan.js';
 export type {
   ApmRegistryAvailabilityOptions,
   ApmRegistryFetch,
   ApmRegistryRequestOptions,
 } from './registry.js';
+export type * from './status-project.js';
 export type {
   ApmAvailabilityEvidence,
   ApmAvailabilityRequest,
@@ -46,9 +47,8 @@ export type {
   ApmStatusProjectSummary,
   ApmStatusResult,
 } from './status.js';
-export type * from './status-project.js';
 export type * from './update-extension.js';
 export type * from './update-protocol.js';
 export type * from './update-validation.js';
-export type * from './verify.js';
 export type * from './verify-project.js';
+export type * from './verify.js';

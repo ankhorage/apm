@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
+
 import { toPlanCommandFailureBlocker } from './toPlanCommandFailureBlocker.js';
 
 const REQUEST: ApmPlanResolutionRequest = {

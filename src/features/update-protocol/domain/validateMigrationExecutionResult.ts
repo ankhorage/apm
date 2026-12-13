@@ -9,8 +9,8 @@ import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.
 import { createProtocolBlocker } from '../utils/createProtocolBlocker.js';
 
 interface MigrationExecutionValidationResult {
-  readonly execution?: ApmMigrationExecutionResult;
   readonly blockers: readonly ApmUpdateProtocolBlocker[];
+  readonly execution?: ApmMigrationExecutionResult;
 }
 
 /*** Validate runtime migration execution evidence against the exact reviewed mutation plan. */

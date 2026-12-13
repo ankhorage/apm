@@ -1,12 +1,12 @@
 export interface ApmPackageManagerCommand {
-  readonly executable: string;
   readonly args: readonly string[];
+  readonly executable: string;
 }
 
 export interface ApmPackageManagerCommandResult {
   readonly exitCode: number;
-  readonly stdout: string;
   readonly stderr: string;
+  readonly stdout: string;
 }
 
 export interface ApmPackageManagerCommandOptions {

@@ -7,123 +7,123 @@ import type {
 import type { ApmStatusDiagnostic, ApmStatusResult } from './status.js';
 
 export interface ApmApplyPermissions {
-  readonly ownerCode: boolean;
-  readonly lifecycleScripts: boolean;
   readonly externalEffects: boolean;
+  readonly lifecycleScripts: boolean;
+  readonly ownerCode: boolean;
 }
 
 export type ApmApplyInput =
   | {
-      readonly mode: 'start';
-      readonly plan: ApmPlanResult;
-      readonly permissions: ApmApplyPermissions;
-    }
-  | {
       readonly mode: 'resume';
-      readonly rootPath: string;
       readonly operationId: string;
       readonly permissions: ApmApplyPermissions;
+      readonly rootPath: string;
+    }
+  | {
+      readonly mode: 'start';
+      readonly permissions: ApmApplyPermissions;
+      readonly plan: ApmPlanResult;
     };
 
 export type ApmApplyJournalStatus =
-  'running' | 'completed' | 'failed' | 'cancelled' | 'recovery-required';
+  'cancelled' | 'completed' | 'failed' | 'recovery-required' | 'running';
 
 export type ApmApplyStepState =
-  | 'pending'
-  | 'intended'
-  | 'effect-started'
-  | 'effect-observed'
-  | 'committed'
-  | 'failed'
   | 'cancelled'
+  | 'committed'
+  | 'effect-observed'
+  | 'effect-started'
+  | 'failed'
+  | 'intended'
+  | 'pending'
   | 'recovery-required';
 
 export interface ApmApplyFailure {
   readonly code: string;
-  readonly reason: string;
   readonly evidence: readonly string[];
+  readonly reason: string;
   readonly nextAction?: string;
 }
 
 export interface ApmApplyStepJournal {
-  readonly stepId: string;
-  readonly state: ApmApplyStepState;
   readonly attempts: number;
-  readonly updatedAt: string;
   readonly evidence: readonly string[];
+  readonly state: ApmApplyStepState;
+  readonly stepId: string;
+  readonly updatedAt: string;
   readonly failure?: ApmApplyFailure;
 }
 
 export interface ApmApplyJournal {
-  readonly schemaVersion: 1;
-  readonly operationId: string;
-  readonly rootPath: string;
-  readonly plan: ApmPlanResult;
-  readonly permissions: ApmApplyPermissions;
-  readonly status: ApmApplyJournalStatus;
   readonly createdAt: string;
-  readonly updatedAt: string;
+  readonly operationId: string;
+  readonly permissions: ApmApplyPermissions;
+  readonly plan: ApmPlanResult;
+  readonly rootPath: string;
+  readonly schemaVersion: 1;
+  readonly status: ApmApplyJournalStatus;
   readonly steps: readonly ApmApplyStepJournal[];
+  readonly updatedAt: string;
   readonly failure?: ApmApplyFailure;
 }
 
 export interface ApmApplyLockIdentity {
-  readonly schemaVersion: 1;
-  readonly operationId: string;
-  readonly planId: string;
-  readonly pid: number;
-  readonly hostname: string;
   readonly acquiredAt: string;
+  readonly hostname: string;
+  readonly operationId: string;
+  readonly pid: number;
+  readonly planId: string;
+  readonly schemaVersion: 1;
 }
 
 export type ApmApplyLockAcquireResult =
   | {
-      readonly state: 'acquired';
-      readonly lock: ApmApplyLockIdentity;
-    }
-  | {
-      readonly state: 'conflict' | 'stale';
       readonly lock: ApmApplyLockIdentity;
       readonly reason: string;
+      readonly state: 'conflict' | 'stale';
+    }
+  | {
+      readonly lock: ApmApplyLockIdentity;
+      readonly state: 'acquired';
     };
 
 export interface ApmApplyStepObservation {
-  readonly state: 'pending' | 'satisfied' | 'conflict' | 'unknown';
   readonly evidence: readonly string[];
+  readonly state: 'conflict' | 'pending' | 'satisfied' | 'unknown';
   readonly reason?: string;
 }
 
 export interface ApmApplyStepExecutionResult {
-  readonly state: 'completed' | 'failed' | 'unknown';
-  readonly evidence: readonly string[];
   readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly evidence: readonly string[];
+  readonly state: 'completed' | 'failed' | 'unknown';
   readonly failure?: ApmApplyFailure;
 }
 
 export type ApmApplyBlockerCode =
-  | 'apply.plan-incomplete'
-  | 'apply.plan-stale'
+  | 'apply.cancelled'
   | 'apply.executor-incompatible'
+  | 'apply.journal-invalid'
   | 'apply.lock-conflict'
   | 'apply.operation-not-found'
-  | 'apply.journal-invalid'
-  | 'apply.permission-required'
-  | 'apply.prerequisite-incomplete'
-  | 'apply.precondition-changed'
   | 'apply.output-mismatch'
-  | 'apply.step-failed'
+  | 'apply.permission-required'
+  | 'apply.plan-incomplete'
+  | 'apply.plan-stale'
+  | 'apply.precondition-changed'
+  | 'apply.prerequisite-incomplete'
   | 'apply.recovery-required'
-  | 'apply.cancelled';
+  | 'apply.step-failed';
 
 export interface ApmApplyBlocker {
   readonly code: ApmApplyBlockerCode;
+  readonly evidence: readonly string[];
+  readonly reason: string;
   readonly scope: {
-    readonly kind: 'project' | 'operation' | 'step' | 'host';
+    readonly kind: 'host' | 'operation' | 'project' | 'step';
     readonly id?: string;
     readonly path?: string;
   };
-  readonly evidence: readonly string[];
-  readonly reason: string;
   readonly nextAction?: string;
 }
 
@@ -137,15 +137,15 @@ export interface ApmApplyOperationIdPort {
 
 export interface ApmApplyLockPort {
   readonly acquireAsync: (input: {
-    readonly rootPath: string;
     readonly operationId: string;
     readonly planId: string;
     readonly resume: boolean;
+    readonly rootPath: string;
   }) => Promise<ApmApplyLockAcquireResult>;
   readonly recoverStaleAsync: (input: {
-    readonly rootPath: string;
     readonly operationId: string;
     readonly planId: string;
+    readonly rootPath: string;
     readonly stale: ApmApplyLockIdentity;
   }) => Promise<ApmApplyLockAcquireResult>;
   readonly releaseAsync: (rootPath: string, operationId: string) => Promise<void>;
@@ -166,9 +166,9 @@ export interface ApmApplyStatusPort {
 
 export interface ApmApplyPlanValidationPort {
   readonly validateAsync: (input: {
+    readonly executor: ApmPlanExecutorIdentity;
     readonly plan: ApmPlanResult;
     readonly status: ApmStatusResult;
-    readonly executor: ApmPlanExecutorIdentity;
   }) => Promise<readonly ApmPlanBlocker[]>;
 }
 
@@ -177,14 +177,14 @@ export interface ApmApplyExecutorIdentityPort {
 }
 
 export interface ApmApplyStepPort {
-  readonly observeAsync: (input: {
-    readonly journal: ApmApplyJournal;
-    readonly step: ApmPlanStep;
-  }) => Promise<ApmApplyStepObservation>;
   readonly executeAsync: (input: {
     readonly journal: ApmApplyJournal;
     readonly step: ApmPlanStep;
   }) => Promise<ApmApplyStepExecutionResult>;
+  readonly observeAsync: (input: {
+    readonly journal: ApmApplyJournal;
+    readonly step: ApmPlanStep;
+  }) => Promise<ApmApplyStepObservation>;
   readonly rollbackAsync: (input: {
     readonly journal: ApmApplyJournal;
     readonly step: ApmPlanStep;
@@ -192,10 +192,10 @@ export interface ApmApplyStepPort {
 }
 
 export interface ApmApplyProgressEvent {
-  readonly operationId: string;
-  readonly stepId?: string;
-  readonly state: ApmApplyJournalStatus | ApmApplyStepState;
   readonly message: string;
+  readonly operationId: string;
+  readonly state: ApmApplyJournalStatus | ApmApplyStepState;
+  readonly stepId?: string;
 }
 
 export interface ApmApplyProgressPort {
@@ -208,29 +208,29 @@ export interface ApmApplyCancellationPort {
 
 export interface ApmApplyPorts {
   readonly clock: ApmApplyClockPort;
-  readonly operationId: ApmApplyOperationIdPort;
-  readonly lock: ApmApplyLockPort;
-  readonly journal: ApmApplyJournalPort;
-  readonly status: ApmApplyStatusPort;
-  readonly planValidation: ApmApplyPlanValidationPort;
   readonly executor: ApmApplyExecutorIdentityPort;
+  readonly journal: ApmApplyJournalPort;
+  readonly lock: ApmApplyLockPort;
+  readonly operationId: ApmApplyOperationIdPort;
+  readonly planValidation: ApmApplyPlanValidationPort;
+  readonly status: ApmApplyStatusPort;
   readonly step: ApmApplyStepPort;
-  readonly progress?: ApmApplyProgressPort;
   readonly cancellation?: ApmApplyCancellationPort;
+  readonly progress?: ApmApplyProgressPort;
 }
 
 export type ApmApplyResultStatus =
-  'completed' | 'blocked' | 'failed' | 'cancelled' | 'recovery-required';
+  'blocked' | 'cancelled' | 'completed' | 'failed' | 'recovery-required';
 
 export interface ApmApplyResult {
-  readonly schemaVersion: 1;
+  readonly blockers: readonly ApmApplyBlocker[];
+  readonly complete: boolean;
+  readonly diagnostics: readonly ApmStatusDiagnostic[];
   readonly operation: 'apply';
   readonly operationId: string;
-  readonly planId?: string;
   readonly rootPath: string;
+  readonly schemaVersion: 1;
   readonly status: ApmApplyResultStatus;
-  readonly complete: boolean;
   readonly journal?: ApmApplyJournal;
-  readonly blockers: readonly ApmApplyBlocker[];
-  readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly planId?: string;
 }

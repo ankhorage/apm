@@ -7,9 +7,9 @@ import type { ApmRegistryConfig } from '../types/status-registry.js';
 
 /*** Read npm-compatible user/project registry configuration without returning credential values. */
 export async function readRegistryConfigAsync(input: {
-  readonly rootPath: string;
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly home: string;
+  readonly rootPath: string;
 }): Promise<ApmRegistryConfig> {
   const envValues = new Map(Object.entries(input.env));
   const userValues = await readNpmrcAsync(path.join(input.home, '.npmrc'), envValues);

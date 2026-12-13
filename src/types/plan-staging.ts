@@ -1,23 +1,23 @@
 export interface ApmPlanStageFile {
   readonly relativePath: string;
+  readonly role: 'configuration' | 'mutable';
   readonly sourcePath: string;
   readonly stagedPath: string;
-  readonly role: 'mutable' | 'configuration';
   readonly beforeContent?: string;
 }
 
 export interface ApmPlanStage {
-  readonly rootPath: string;
   readonly files: readonly ApmPlanStageFile[];
+  readonly rootPath: string;
 }
 
 export interface ApmPackageManagerPlanCommand {
-  readonly executable: string;
   readonly args: readonly string[];
+  readonly executable: string;
 }
 
 export interface ApmPlanCommandResult {
   readonly exitCode: number;
-  readonly stdout: string;
   readonly stderr: string;
+  readonly stdout: string;
 }

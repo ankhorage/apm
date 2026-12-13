@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import type { ProjectInspection } from '@ankhorage/project-detector/types';
 import { expect, test } from 'bun:test';
+
+import type { ProjectInspection } from '@ankhorage/project-detector/types';
 
 import { inspectDependencyInventoryAsync } from './inspectDependencyInventoryAsync.js';
 

@@ -4,6 +4,7 @@ import type {
   ApmPlanPolicy,
 } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
+
 import { buildPlanInputFingerprintSource } from './buildPlanInputFingerprintSource.js';
 
 /*** Create the semantic plan fingerprint while recording registry freshness outside fingerprint validity. */

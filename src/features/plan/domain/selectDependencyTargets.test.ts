@@ -6,6 +6,7 @@ import type {
   ApmStatusDependency,
   ApmStatusResult,
 } from '../../../types/status.js';
+
 import { selectDependencyTargets } from './selectDependencyTargets.js';
 
 const SAFE_POLICY: ApmPlanPolicy = {
@@ -60,7 +61,7 @@ test('explicit targets resolve manager-native source behind global status identi
     selections: [
       {
         selector: { name: 'example-package', packageId: dependency.packageId },
-        target: { kind: 'version', version: '2.0.0', manifestRange: '^2.0.0' },
+        target: { kind: 'version', manifestRange: '^2.0.0', version: '2.0.0' },
       },
     ],
   });
@@ -134,8 +135,8 @@ test('explicit transitive targets remain lock-only and do not gain a direct decl
 });
 
 interface DependencyFixtureOptions {
-  readonly packageId?: string;
   readonly ownerPath?: string;
+  readonly packageId?: string;
   readonly resolvedPackageId?: string;
 }
 
@@ -178,10 +179,10 @@ function installRootFixture(dependencies: readonly ApmStatusDependency[]): ApmIn
     rootPath: '/project',
     packagePaths: ['/project'],
     manager: {
-      state: 'selected',
       name: 'npm',
-      version: '11.0.0',
       source: 'package-manager-field',
+      state: 'selected',
+      version: '11.0.0',
     },
     lockfile: {
       state: 'supported',

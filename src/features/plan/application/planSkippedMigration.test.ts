@@ -12,6 +12,7 @@ import type { ApmStatusResult } from '../../../types/status.js';
 import type { ApmUpdateDescriptor } from '../../../types/update-protocol.js';
 import type { ApmUpdateProtocolBlocker } from '../../../types/update-validation.js';
 import { resolveMigrationPath } from '../../update-protocol/domain/resolveMigrationPath.js';
+
 import { planExecutionFixtures } from './fixtures/planExecutionFixtures.js';
 import { createNpmInstallRootFixture } from './fixtures/planStatusFixtures.js';
 import { planAsync } from './planAsync.js';
@@ -28,8 +29,8 @@ test('skipping releases preserves the complete deterministic package-owned migra
         dependencyUpdates: 'selected',
         selections: [
           {
-            selector: { name: '@owner/package', installRootId: 'root', ownerPath: 'package.json' },
-            target: { kind: 'version', version: '3.0.0', manifestRange: '^3.0.0' },
+            selector: { installRootId: 'root', name: '@owner/package', ownerPath: 'package.json' },
+            target: { kind: 'version', manifestRange: '^3.0.0', version: '3.0.0' },
           },
         ],
       },
@@ -64,10 +65,10 @@ function migrationResolutionPort(): ApmPlanResolutionPort {
         manager: request.manager,
         files: [
           {
-            path: 'package-lock.json',
-            kind: 'update',
-            beforeDigest: 'owner-v1-lock',
             afterDigest: 'owner-v3-lock',
+            beforeDigest: 'owner-v1-lock',
+            kind: 'update',
+            path: 'package-lock.json',
           },
         ],
         packages: [
@@ -83,17 +84,17 @@ function migrationResolutionPort(): ApmPlanResolutionPort {
         artifacts: [
           {
             id: 'root::node_modules/@owner/package',
-            packageName: '@owner/package',
-            version: '3.0.0',
-            source: 'registry',
             integrity: 'sha512-owner-v3',
+            packageName: '@owner/package',
+            source: 'registry',
+            version: '3.0.0',
           },
         ],
         effects: {
-          projectWrites: false,
+          cache: 'manager-default',
           lifecycleScripts: false,
           network: 'allowed',
-          cache: 'manager-default',
+          projectWrites: false,
         },
         blockers: [],
         diagnostics: [],
@@ -177,7 +178,7 @@ function migrationDescriptor(): ApmUpdateDescriptor {
     schemaVersion: 1,
     owner: { name: '@owner/package', version: '3.0.0' },
     history: {
-      supported: [{ sourceRange: '>=1.0.0 <3.0.0', mode: 'automatic' }],
+      supported: [{ mode: 'automatic', sourceRange: '>=1.0.0 <3.0.0' }],
       unsupported: [],
       downgrade: 'unsupported',
     },
@@ -266,25 +267,25 @@ function ownerDependencyFixture(): ApmStatusResult['dependencies'][number] {
     name: '@owner/package',
     direct: true,
     declaration: {
-      ownerPath: 'package.json',
-      name: '@owner/package',
-      range: '^1.0.0',
       kind: 'dependency',
+      name: '@owner/package',
+      ownerPath: 'package.json',
+      range: '^1.0.0',
       resolvedPackageId: 'node_modules/@owner/package',
     },
     lockedVersion: '1.0.0',
     installed: {
       packageId: 'node_modules/@owner/package',
-      state: 'present',
       source: 'node-modules',
+      state: 'present',
       version: '1.0.0',
     },
     availability: {
-      packageId: 'node_modules/@owner/package',
-      name: '@owner/package',
-      state: 'known',
-      latestVersion: '3.0.0',
       compatibleVersion: '1.0.0',
+      latestVersion: '3.0.0',
+      name: '@owner/package',
+      packageId: 'node_modules/@owner/package',
+      state: 'known',
     },
     dependencyPaths: [['root::node_modules/@owner/package']],
     findings: [],

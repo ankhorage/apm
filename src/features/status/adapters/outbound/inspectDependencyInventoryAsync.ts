@@ -1,17 +1,18 @@
 import type { ProjectInspection } from '@ankhorage/project-detector/types';
 
 import type {
+  ApmDiscoveredInstallRoot,
+  ApmManagerInspectionResult,
+  ApmParsedPackageManifest,
+} from '../../../../types/status-inventory.js';
+import type {
   ApmDependencyDeclaration,
   ApmDependencyInventory,
   ApmInstallRootInventory,
   ApmStatusDiagnostic,
 } from '../../../../types/status.js';
-import type {
-  ApmDiscoveredInstallRoot,
-  ApmManagerInspectionResult,
-  ApmParsedPackageManifest,
-} from '../../../../types/status-inventory.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
+
 import { discoverInstallRootsAsync } from './discoverInstallRootsAsync.js';
 import { inspectBunRootAsync } from './inspectBunRootAsync.js';
 import { inspectNpmRootAsync } from './inspectNpmRootAsync.js';
@@ -43,8 +44,8 @@ export async function inspectDependencyInventoryAsync(input: {
 }
 
 interface ManifestEvidence {
-  readonly manifests: readonly ApmParsedPackageManifest[];
   readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly manifests: readonly ApmParsedPackageManifest[];
 }
 
 /*** Read package manifests independently so one malformed package does not hide other evidence. */

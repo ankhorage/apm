@@ -10,6 +10,7 @@ import type {
   ApmPlanResolutionRequest,
 } from '../../../types/plan.js';
 import type { ApmStatusDependency, ApmStatusResult } from '../../../types/status.js';
+
 import { planAsync } from './planAsync.js';
 
 const DIGEST: ApmPlanDigestPort = {
@@ -174,7 +175,7 @@ function resolutionResult(request: ApmPlanResolutionRequest) {
 function exactSelection(name: string): ApmPlanPackageSelection {
   return {
     selector: { name, installRootId: 'root', ownerPath: 'package.json' },
-    target: { kind: 'version', version: '2.0.0', manifestRange: '^2.0.0' },
+    target: { kind: 'version', manifestRange: '^2.0.0', version: '2.0.0' },
   };
 }
 
@@ -249,10 +250,10 @@ function installRootFixture(
     rootPath: '/project',
     packagePaths: ['/project'],
     manager: {
-      state: 'selected',
       name: 'npm',
-      version: '11.0.0',
       source: 'package-manager-field',
+      state: 'selected',
+      version: '11.0.0',
     },
     lockfile: {
       state: 'supported',

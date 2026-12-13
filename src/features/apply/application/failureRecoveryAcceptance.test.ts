@@ -15,11 +15,12 @@ import { createNodeApplyJournalPort } from '../adapters/outbound/createNodeApply
 import { createNodeApplyLockPort } from '../adapters/outbound/createNodeApplyLockPort.js';
 import { createNodeApplyStepPort } from '../adapters/outbound/createNodeApplyStepPort.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
+
 import { applyAsync } from './applyAsync.js';
 import { runApplyStepsAsync } from './runApplyStepsAsync.js';
 
 const DIGEST = createSha256PlanDigestPort();
-const PERMISSIONS = { ownerCode: false, lifecycleScripts: false, externalEffects: false } as const;
+const PERMISSIONS = { externalEffects: false, lifecycleScripts: false, ownerCode: false } as const;
 const EXECUTOR = {
   apmVersion: metadata.version,
   runtime: 'node' as const,

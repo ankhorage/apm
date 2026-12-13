@@ -35,10 +35,10 @@ export function resolveMigrationPath(input: ApmMigrationPathInput): ApmMigration
 }
 
 interface MigrationState {
-  readonly version: string;
-  readonly stateRevision?: string;
   readonly completedMigrations: readonly ApmCompletedMigrationEvidence[];
   readonly migrations: readonly ApmMigrationDescriptor[];
+  readonly version: string;
+  readonly stateRevision?: string;
 }
 
 /*** Validate exact source/target version syntax before graph traversal. */

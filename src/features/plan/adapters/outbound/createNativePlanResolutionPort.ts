@@ -1,20 +1,21 @@
 import { rm } from 'node:fs/promises';
 
 import type {
+  ApmPackageManagerPlanCommand,
+  ApmPlanCommandResult,
+  ApmPlanStage,
+} from '../../../../types/plan-staging.js';
+import type {
   ApmPlanBlocker,
   ApmPlanResolutionPort,
   ApmPlanResolutionRequest,
   ApmPlanResolutionResult,
 } from '../../../../types/plan.js';
-import type {
-  ApmPackageManagerPlanCommand,
-  ApmPlanCommandResult,
-  ApmPlanStage,
-} from '../../../../types/plan-staging.js';
 import type { ApmStatusDiagnostic } from '../../../../types/status.js';
 import { runPackageManagerCommandAsync } from '../../../../utils/runPackageManagerCommandAsync.js';
 import { createFailedPlanResolution } from '../../domain/createFailedPlanResolution.js';
 import { createPlanResolutionEffects } from '../../domain/createPlanResolutionEffects.js';
+
 import { applyStagedPlanTargetsAsync } from './applyStagedPlanTargetsAsync.js';
 import { buildPackageManagerPlanCommands } from './buildPackageManagerPlanCommands.js';
 import { buildPackageManagerPlanReconciliationCommand } from './buildPackageManagerPlanReconciliationCommand.js';
@@ -153,7 +154,7 @@ function versionCommand(request: ApmPlanResolutionRequest): ApmPackageManagerPla
 function managerVersion(
   result: ApmPlanCommandResult,
   request: ApmPlanResolutionRequest,
-): Pick<ApmPlanResolutionResult, 'managerVersion'> | object {
+): object | Pick<ApmPlanResolutionResult, 'managerVersion'> {
   const actual = result.stdout.trim();
   const version = actual === '' ? request.managerVersion : actual;
   return version === undefined ? {} : { managerVersion: version };

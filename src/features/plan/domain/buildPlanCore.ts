@@ -13,7 +13,7 @@ import type { ApmReleaseEffect } from '../../../types/update-protocol.js';
 /*** Build the immutable plan payload and expose executable diffs only when every planning gate passed. */
 export function buildPlanCore(
   input: BuildPlanCoreInput,
-): Omit<ApmPlanResult, 'schemaVersion' | 'operation' | 'id'> {
+): Omit<ApmPlanResult, 'id' | 'operation' | 'schemaVersion'> {
   const executable =
     input.planInput.status.complete &&
     input.resolutions.every(({ complete }) => complete) &&
@@ -42,15 +42,15 @@ export function buildPlanCore(
 }
 
 interface BuildPlanCoreInput {
+  readonly blockers: readonly ApmPlanBlocker[];
+  readonly effects: readonly ApmReleaseEffect[];
+  readonly inputFingerprint: ApmPlanInputFingerprint;
   readonly planInput: ApmPlanInput;
   readonly policy: ApmPlanPolicy;
-  readonly inputFingerprint: ApmPlanInputFingerprint;
-  readonly targets: ApmPlanResult['targets'];
-  readonly resolutions: readonly ApmPlanResolutionResult[];
   readonly protocol: ApmPlanProtocolResult;
-  readonly effects: readonly ApmReleaseEffect[];
+  readonly resolutions: readonly ApmPlanResolutionResult[];
   readonly steps: readonly ApmPlanStep[];
-  readonly blockers: readonly ApmPlanBlocker[];
+  readonly targets: ApmPlanResult['targets'];
 }
 
 /*** Merge native and owner-reviewed file diffs in stable path order. */

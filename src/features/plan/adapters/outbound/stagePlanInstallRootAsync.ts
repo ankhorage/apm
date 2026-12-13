@@ -4,8 +4,8 @@ import path from 'node:path';
 
 import { resolvePathWithinRoot, toPortablePath } from '@ankhorage/utility/node/path';
 
-import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-staging.js';
+import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import { readOptionalTextAsync } from '../../utils/readOptionalTextAsync.js';
 
 const CONFIG_FILES = [

@@ -5,6 +5,7 @@ import type {
   ApmPlanResult,
 } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
+
 import { createPlanInputFingerprintAsync } from './createPlanInputFingerprintAsync.js';
 import { executorMatches } from './executorMatches.js';
 
@@ -44,7 +45,7 @@ function executorMismatchBlocker(
 ): ApmPlanBlocker {
   return {
     code: 'plan.executor-incompatible',
-    scope: { kind: 'host', id: 'apm' },
+    scope: { id: 'apm', kind: 'host' },
     evidence: [executorKey(planned), executorKey(current)],
     reason:
       'Current APM/runtime executor does not match the executor frozen into the reviewed plan.',

@@ -4,22 +4,22 @@ import type { ApmStatusDiagnostic, ApmStatusFinding, ApmStatusResult } from './s
 import type { ApmReleaseEffect } from './update-protocol.js';
 
 export interface ApmVerifyInput {
-  readonly rootPath: string;
   readonly operationId: string;
+  readonly rootPath: string;
 }
 
-export type ApmVerifyCheckStatus = 'passed' | 'failed' | 'unknown' | 'skipped';
+export type ApmVerifyCheckStatus = 'failed' | 'passed' | 'skipped' | 'unknown';
 
 export type ApmVerifyCheckKind =
-  'operation' | 'dependency-state' | 'migration' | 'projection' | 'validation';
+  'dependency-state' | 'migration' | 'operation' | 'projection' | 'validation';
 
 export interface ApmVerifyCheckResult {
+  readonly evidence: readonly string[];
   readonly id: string;
   readonly kind: ApmVerifyCheckKind;
   readonly status: ApmVerifyCheckStatus;
-  readonly evidence: readonly string[];
-  readonly reason?: string;
   readonly nextAction?: string;
+  readonly reason?: string;
 }
 
 export interface ApmVerifyJournalPort {
@@ -37,8 +37,8 @@ export interface ApmVerifyStepPort {
   readonly verifyAsync: (input: {
     readonly journal: ApmApplyJournal;
     readonly plan: ApmPlanResult;
-    readonly step: ApmPlanStep;
     readonly status: ApmStatusResult;
+    readonly step: ApmPlanStep;
   }) => Promise<readonly ApmVerifyCheckResult[]>;
 }
 
@@ -49,14 +49,14 @@ export interface ApmVerifyPorts {
 }
 
 export interface ApmVerifyResult {
-  readonly schemaVersion: 1;
-  readonly operation: 'verify';
-  readonly operationId: string;
-  readonly planId?: string;
-  readonly rootPath: string;
-  readonly verified: boolean;
   readonly checks: readonly ApmVerifyCheckResult[];
+  readonly diagnostics: readonly ApmStatusDiagnostic[];
   readonly findings: readonly ApmStatusFinding[];
   readonly followUp: readonly ApmReleaseEffect[];
-  readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly operation: 'verify';
+  readonly operationId: string;
+  readonly rootPath: string;
+  readonly schemaVersion: 1;
+  readonly verified: boolean;
+  readonly planId?: string;
 }

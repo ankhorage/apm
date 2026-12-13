@@ -40,18 +40,18 @@ export async function planAsync(input: ApmPlanInput, ports: ApmPlanPorts): Promi
 }
 
 interface PlanEvidence {
-  readonly targets: ApmPlanResult['targets'];
-  readonly resolutions: readonly ApmPlanResolutionResult[];
-  readonly protocol: ApmPlanProtocolResult;
-  readonly effects: readonly ApmReleaseEffect[];
-  readonly steps: ApmPlanResult['steps'];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly effects: readonly ApmReleaseEffect[];
+  readonly protocol: ApmPlanProtocolResult;
+  readonly resolutions: readonly ApmPlanResolutionResult[];
+  readonly steps: ApmPlanResult['steps'];
+  readonly targets: ApmPlanResult['targets'];
 }
 
 interface DependencyIterationEvidence {
-  readonly targets: ApmPlanResult['targets'];
-  readonly resolutions: readonly ApmPlanResolutionResult[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly resolutions: readonly ApmPlanResolutionResult[];
+  readonly targets: ApmPlanResult['targets'];
 }
 
 /*** Resolve dependency and owner requirements repeatedly until the reviewed target graph converges. */

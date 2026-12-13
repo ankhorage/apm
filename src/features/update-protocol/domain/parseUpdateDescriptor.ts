@@ -1,6 +1,7 @@
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { ApmUpdateDescriptor } from '../../../types/update-protocol.js';
+
 import { isApmCompatibilityConstraint } from './isApmCompatibilityConstraint.js';
 import { isApmMigrationDescriptor } from './isApmMigrationDescriptor.js';
 import { isApmProjectionDescriptor } from './isApmProjectionDescriptor.js';
@@ -26,16 +27,16 @@ export function parseUpdateDescriptor(value: unknown): ApmUpdateDescriptor | und
 }
 
 interface DescriptorIdentity {
-  readonly owner: ApmUpdateDescriptor['owner'];
   readonly history: ApmUpdateDescriptor['history'];
+  readonly owner: ApmUpdateDescriptor['owner'];
   readonly extension?: ApmUpdateDescriptor['extension'];
 }
 
 interface DescriptorCapabilities {
   readonly compatibility: ApmUpdateDescriptor['compatibility'];
+  readonly effects: ApmUpdateDescriptor['effects'];
   readonly migrations: ApmUpdateDescriptor['migrations'];
   readonly projections: ApmUpdateDescriptor['projections'];
-  readonly effects: ApmUpdateDescriptor['effects'];
 }
 
 /*** Narrow static metadata to the protocol/schema header supported by this APM release. */

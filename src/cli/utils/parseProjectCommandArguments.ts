@@ -3,9 +3,9 @@ import path from 'node:path';
 import type { ApmStatusAvailabilityMode } from '../../types/status.js';
 
 interface ParsedProjectCommandArguments {
+  readonly availability: ApmStatusAvailabilityMode;
   readonly json: boolean;
   readonly rootPath: string;
-  readonly availability: ApmStatusAvailabilityMode;
 }
 
 /*** Parse the shared `[directory] [--json] [--offline]` shape of read-only project commands. */

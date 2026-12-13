@@ -1,4 +1,5 @@
 import type { ApmPlanStepExecution } from './plan-execution.js';
+import type { ApmProjectStatusPort } from './status-project.js';
 import type {
   ApmPackageManagerName,
   ApmStatusAvailabilityMode,
@@ -6,16 +7,15 @@ import type {
   ApmStatusFinding,
   ApmStatusResult,
 } from './status.js';
-import type { ApmProjectStatusPort } from './status-project.js';
 import type { ApmReleaseEffect } from './update-protocol.js';
 
-export type ApmPlanDependencyUpdateMode = 'safe' | 'selected' | 'none';
+export type ApmPlanDependencyUpdateMode = 'none' | 'safe' | 'selected';
 
 export interface ApmPlanPackageSelector {
   readonly name: string;
-  readonly packageId?: string;
   readonly installRootId?: string;
   readonly ownerPath?: string;
+  readonly packageId?: string;
 }
 
 export type ApmPlanTargetSelection =
@@ -28,8 +28,8 @@ export type ApmPlanTargetSelection =
   | {
       readonly kind: 'version';
       readonly version: string;
-      readonly allowPrerelease?: boolean;
       readonly allowDowngrade?: boolean;
+      readonly allowPrerelease?: boolean;
       readonly manifestRange?: string;
     };
 
@@ -40,137 +40,137 @@ export interface ApmPlanPackageSelection {
 
 export interface ApmPlanPolicyInput {
   readonly dependencyUpdates?: ApmPlanDependencyUpdateMode;
-  readonly selections?: readonly ApmPlanPackageSelection[];
+  readonly maxGeneratorIterations?: number;
   readonly repairInstallations?: boolean;
   readonly repairProjections?: boolean;
-  readonly maxGeneratorIterations?: number;
+  readonly selections?: readonly ApmPlanPackageSelection[];
 }
 
 export interface ApmPlanPolicy {
   readonly dependencyUpdates: ApmPlanDependencyUpdateMode;
-  readonly selections: readonly ApmPlanPackageSelection[];
+  readonly maxGeneratorIterations: number;
   readonly repairInstallations: boolean;
   readonly repairProjections: boolean;
-  readonly maxGeneratorIterations: number;
+  readonly selections: readonly ApmPlanPackageSelection[];
 }
 
 export type ApmPlanBlockerCode =
-  | 'plan.status-incomplete'
-  | 'plan.selection-not-found'
+  | 'plan.artifact-identity-unknown'
+  | 'plan.downgrade-not-allowed'
+  | 'plan.executor-incompatible'
+  | 'plan.generator-nonconvergent'
+  | 'plan.generator-selection-conflict'
+  | 'plan.host-upgrade-required'
+  | 'plan.input-changed'
+  | 'plan.native-impact-unknown'
+  | 'plan.non-registry-selection-unsupported'
+  | 'plan.peer-conflict'
+  | 'plan.prerelease-not-allowed'
+  | 'plan.protocol-unavailable'
+  | 'plan.resolution-failed'
   | 'plan.selection-ambiguous'
   | 'plan.selection-conflict'
-  | 'plan.target-unavailable'
-  | 'plan.target-invalid'
-  | 'plan.prerelease-not-allowed'
-  | 'plan.downgrade-not-allowed'
-  | 'plan.non-registry-selection-unsupported'
-  | 'plan.resolution-failed'
-  | 'plan.artifact-identity-unknown'
-  | 'plan.peer-conflict'
-  | 'plan.protocol-unavailable'
-  | 'plan.generator-selection-conflict'
-  | 'plan.generator-nonconvergent'
+  | 'plan.selection-not-found'
+  | 'plan.status-incomplete'
   | 'plan.step-cycle'
-  | 'plan.host-upgrade-required'
-  | 'plan.executor-incompatible'
-  | 'plan.input-changed'
-  | 'plan.native-impact-unknown';
+  | 'plan.target-invalid'
+  | 'plan.target-unavailable';
 
 export interface ApmPlanBlockerScope {
-  readonly kind: 'project' | 'install-root' | 'package' | 'migration' | 'projection' | 'host';
+  readonly kind: 'host' | 'install-root' | 'migration' | 'package' | 'project' | 'projection';
   readonly id?: string;
   readonly path?: string;
 }
 
 export interface ApmPlanBlocker {
-  readonly code: ApmPlanBlockerCode | `protocol.${string}`;
-  readonly scope: ApmPlanBlockerScope;
+  readonly code: `protocol.${string}` | ApmPlanBlockerCode;
   readonly evidence: readonly string[];
   readonly reason: string;
+  readonly scope: ApmPlanBlockerScope;
   readonly nextAction?: string;
 }
 
 export interface ApmPlanDependencyTarget {
-  readonly installRootId: string;
-  readonly packageId: string;
-  readonly name: string;
   readonly direct: boolean;
-  readonly ownerPath?: string;
-  readonly kind?: 'dependency' | 'development' | 'optional' | 'peer' | 'peer-optional';
+  readonly installRootId: string;
+  readonly name: string;
+  readonly packageId: string;
+  readonly reason: string;
+  readonly source: 'compatible' | 'exact' | 'latest';
+  readonly targetVersion: string;
   readonly currentRange?: string;
   readonly currentVersion?: string;
-  readonly targetVersion: string;
+  readonly kind?: 'dependency' | 'development' | 'optional' | 'peer' | 'peer-optional';
+  readonly ownerPath?: string;
   readonly targetRange?: string;
-  readonly source: 'compatible' | 'latest' | 'exact';
-  readonly reason: string;
 }
 
 export interface ApmPlanTargetSelectionResult {
-  readonly targets: readonly ApmPlanDependencyTarget[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly targets: readonly ApmPlanDependencyTarget[];
 }
 
 export interface ApmPlanFileChange {
+  readonly kind: 'create' | 'delete' | 'update';
   readonly path: string;
-  readonly kind: 'create' | 'update' | 'delete';
-  readonly beforeDigest?: string;
+  readonly afterContent?: string;
   readonly afterDigest?: string;
   readonly beforeContent?: string;
-  readonly afterContent?: string;
+  readonly beforeDigest?: string;
 }
 
 export interface ApmPlanArtifactIdentity {
   readonly id: string;
   readonly packageName: string;
-  readonly version?: string;
-  readonly source: 'registry' | 'workspace' | 'file' | 'git';
+  readonly source: 'file' | 'git' | 'registry' | 'workspace';
   readonly integrity?: string;
   readonly resolved?: string;
+  readonly version?: string;
 }
 
 export interface ApmPlanResolvedPackage {
+  readonly dependencies: readonly string[];
+  readonly direct: boolean;
   readonly id: string;
   readonly name: string;
-  readonly version?: string;
-  readonly direct: boolean;
   readonly source: ApmPlanArtifactIdentity['source'];
   readonly integrity?: string;
-  readonly dependencies: readonly string[];
   readonly peerContext?: string;
+  readonly version?: string;
 }
 
 export interface ApmPlanResolutionRequest {
-  readonly rootPath: string;
   readonly installRootId: string;
   readonly installRootPath: string;
-  readonly packagePaths: readonly string[];
-  readonly lockfilePath?: string;
   readonly manager: ApmPackageManagerName;
-  readonly managerVersion?: string;
-  readonly linker?: string;
+  readonly packagePaths: readonly string[];
+  readonly rootPath: string;
   readonly targets: readonly ApmPlanDependencyTarget[];
+  readonly linker?: string;
+  readonly lockfilePath?: string;
+  readonly managerVersion?: string;
 }
 
 export interface ApmPlanResolutionEffects {
-  readonly projectWrites: false;
+  readonly cache: 'isolated' | 'manager-default';
   readonly lifecycleScripts: false;
   readonly network: 'allowed' | 'offline';
-  readonly cache: 'manager-default' | 'isolated';
+  readonly projectWrites: false;
 }
 
 export interface ApmPlanResolutionResult {
+  readonly artifacts: readonly ApmPlanArtifactIdentity[];
+  readonly blockers: readonly ApmPlanBlocker[];
+  readonly complete: boolean;
+  readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly effects: ApmPlanResolutionEffects;
+  readonly files: readonly ApmPlanFileChange[];
   readonly installRootId: string;
   readonly installRootPath: string;
-  readonly complete: boolean;
   readonly manager: ApmPackageManagerName;
-  readonly managerVersion?: string;
-  readonly linker?: string;
-  readonly files: readonly ApmPlanFileChange[];
   readonly packages: readonly ApmPlanResolvedPackage[];
-  readonly artifacts: readonly ApmPlanArtifactIdentity[];
-  readonly effects: ApmPlanResolutionEffects;
-  readonly blockers: readonly ApmPlanBlocker[];
-  readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly linker?: string;
+  readonly managerVersion?: string;
 }
 
 export interface ApmPlanResolutionPort {
@@ -179,14 +179,14 @@ export interface ApmPlanResolutionPort {
 
 export interface ApmPlanExecutorIdentity {
   readonly apmVersion: string;
-  readonly runtime: 'node' | 'browser' | 'other';
+  readonly runtime: 'browser' | 'node' | 'other';
   readonly runtimeVersion?: string;
 }
 
 export interface ApmPlanInput {
+  readonly executor: ApmPlanExecutorIdentity;
   readonly status: ApmStatusResult;
   readonly policy?: ApmPlanPolicyInput;
-  readonly executor: ApmPlanExecutorIdentity;
 }
 
 export interface ApmPlanProjectInput {
@@ -200,47 +200,47 @@ export interface ApmPlanDigestPort {
 }
 
 export interface ApmPlanInputFingerprint {
-  readonly value: string;
-  readonly statusSchemaVersion: number;
   readonly availabilityCheckedAt: readonly string[];
+  readonly statusSchemaVersion: number;
+  readonly value: string;
 }
 
 export interface ApmPlanStep {
+  readonly evidence: readonly string[];
+  readonly execution: ApmPlanStepExecution;
   readonly id: string;
   readonly kind:
     | 'dependency-files'
+    | 'follow-up'
+    | 'host-restart'
     | 'install'
     | 'migration'
     | 'projection'
-    | 'validation'
-    | 'host-restart'
-    | 'follow-up';
+    | 'validation';
   readonly prerequisites: readonly string[];
+  readonly reason: string;
   readonly installRootId?: string;
   readonly owner?: string;
-  readonly reason: string;
-  readonly evidence: readonly string[];
-  readonly execution: ApmPlanStepExecution;
 }
 
 export interface ApmPlanProtocolRequest {
-  readonly status: ApmStatusResult;
-  readonly policy: ApmPlanPolicy;
   readonly inputFingerprint: ApmPlanInputFingerprint;
-  readonly targets: readonly ApmPlanDependencyTarget[];
+  readonly policy: ApmPlanPolicy;
   readonly resolutions: readonly ApmPlanResolutionResult[];
+  readonly status: ApmStatusResult;
+  readonly targets: readonly ApmPlanDependencyTarget[];
 }
 
 export interface ApmPlanProtocolResult {
-  readonly complete: boolean;
-  readonly requiredSelections: readonly ApmPlanPackageSelection[];
-  readonly files: readonly ApmPlanFileChange[];
   readonly artifacts: readonly ApmPlanArtifactIdentity[];
-  readonly steps: readonly ApmPlanStep[];
-  readonly effects: readonly ApmReleaseEffect[];
-  readonly findings: readonly ApmStatusFinding[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly complete: boolean;
   readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly effects: readonly ApmReleaseEffect[];
+  readonly files: readonly ApmPlanFileChange[];
+  readonly findings: readonly ApmStatusFinding[];
+  readonly requiredSelections: readonly ApmPlanPackageSelection[];
+  readonly steps: readonly ApmPlanStep[];
 }
 
 export interface ApmPlanProtocolPort {
@@ -259,21 +259,21 @@ export interface ApmPlanPorts {
 }
 
 export interface ApmPlanResult {
-  readonly schemaVersion: 2;
-  readonly operation: 'plan';
-  readonly id: string;
-  readonly rootPath: string;
-  readonly complete: boolean;
-  readonly policy: ApmPlanPolicy;
-  readonly executor: ApmPlanExecutorIdentity;
-  readonly inputFingerprint: ApmPlanInputFingerprint;
-  readonly targets: readonly ApmPlanDependencyTarget[];
-  readonly files: readonly ApmPlanFileChange[];
-  readonly packages: readonly ApmPlanResolvedPackage[];
   readonly artifacts: readonly ApmPlanArtifactIdentity[];
-  readonly steps: readonly ApmPlanStep[];
-  readonly effects: readonly ApmReleaseEffect[];
-  readonly findings: readonly ApmStatusFinding[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly complete: boolean;
   readonly diagnostics: readonly ApmStatusDiagnostic[];
+  readonly effects: readonly ApmReleaseEffect[];
+  readonly executor: ApmPlanExecutorIdentity;
+  readonly files: readonly ApmPlanFileChange[];
+  readonly findings: readonly ApmStatusFinding[];
+  readonly id: string;
+  readonly inputFingerprint: ApmPlanInputFingerprint;
+  readonly operation: 'plan';
+  readonly packages: readonly ApmPlanResolvedPackage[];
+  readonly policy: ApmPlanPolicy;
+  readonly rootPath: string;
+  readonly schemaVersion: 2;
+  readonly steps: readonly ApmPlanStep[];
+  readonly targets: readonly ApmPlanDependencyTarget[];
 }

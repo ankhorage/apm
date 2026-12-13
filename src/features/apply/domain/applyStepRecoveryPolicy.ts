@@ -32,9 +32,9 @@ export function applyStepRecoveryPolicy(step: ApmPlanStep): ApplyStepRecoveryPol
 }
 
 interface ApplyStepRecoveryPolicy {
+  readonly deferred: boolean;
   readonly restartable: boolean;
   readonly reversible: boolean;
-  readonly deferred: boolean;
 }
 
 /*** External/manual migration effects are never claimed as transactionally reversible by APM. */

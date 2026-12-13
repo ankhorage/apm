@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import type { ApmApplyJournal, ApmApplyPorts } from '../../../types/apply.js';
 import type { ApmPlanStep } from '../../../types/plan.js';
 import { createApplyJournal } from '../domain/createApplyJournal.js';
+
 import { applyAsync } from './applyAsync.js';
 import { createApplyFixture } from './createApplyFixture.test.js';
 

@@ -1,11 +1,12 @@
-import { isRecord } from '@ankhorage/utility/object';
 import { satisfies, valid, validRange } from 'semver';
 
-import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
+import { isRecord } from '@ankhorage/utility/object';
+
 import type {
   ApmManagerInspectionInput,
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
+import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import { declarationPairs } from '../../utils/declarationPairs.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
 import { optionalPackageId } from '../../utils/optionalPackageId.js';
@@ -13,8 +14,8 @@ import { readStringEntries } from '../../utils/readStringEntries.js';
 
 /*** Convert one supported Yarn Berry v8 lock object into package graph evidence. */
 export function parseYarnLockEvidence(input: {
-  readonly managerInput: ApmManagerInspectionInput;
   readonly lockPath: string;
+  readonly managerInput: ApmManagerInspectionInput;
   readonly parsed: Record<string, unknown>;
 }): ApmManagerLockEvidence {
   const entries = Object.entries(input.parsed).filter(
@@ -44,13 +45,13 @@ export function parseYarnLockEvidence(input: {
 
 interface YarnIdentity {
   readonly name: string;
-  readonly version?: string;
   readonly source: ApmLockedPackageEvidence['source'];
   readonly location?: string;
+  readonly version?: string;
 }
 
 /*** Read package identity from Yarn's resolution field without interpreting executable PnP data. */
-function readYarnIdentity(key: string, value: Record<string, unknown>): YarnIdentity | undefined {
+function readYarnIdentity(key: string, value: Record<string, unknown>): undefined | YarnIdentity {
   const resolution = typeof value.resolution === 'string' ? value.resolution : undefined;
   const descriptor = resolution ?? key.split(',')[0]?.trim();
   if (descriptor === undefined) return undefined;

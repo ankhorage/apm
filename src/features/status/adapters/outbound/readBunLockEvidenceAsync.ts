@@ -1,19 +1,21 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { isRecord } from '@ankhorage/utility/object';
-import { parse as parseJsonc, type ParseError } from 'jsonc-parser';
+import { type ParseError, parse as parseJsonc } from 'jsonc-parser';
 import { valid } from 'semver';
 
-import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
+import { isRecord } from '@ankhorage/utility/object';
+
 import type {
   ApmManagerInspectionInput,
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
+import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import { parseBunPackagePath } from '../../domain/parseBunPackagePath.js';
 import { resolveBunPackageId } from '../../domain/resolveBunPackageId.js';
 import { optionalPackageId } from '../../utils/optionalPackageId.js';
 import { readStringEntries } from '../../utils/readStringEntries.js';
+
 import { isBunPackageOptionalOnCurrentHost } from './isBunPackageOptionalOnCurrentHost.js';
 import { readBunDirectResolutions } from './readBunDirectResolutions.js';
 import { resolveBunRequiredPackageIds } from './resolveBunRequiredPackageIds.js';
@@ -53,21 +55,21 @@ export async function readBunLockEvidenceAsync(
 
 interface BunLock {
   readonly lockfileVersion: 1 | 2;
-  readonly configVersion?: unknown;
   readonly packages: Record<string, unknown>;
+  readonly configVersion?: unknown;
 }
 
 interface ParsedBunTextLock {
-  readonly lock?: BunLock;
-  readonly raw: unknown;
   readonly parseErrorCount: number;
+  readonly raw: unknown;
+  readonly lock?: BunLock;
 }
 
 interface BunIdentity {
   readonly name: string;
-  readonly version?: string;
-  readonly peerContext?: string;
   readonly source: ApmLockedPackageEvidence['source'];
+  readonly peerContext?: string;
+  readonly version?: string;
 }
 
 interface ParsedBunPackage {

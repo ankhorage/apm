@@ -12,12 +12,12 @@ export function buildPlanResolutionRequests(
   policy: ApmPlanPolicy,
   targets: readonly ApmPlanDependencyTarget[],
 ): {
-  readonly requests: readonly ApmPlanResolutionRequest[];
   readonly blockers: readonly ApmPlanBlocker[];
+  readonly requests: readonly ApmPlanResolutionRequest[];
 } {
   return status.installRoots.reduce<{
-    readonly requests: readonly ApmPlanResolutionRequest[];
     readonly blockers: readonly ApmPlanBlocker[];
+    readonly requests: readonly ApmPlanResolutionRequest[];
   }>(
     (result, root) => {
       const rootTargets = targets.filter(({ installRootId }) => installRootId === root.id);
