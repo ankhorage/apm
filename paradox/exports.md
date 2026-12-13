@@ -2400,7 +2400,7 @@ Create the thin Ankh command provider over the same standalone APM command adapt
 
 Kind: `function`
 Module: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts`
-Source: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts:28:1`
+Source: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts:30:1`
 
 Create the Node native package-manager resolution adapter used by headless project planning.
 
@@ -2467,7 +2467,7 @@ Inspect package declarations, lock instances, and installed state without runnin
 
 Kind: `function`
 Module: `src/features/plan/application/planAsync.ts`
-Source: `src/features/plan/application/planAsync.ts:23:1`
+Source: `src/features/plan/application/planAsync.ts:24:1`
 
 Build one serializable reproducible update plan without mutating the inspected project.
 
@@ -2575,7 +2575,7 @@ Validate package.json `ankhorage.apm` discovery metadata before descriptor loadi
 
 Kind: `function`
 Module: `src/features/plan/domain/validateSavedPlanAsync.ts`
-Source: `src/features/plan/domain/validateSavedPlanAsync.ts:11:1`
+Source: `src/features/plan/domain/validateSavedPlanAsync.ts:12:1`
 
 Revalidate a saved plan against current project evidence and executor identity before mutation.
 
