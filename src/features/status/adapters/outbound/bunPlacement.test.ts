@@ -2,8 +2,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 import { expect, test } from 'bun:test';
+
+import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 
 import { inspectDependencyInventoryAsync } from '../../../../nodeApm.js';
 
@@ -14,13 +15,13 @@ test('retains scoped nested Bun instances, nearest edges and exact installed loc
       '@vendor/parent': [
         '@vendor/parent@1.0.0',
         '',
-        { dependencies: { dep: '^2.0.0', child: '*' } },
+        { dependencies: orderedDependencies(['dep', '^2.0.0'], ['child', '*']) },
       ],
       '@vendor/parent/dep': ['dep@2.0.0', '', {}],
       '@vendor/parent/child': [
         'child@1.0.0',
         '',
-        { dependencies: { dep: '^2.0.0', '@scope/leaf': '*' } },
+        { dependencies: orderedDependencies(['dep', '^2.0.0'], ['@scope/leaf', '*']) },
       ],
       '@scope/leaf': ['@scope/leaf@1.0.0', '', {}],
     });
@@ -89,7 +90,7 @@ test('reports mismatched installed Bun versions and names instead of accepting a
   });
 });
 
-test('rejects unsafe or malformed Bun lock placements without reading outside the project', async () => {
+test('rejects unsafe Bun lock placements without reading outside the project', async () => {
   await withFixtureAsync(async (root) => {
     for (const key of [
       '../dep',
@@ -103,12 +104,64 @@ test('rejects unsafe or malformed Bun lock placements without reading outside th
       await writeFixtureAsync(root, { [key]: ['dep@1.0.0', '', {}] });
       const result = await inspectAsync(root);
       expect(result.complete).toBe(false);
-      expect(
-        result.diagnostics.some(({ code }) => code === 'status.lockfile.bun.invalid-instance'),
-      ).toBe(true);
+      const diagnostic = invalidInstanceDiagnostic(result);
+      expect(diagnostic?.reason).toContain(
+        'Bun lock instance placement key is unsafe or unsupported.',
+      );
+      expect(diagnostic?.reason).toContain(`Instance: ${key}.`);
+      expect(diagnostic?.evidence).toContain('placement:unsupported');
     }
+  });
+});
+
+test('classifies non-semver Bun registry locators', async () => {
+  await withFixtureAsync(async (root) => {
     await writeFixtureAsync(root, { dep: ['dep@not-semver', '', {}] });
-    expect((await inspectAsync(root)).complete).toBe(false);
+    const result = await inspectAsync(root);
+    expect(result.complete).toBe(false);
+    const diagnostic = invalidInstanceDiagnostic(result);
+    expect(diagnostic?.reason).toContain('Bun registry locator contains a non-semver version.');
+    expect(diagnostic?.reason).toContain('Instance: dep.');
+    expect(diagnostic?.evidence).toContain('registry-version:unsupported');
+    expect(diagnostic?.evidence).toContain('locator:dep@not-semver');
+  });
+});
+
+test('classifies malformed Bun package tuples', async () => {
+  await withFixtureAsync(async (root) => {
+    await writeFixtureAsync(root, { dep: { locator: 'dep@1.0.0' } });
+    const result = await inspectAsync(root);
+    expect(result.complete).toBe(false);
+    const diagnostic = invalidInstanceDiagnostic(result);
+    expect(diagnostic?.reason).toContain('Bun lock instance is not encoded as a package tuple.');
+    expect(diagnostic?.reason).toContain('Instance: dep.');
+    expect(diagnostic?.evidence).toContain('tuple:not-array');
+  });
+});
+
+test('bounds oversized rejected Bun package and instance evidence', async () => {
+  await withFixtureAsync(async (root) => {
+    const packageName = 'p'.repeat(161);
+    const instanceKey = 'i'.repeat(161);
+    await writeFixtureAsync(root, {
+      [instanceKey]: { locator: 'dep@1.0.0' },
+      [packageName]: [`${packageName}@not-semver`, '', {}],
+    });
+    const result = await inspectAsync(root);
+    const diagnostics = result.diagnostics.filter(
+      ({ code }) => code === 'status.lockfile.bun.invalid-instance',
+    );
+    const boundedPackageName = `${packageName.slice(0, 160)}…`;
+    const boundedInstanceKey = `${instanceKey.slice(0, 160)}…`;
+    const packageDiagnostic = diagnostics.find(({ evidence }) =>
+      evidence.includes(`package:${boundedPackageName}`),
+    );
+    const instanceDiagnostic = diagnostics.find(({ evidence }) =>
+      evidence.includes(boundedInstanceKey),
+    );
+    expect(result.complete).toBe(false);
+    expect(packageDiagnostic?.reason).toContain(`Instance: ${boundedPackageName}.`);
+    expect(instanceDiagnostic?.reason).toContain(`Instance: ${boundedInstanceKey}.`);
   });
 });
 
@@ -125,6 +178,15 @@ test('does not guess a nested package as an unresolved root dependency', async (
   });
 });
 
+/*** Resolve the one invalid-instance diagnostic from a focused Bun lock fixture. */
+function invalidInstanceDiagnostic(inventory: Awaited<ReturnType<typeof inspectAsync>>) {
+  return inventory.diagnostics.find(({ code }) => code === 'status.lockfile.bun.invalid-instance');
+}
+
+function orderedDependencies(...entries: readonly (readonly [string, string])[]) {
+  return Object.fromEntries(entries);
+}
+
 /*** Exercise the Node inventory boundary with the published detector and a real isolated filesystem. */
 async function inspectAsync(root: string) {
   return inspectDependencyInventoryAsync({ inspection: await inspectProjectAsync(root) });
@@ -140,7 +202,7 @@ async function writeFixtureAsync(
     JSON.stringify({
       name: 'fixture',
       packageManager: 'bun@1.4.2',
-      dependencies: { dep: '^1.0.0', '@vendor/parent': '^1.0.0' },
+      dependencies: orderedDependencies(['dep', '^1.0.0'], ['@vendor/parent', '^1.0.0']),
     }),
   );
   await writeFile(
