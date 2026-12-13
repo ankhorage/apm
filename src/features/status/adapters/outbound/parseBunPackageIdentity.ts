@@ -4,10 +4,11 @@ import { valid } from 'semver';
 
 import type { ApmLockedPackageEvidence } from '../../../../types/status.js';
 import { parseBunPackagePath } from '../../domain/parseBunPackagePath.js';
+import { boundBunLockEvidence } from '../../utils/boundBunLockEvidence.js';
 
 /*** Parse one Bun lock instance identity or return a bounded, actionable rejection classification. */
 export function parseBunPackageIdentity(key: string, value: unknown): BunPackageIdentityResult {
-  const keyEvidence = boundedValue(key);
+  const keyEvidence = boundBunLockEvidence(key);
   if (!Array.isArray(value)) {
     return rejected(
       `Bun lock instance is not encoded as a package tuple. Instance: ${keyEvidence}.`,
@@ -80,7 +81,7 @@ function parseLocator(locator: string, keyEvidence: string): LocatorResult {
       [
         keyEvidence,
         'registry-version:unsupported',
-        `package:${name}`,
+        `package:${boundBunLockEvidence(name)}`,
         boundedLocatorEvidence(locator),
       ],
     );
@@ -120,13 +121,7 @@ function rejected(reason: string, evidence: readonly string[]): BunPackageIdenti
   return { state: 'rejected', reason, evidence };
 }
 
-/*** Bound arbitrary lock evidence before including it in structured diagnostics. */
-function boundedValue(value: string): string {
-  const maximumLength = 160;
-  return value.length <= maximumLength ? value : `${value.slice(0, maximumLength)}…`;
-}
-
 /*** Prefix bounded locator evidence so consumers can distinguish it from placement identity. */
 function boundedLocatorEvidence(locator: string): string {
-  return `locator:${boundedValue(locator)}`;
+  return `locator:${boundBunLockEvidence(locator)}`;
 }

@@ -139,6 +139,32 @@ test('classifies malformed Bun package tuples', async () => {
   });
 });
 
+test('bounds oversized rejected Bun package and instance evidence', async () => {
+  await withFixtureAsync(async (root) => {
+    const packageName = 'p'.repeat(161);
+    const instanceKey = 'i'.repeat(161);
+    await writeFixtureAsync(root, {
+      [instanceKey]: { locator: 'dep@1.0.0' },
+      [packageName]: [`${packageName}@not-semver`, '', {}],
+    });
+    const result = await inspectAsync(root);
+    const diagnostics = result.diagnostics.filter(
+      ({ code }) => code === 'status.lockfile.bun.invalid-instance',
+    );
+    const boundedPackageName = `${packageName.slice(0, 160)}…`;
+    const boundedInstanceKey = `${instanceKey.slice(0, 160)}…`;
+    const packageDiagnostic = diagnostics.find(({ evidence }) =>
+      evidence.includes(`package:${boundedPackageName}`),
+    );
+    const instanceDiagnostic = diagnostics.find(({ evidence }) =>
+      evidence.includes(boundedInstanceKey),
+    );
+    expect(result.complete).toBe(false);
+    expect(packageDiagnostic?.reason).toContain(`Instance: ${boundedPackageName}.`);
+    expect(instanceDiagnostic?.reason).toContain(`Instance: ${boundedInstanceKey}.`);
+  });
+});
+
 test('does not guess a nested package as an unresolved root dependency', async () => {
   await withFixtureAsync(async (root) => {
     await writeFixtureAsync(root, {

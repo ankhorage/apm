@@ -11,6 +11,7 @@ import type {
 } from '../../../../types/status-inventory.js';
 import type { ApmLockedPackageEvidence, ApmStatusDiagnostic } from '../../../../types/status.js';
 import { resolveBunPackageId } from '../../domain/resolveBunPackageId.js';
+import { boundBunLockEvidence } from '../../utils/boundBunLockEvidence.js';
 import { optionalPackageId } from '../../utils/optionalPackageId.js';
 import { readStringEntries } from '../../utils/readStringEntries.js';
 
@@ -130,8 +131,8 @@ function invalidBunPackageDiagnostic(
     parsed.state === 'rejected'
       ? parsed
       : {
-          reason: `Bun lock instance could not be represented losslessly. Instance: ${key}.`,
-          evidence: [key, 'instance:unsupported'],
+          reason: `Bun lock instance could not be represented losslessly. Instance: ${boundBunLockEvidence(key)}.`,
+          evidence: [boundBunLockEvidence(key), 'instance:unsupported'],
         };
   return {
     code: 'status.lockfile.bun.invalid-instance',
