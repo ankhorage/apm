@@ -4,17 +4,16 @@ import path from 'node:path';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 import { isRecord } from '@ankhorage/utility/object';
 
-import type {
-  ApmLockedDependencyEdge,
-  ApmLockedPackageEvidence,
-  ApmStatusDiagnostic,
-} from '../../../../types/status.js';
+import type { ApmLockedPackageEvidence, ApmStatusDiagnostic } from '../../../../types/status.js';
 import type {
   ApmManagerInspectionInput,
   ApmManagerInspectionResult,
 } from '../../../../types/status-inventory.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
+import { declaredNames } from '../../utils/declaredNames.js';
+import { optionalPackageId } from '../../utils/optionalPackageId.js';
 import { readInstalledPackageVersionAsync } from '../../utils/readInstalledPackageVersionAsync.js';
+import { readStringEntries } from '../../utils/readStringEntries.js';
 
 /*** Inspect npm package-lock v2/v3 plus physical node_modules package versions as read-only evidence. */
 export async function inspectNpmRootAsync(
@@ -96,7 +95,7 @@ function readNpmPackage(
   locations: ReadonlySet<string>,
 ): ApmLockedPackageEvidence {
   const name = typeof value.name === 'string' ? value.name : inferPackageName(location);
-  const dependencies = readDependencyMap(value.dependencies).map(([dependencyName, requested]) => ({
+  const dependencies = readStringEntries(value.dependencies).map(([dependencyName, requested]) => ({
     name: dependencyName,
     requested,
     ...optionalPackageId(resolveNpmTarget(location, dependencyName, locations)),
@@ -139,35 +138,6 @@ function inferPackageName(location: string): string {
   const tail = marker < 0 ? location : location.slice(marker + 'node_modules/'.length);
   const segments = tail.split('/');
   return tail.startsWith('@') ? segments.slice(0, 2).join('/') : (segments[0] ?? tail);
-}
-
-/*** Read string dependency edges from npm lock data. */
-function readDependencyMap(value: unknown): readonly [string, string][] {
-  if (!isRecord(value)) return [];
-  return Object.entries(value).flatMap(([name, entryValue]) =>
-    typeof entryValue === 'string' ? [[name, entryValue] as [string, string]] : [],
-  );
-}
-
-/*** List declared names across package dependency sections for direct-lock resolution. */
-function declaredNames(
-  manifest: ApmManagerInspectionInput['root']['manifests'][number],
-): readonly string[] {
-  return [
-    ...new Set([
-      ...Object.keys(manifest.dependencies),
-      ...Object.keys(manifest.devDependencies),
-      ...Object.keys(manifest.optionalDependencies),
-      ...Object.keys(manifest.peerDependencies),
-    ]),
-  ];
-}
-
-/*** Preserve an edge without fabricating a target when npm evidence cannot resolve one. */
-function optionalPackageId(
-  packageId: string | undefined,
-): Pick<ApmLockedDependencyEdge, 'packageId'> | object {
-  return packageId === undefined ? {} : { packageId };
 }
 
 /*** Classify non-registry npm resolutions without treating them as semantic versions. */

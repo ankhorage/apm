@@ -7,6 +7,7 @@ import type {
   ApmStatusHostPackage,
   ApmStatusHostPackageResult,
 } from '../../../types/status.js';
+import { findPackageAvailability } from './findPackageAvailability.js';
 
 /*** Evaluate one host package separately from application dependency instances. */
 export function evaluateHostStatus(
@@ -14,7 +15,7 @@ export function evaluateHostStatus(
   availability: ApmAvailabilityEvidence,
 ): ApmStatusHostPackageResult {
   const packageId = `host:${host.id}`;
-  const evidence = findAvailability(packageId, host.name, availability);
+  const evidence = findPackageAvailability(packageId, host.name, availability, 'host package');
   return {
     ...host,
     availability: evidence,
@@ -55,20 +56,4 @@ function hostFindings(
         'Upgrade the host at its own restart boundary before dependent updates when required.',
     },
   ];
-}
-
-/*** Look up host availability by stable request identity and preserve missing evidence as unknown. */
-function findAvailability(
-  packageId: string,
-  name: string,
-  availability: ApmAvailabilityEvidence,
-): ApmPackageAvailabilityEvidence {
-  return (
-    availability.packages.find((item) => item.packageId === packageId) ?? {
-      packageId,
-      name,
-      state: 'unknown',
-      reason: 'No availability evidence was returned for this host package.',
-    }
-  );
 }

@@ -13,6 +13,8 @@ import type {
 } from '../../../../types/plan-staging.js';
 import type { ApmStatusDiagnostic } from '../../../../types/status.js';
 import { runPackageManagerCommandAsync } from '../../../../utils/runPackageManagerCommandAsync.js';
+import { createFailedPlanResolution } from '../../domain/createFailedPlanResolution.js';
+import { createPlanResolutionEffects } from '../../domain/createPlanResolutionEffects.js';
 import { applyStagedPlanTargetsAsync } from './applyStagedPlanTargetsAsync.js';
 import { buildPackageManagerPlanCommands } from './buildPackageManagerPlanCommands.js';
 import { buildPackageManagerPlanReconciliationCommand } from './buildPackageManagerPlanReconciliationCommand.js';
@@ -53,7 +55,7 @@ async function resolveStagedPlanAsync(
     { lifecycleScripts: false },
   );
   if (versionResult.exitCode !== 0) {
-    return failedResolution(request, [
+    return createFailedPlanResolution(request, [
       toPlanCommandFailureBlocker(request, versionCommand(request), versionResult),
     ]);
   }
@@ -76,7 +78,7 @@ async function finalizeStagedResolutionAsync(
 ): Promise<ApmPlanResolutionResult> {
   const inspection = await inspectStagedPlanInventoryAsync(request, stage);
   if (inspection.root === undefined) {
-    return failedResolution(
+    return createFailedPlanResolution(
       request,
       [stagedInventoryBlocker(request, inspection.diagnostics)],
       inspection.diagnostics,
@@ -100,7 +102,7 @@ async function finalizeStagedResolutionAsync(
     files: fileChanges.files,
     packages: graph.packages,
     artifacts: graph.artifacts,
-    effects: resolutionEffects(),
+    effects: createPlanResolutionEffects(),
     blockers,
     diagnostics: root.diagnostics,
   };
@@ -137,7 +139,7 @@ function commandFailureResolution(
   request: ApmPlanResolutionRequest,
   failed: FailedCommand,
 ): ApmPlanResolutionResult {
-  return failedResolution(request, [
+  return createFailedPlanResolution(request, [
     toPlanCommandFailureBlocker(request, failed.command, failed.result),
   ]);
 }
@@ -155,38 +157,6 @@ function managerVersion(
   const actual = result.stdout.trim();
   const version = actual === '' ? request.managerVersion : actual;
   return version === undefined ? {} : { managerVersion: version };
-}
-
-/*** Return the declared planning effects for native lockfile-only resolution. */
-function resolutionEffects(): ApmPlanResolutionResult['effects'] {
-  return {
-    projectWrites: false,
-    lifecycleScripts: false,
-    network: 'allowed',
-    cache: 'manager-default',
-  };
-}
-
-/*** Build one incomplete native result without leaking subprocess output or mutating project state. */
-function failedResolution(
-  request: ApmPlanResolutionRequest,
-  blockers: readonly ApmPlanBlocker[],
-  diagnostics: readonly ApmStatusDiagnostic[] = [],
-): ApmPlanResolutionResult {
-  return {
-    installRootId: request.installRootId,
-    installRootPath: request.installRootPath,
-    complete: false,
-    manager: request.manager,
-    ...(request.managerVersion === undefined ? {} : { managerVersion: request.managerVersion }),
-    ...(request.linker === undefined ? {} : { linker: request.linker }),
-    files: [],
-    packages: [],
-    artifacts: [],
-    effects: resolutionEffects(),
-    blockers,
-    diagnostics,
-  };
 }
 
 /*** Report a staged graph that cannot be parsed while retaining bounded root-cause diagnostics. */

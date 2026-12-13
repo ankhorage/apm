@@ -6,6 +6,7 @@ import type {
 } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';
 import { createPlanInputFingerprintAsync } from './createPlanInputFingerprintAsync.js';
+import { executorMatches } from './executorMatches.js';
 
 /*** Revalidate a saved plan against current project evidence and executor identity before mutation. */
 export async function validateSavedPlanAsync(
@@ -23,18 +24,6 @@ export async function validateSavedPlanAsync(
       ? []
       : [executorMismatchBlocker(plan.executor, executor)]),
   ];
-}
-
-/*** Compare every executor field that can change planning/apply semantics. */
-function executorMatches(
-  planned: ApmPlanExecutorIdentity,
-  current: ApmPlanExecutorIdentity,
-): boolean {
-  return (
-    planned.apmVersion === current.apmVersion &&
-    planned.runtime === current.runtime &&
-    planned.runtimeVersion === current.runtimeVersion
-  );
 }
 
 /*** Report changed semantic planning evidence without treating registry freshness as project drift. */
