@@ -1,4 +1,6 @@
+import { isStringArray } from '@ankhorage/utility/array';
 import { isRecord } from '@ankhorage/utility/object';
+import { isOptionalString } from '@ankhorage/utility/string';
 
 import type { ApmPlanStep } from '../../../types/plan.js';
 import type { ApmPlanStepExecution } from '../../../types/plan-execution.js';
@@ -13,8 +15,8 @@ export function isPlanStep(value: unknown): value is ApmPlanStep {
   return (
     typeof value.id === 'string' &&
     isStringArray(value.prerequisites) &&
-    optionalString(value.installRootId) &&
-    optionalString(value.owner) &&
+    isOptionalString(value.installRootId) &&
+    isOptionalString(value.owner) &&
     typeof value.reason === 'string' &&
     isStringArray(value.evidence) &&
     isPlanStepExecution(value.execution) &&
@@ -32,8 +34,8 @@ function isPlanStepExecution(value: unknown): value is ApmPlanStepExecution {
       return (
         typeof value.installRootPath === 'string' &&
         isPackageManager(value.manager) &&
-        optionalString(value.managerVersion) &&
-        optionalString(value.linker) &&
+        isOptionalString(value.managerVersion) &&
+        isOptionalString(value.linker) &&
         isStringArray(value.packageIds) &&
         typeof value.lifecycleScripts === 'boolean'
       );
@@ -105,7 +107,7 @@ function isValidationCheck(value: unknown): boolean {
     value.kind === 'command' &&
     typeof value.executable === 'string' &&
     isStringArray(value.args) &&
-    optionalString(value.cwd) &&
+    isOptionalString(value.cwd) &&
     optionalNumber(value.timeoutMs)
   );
 }
@@ -126,16 +128,6 @@ function isStepKind(value: unknown): value is ApmPlanStep['kind'] {
     value === 'host-restart' ||
     value === 'follow-up'
   );
-}
-
-/*** Validate string arrays without accepting mixed JSON data. */
-function isStringArray(value: unknown): value is readonly string[] {
-  return Array.isArray(value) && value.every((entry) => typeof entry === 'string');
-}
-
-/*** Validate exact-optional strings. */
-function optionalString(value: unknown): boolean {
-  return value === undefined || typeof value === 'string';
 }
 
 /*** Validate exact-optional finite numeric fields. */

@@ -11,6 +11,9 @@ import type {
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
+import { declaredNames } from '../../utils/declaredNames.js';
+import { optionalPackageId } from '../../utils/optionalPackageId.js';
+import { readStringEntries } from '../../utils/readStringEntries.js';
 
 /*** Read pnpm v9 lock graph evidence, including multi-document environment locks. */
 export async function readPnpmLockEvidenceAsync(
@@ -97,12 +100,12 @@ function toLockedPnpmPackage(
   packages: Record<string, unknown>,
 ): ApmLockedPackageEvidence {
   const dependencies = [
-    ...readStringMap(snapshot.dependencies),
-    ...readStringMap(snapshot.optionalDependencies),
+    ...readStringEntries(snapshot.dependencies),
+    ...readStringEntries(snapshot.optionalDependencies),
   ].map(([name, requested]) => ({
     name,
     requested,
-    ...optionalId(resolvePnpmPackageId(name, requested, packages)),
+    ...optionalPackageId(resolvePnpmPackageId(name, requested, packages)),
   }));
   return {
     id: `pnpm:${key}`,
@@ -212,33 +215,6 @@ function readImporterDependencies(importer: Record<string, unknown>): readonly [
 function readPnpmImporterVersion(value: unknown): string | undefined {
   if (typeof value === 'string') return value;
   return isRecord(value) && typeof value.version === 'string' ? value.version : undefined;
-}
-
-/*** Read string-valued dependency references from a pnpm snapshot. */
-function readStringMap(value: unknown): readonly [string, string][] {
-  if (!isRecord(value)) return [];
-  return Object.entries(value).flatMap(([name, entryValue]) =>
-    typeof entryValue === 'string' ? [[name, entryValue] as [string, string]] : [],
-  );
-}
-
-/*** Preserve unresolved graph edges instead of picking an arbitrary peer instance. */
-function optionalId(packageId: string | undefined): object {
-  return packageId === undefined ? {} : { packageId };
-}
-
-/*** List declared dependency names owned by a workspace/package manifest. */
-function declaredNames(
-  manifest: ApmManagerInspectionInput['root']['manifests'][number],
-): readonly string[] {
-  return [
-    ...new Set([
-      ...Object.keys(manifest.dependencies),
-      ...Object.keys(manifest.devDependencies),
-      ...Object.keys(manifest.optionalDependencies),
-      ...Object.keys(manifest.peerDependencies),
-    ]),
-  ];
 }
 
 /*** Serialize a relative pnpm importer path with Utility's portable-path primitive. */

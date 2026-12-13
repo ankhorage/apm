@@ -13,6 +13,7 @@ import { buildPlanCore } from '../domain/buildPlanCore.js';
 import { buildPlanIdSource } from '../domain/buildPlanIdSource.js';
 import { buildPlanResolutionRequests } from '../domain/buildPlanResolutionRequests.js';
 import { buildPlanSteps } from '../domain/buildPlanSteps.js';
+import { createFailedPlanResolution } from '../domain/createFailedPlanResolution.js';
 import { createPlanInputFingerprintAsync } from '../domain/createPlanInputFingerprintAsync.js';
 import { mergePlanSelections } from '../domain/mergePlanSelections.js';
 import { normalizePlanPolicy } from '../domain/normalizePlanPolicy.js';
@@ -173,25 +174,7 @@ async function resolveOneAsync(
   try {
     return await ports.resolution.resolveAsync(request);
   } catch (error) {
-    return {
-      installRootId: request.installRootId,
-      installRootPath: request.installRootPath,
-      complete: false,
-      manager: request.manager,
-      ...(request.managerVersion === undefined ? {} : { managerVersion: request.managerVersion }),
-      ...(request.linker === undefined ? {} : { linker: request.linker }),
-      files: [],
-      packages: [],
-      artifacts: [],
-      effects: {
-        projectWrites: false,
-        lifecycleScripts: false,
-        network: 'allowed',
-        cache: 'manager-default',
-      },
-      blockers: [resolverFailureBlocker(request, error)],
-      diagnostics: [],
-    };
+    return createFailedPlanResolution(request, [resolverFailureBlocker(request, error)]);
   }
 }
 

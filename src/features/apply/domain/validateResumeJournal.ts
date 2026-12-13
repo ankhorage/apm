@@ -1,5 +1,6 @@
 import type { ApmApplyBlocker, ApmApplyInput, ApmApplyJournal } from '../../../types/apply.js';
 import type { ApmPlanExecutorIdentity } from '../../../types/plan.js';
+import { executorMatches } from '../../plan/domain/executorMatches.js';
 import { createApplyBlocker } from './createApplyBlocker.js';
 
 /*** Validate journal identity and executor compatibility without treating applied changes as staleness. */
@@ -25,18 +26,6 @@ export function validateResumeJournal(
       ? []
       : [executorIncompatibleBlocker(journal.plan.executor, executor)]),
   ];
-}
-
-/*** Compare every executor field frozen into the reviewed plan. */
-function executorMatches(
-  planned: ApmPlanExecutorIdentity,
-  current: ApmPlanExecutorIdentity,
-): boolean {
-  return (
-    planned.apmVersion === current.apmVersion &&
-    planned.runtime === current.runtime &&
-    planned.runtimeVersion === current.runtimeVersion
-  );
 }
 
 /*** Explain a durable journal whose project/operation identity differs from the resume request. */

@@ -6,7 +6,10 @@ import type {
   ApmManagerInspectionInput,
   ApmManagerLockEvidence,
 } from '../../../../types/status-inventory.js';
+import { declarationPairs } from '../../utils/declarationPairs.js';
 import { declarationResolutionKey } from '../../utils/declarationResolutionKey.js';
+import { optionalPackageId } from '../../utils/optionalPackageId.js';
+import { readStringEntries } from '../../utils/readStringEntries.js';
 
 /*** Convert one supported Yarn Berry v8 lock object into package graph evidence. */
 export function parseYarnLockEvidence(input: {
@@ -91,12 +94,12 @@ function toLockedYarnPackage(
   entries: readonly [string, unknown][],
 ): ApmLockedPackageEvidence {
   const dependencies = [
-    ...readStringMap(value.dependencies),
-    ...readStringMap(value.optionalDependencies),
+    ...readStringEntries(value.dependencies),
+    ...readStringEntries(value.optionalDependencies),
   ].map(([name, requested]) => ({
     name,
     requested,
-    ...optionalId(resolveYarnTarget(name, requested, entries)),
+    ...optionalPackageId(resolveYarnTarget(name, requested, entries)),
   }));
   return {
     id: `yarn:${key}`,
@@ -162,29 +165,4 @@ function resolveYarnTarget(
 /*** Strip Yarn's npm protocol before semantic-range evaluation. */
 function stripYarnProtocol(range: string): string {
   return range.startsWith('npm:') ? range.slice('npm:'.length) : range;
-}
-
-/*** Read string-valued Yarn dependency maps. */
-function readStringMap(value: unknown): readonly [string, string][] {
-  if (!isRecord(value)) return [];
-  return Object.entries(value).flatMap(([name, entryValue]) =>
-    typeof entryValue === 'string' ? [[name, entryValue] as [string, string]] : [],
-  );
-}
-
-/*** List all direct package declarations for a package manifest. */
-function declarationPairs(
-  manifest: ApmManagerInspectionInput['root']['manifests'][number],
-): readonly [string, string][] {
-  return [
-    ...Object.entries(manifest.dependencies),
-    ...Object.entries(manifest.devDependencies),
-    ...Object.entries(manifest.optionalDependencies),
-    ...Object.entries(manifest.peerDependencies),
-  ];
-}
-
-/*** Avoid adding undefined packageId properties under exact optional property semantics. */
-function optionalId(packageId: string | undefined): object {
-  return packageId === undefined ? {} : { packageId };
 }
