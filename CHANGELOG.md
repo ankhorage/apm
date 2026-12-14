@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.18
+
+### Patch Changes
+
+- 784a5b1: Update dependencies: `@ankhorage/utility`.
+
 ## 0.8.17
 
 ### Patch Changes

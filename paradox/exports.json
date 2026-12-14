@@ -93,7 +93,7 @@
       {
         "name": "scope",
         "kind": "property",
-        "type": "{ readonly kind: \"project\" | \"operation\" | \"step\" | \"host\"; readonly id?: string; readonly path?: string; }",
+        "type": "{ readonly kind: \"host\" | \"operation\" | \"project\" | \"step\"; readonly id?: string; readonly path?: string; }",
         "required": true,
         "description": null
       }
@@ -555,14 +555,14 @@
       {
         "name": "acquireAsync",
         "kind": "property",
-        "type": "(input: { readonly rootPath: string; readonly operationId: string; readonly planId: string; readonly resume: boolean; }) => Promise<ApmApplyLockAcquireResult>",
+        "type": "(input: { readonly operationId: string; readonly planId: string; readonly resume: boolean; readonly rootPath: string; }) => Promise<ApmApplyLockAcquireResult>",
         "required": true,
         "description": null
       },
       {
         "name": "recoverStaleAsync",
         "kind": "property",
-        "type": "(input: { readonly rootPath: string; readonly operationId: string; readonly planId: string; readonly stale: ApmApplyLockIdentity; }) => Promise<ApmApplyLockAcquireResult>",
+        "type": "(input: { readonly operationId: string; readonly planId: string; readonly rootPath: string; readonly stale: ApmApplyLockIdentity; }) => Promise<ApmApplyLockAcquireResult>",
         "required": true,
         "description": null
       },
@@ -675,7 +675,7 @@
       {
         "name": "validateAsync",
         "kind": "property",
-        "type": "(input: { readonly plan: ApmPlanResult; readonly status: ApmStatusResult; readonly executor: ApmPlanExecutorIdentity; }) => Promise<readonly ApmPlanBlocker[]>",
+        "type": "(input: { readonly executor: ApmPlanExecutorIdentity; readonly plan: ApmPlanResult; readonly status: ApmStatusResult; }) => Promise<readonly ApmPlanBlocker[]>",
         "required": true,
         "description": null
       }
@@ -821,7 +821,7 @@
       {
         "name": "state",
         "kind": "property",
-        "type": "\"pending\" | \"intended\" | \"effect-started\" | \"effect-observed\" | \"committed\" | \"failed\" | \"cancelled\" | \"recovery-required\" | \"running\" | \"completed\"",
+        "type": "\"pending\" | \"cancelled\" | \"committed\" | \"effect-observed\" | \"effect-started\" | \"failed\" | \"intended\" | \"recovery-required\" | \"completed\" | \"running\"",
         "required": true,
         "description": null
       },
@@ -1405,7 +1405,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"registry\" | \"workspace\" | \"file\" | \"git\" | \"unknown\"",
+        "type": "\"file\" | \"git\" | \"registry\" | \"unknown\" | \"workspace\"",
         "required": false,
         "description": null
       }
@@ -2140,7 +2140,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"unknown\" | \"node-modules\" | \"pnpm-store\" | \"yarn-state\" | \"pnp-data\" | \"bun-store\"",
+        "type": "\"unknown\" | \"bun-store\" | \"node-modules\" | \"pnp-data\" | \"pnpm-store\" | \"yarn-state\"",
         "required": true,
         "description": null
       },
@@ -2397,7 +2397,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"registry\" | \"workspace\" | \"file\" | \"git\" | \"unknown\"",
+        "type": "\"file\" | \"git\" | \"registry\" | \"unknown\" | \"workspace\"",
         "required": true,
         "description": null
       },
@@ -2454,7 +2454,7 @@
       {
         "name": "state",
         "kind": "property",
-        "type": "\"supported\" | \"unsupported\" | \"missing\" | \"conflict\"",
+        "type": "\"conflict\" | \"missing\" | \"supported\" | \"unsupported\"",
         "required": true,
         "description": null
       },
@@ -2555,7 +2555,7 @@
       {
         "name": "phase",
         "kind": "property",
-        "type": "\"pre-install\" | \"post-install\"",
+        "type": "\"post-install\" | \"pre-install\"",
         "required": true,
         "description": null
       },
@@ -3577,7 +3577,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"package-manager-field\" | \"lockfile\" | \"project-detector\"",
+        "type": "\"lockfile\" | \"package-manager-field\" | \"project-detector\"",
         "required": false,
         "description": null
       },
@@ -3751,7 +3751,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"registry\" | \"workspace\" | \"file\" | \"git\"",
+        "type": "\"file\" | \"git\" | \"registry\" | \"workspace\"",
         "required": true,
         "description": null
       },
@@ -3790,7 +3790,7 @@
       {
         "name": "code",
         "kind": "property",
-        "type": "ApmPlanBlockerCode | `protocol.${string}`",
+        "type": "`protocol.${string}` | ApmPlanBlockerCode",
         "required": true,
         "description": null
       },
@@ -3875,7 +3875,7 @@
       {
         "name": "kind",
         "kind": "property",
-        "type": "\"host\" | \"project\" | \"install-root\" | \"package\" | \"projection\" | \"migration\"",
+        "type": "\"host\" | \"install-root\" | \"migration\" | \"package\" | \"project\" | \"projection\"",
         "required": true,
         "description": null
       },
@@ -3974,7 +3974,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"compatible\" | \"latest\" | \"exact\"",
+        "type": "\"compatible\" | \"exact\" | \"latest\"",
         "required": true,
         "description": null
       },
@@ -4074,7 +4074,7 @@
       {
         "name": "runtime",
         "kind": "property",
-        "type": "\"node\" | \"browser\" | \"other\"",
+        "type": "\"browser\" | \"node\" | \"other\"",
         "required": true,
         "description": null
       },
@@ -4138,7 +4138,7 @@
       {
         "name": "kind",
         "kind": "property",
-        "type": "\"create\" | \"update\" | \"delete\"",
+        "type": "\"create\" | \"delete\" | \"update\"",
         "required": true,
         "description": null
       },
@@ -4794,7 +4794,7 @@
       {
         "name": "cache",
         "kind": "property",
-        "type": "\"manager-default\" | \"isolated\"",
+        "type": "\"isolated\" | \"manager-default\"",
         "required": true,
         "description": null
       },
@@ -5120,7 +5120,7 @@
       {
         "name": "source",
         "kind": "property",
-        "type": "\"registry\" | \"workspace\" | \"file\" | \"git\"",
+        "type": "\"file\" | \"git\" | \"registry\" | \"workspace\"",
         "required": true,
         "description": null
       },
@@ -5340,7 +5340,7 @@
       {
         "name": "kind",
         "kind": "property",
-        "type": "\"projection\" | \"migration\" | \"dependency-files\" | \"install\" | \"validation\" | \"host-restart\" | \"follow-up\"",
+        "type": "\"migration\" | \"projection\" | \"dependency-files\" | \"follow-up\" | \"host-restart\" | \"install\" | \"validation\"",
         "required": true,
         "description": null
       },
@@ -5506,7 +5506,7 @@
       {
         "name": "encoding",
         "kind": "property",
-        "type": "\"utf8\" | \"base64\"",
+        "type": "\"base64\" | \"utf8\"",
         "required": false,
         "description": null
       },
@@ -6168,7 +6168,7 @@
       {
         "name": "requirement",
         "kind": "property",
-        "type": "\"unknown\" | \"required\" | \"not-required\"",
+        "type": "\"unknown\" | \"not-required\" | \"required\"",
         "required": true,
         "description": null
       }
@@ -6243,7 +6243,7 @@
       {
         "name": "queryAvailabilityAsync",
         "kind": "property",
-        "type": "(input: { readonly rootPath: string; readonly mode: ApmStatusAvailabilityMode; readonly packages: readonly ApmAvailabilityRequest[]; }) => Promise<ApmAvailabilityEvidence>",
+        "type": "(input: { readonly mode: ApmStatusAvailabilityMode; readonly packages: readonly ApmAvailabilityRequest[]; readonly rootPath: string; }) => Promise<ApmAvailabilityEvidence>",
         "required": true,
         "description": null
       }
@@ -6458,7 +6458,7 @@
       {
         "name": "severity",
         "kind": "property",
-        "type": "\"info\" | \"warning\" | \"error\"",
+        "type": "\"error\" | \"info\" | \"warning\"",
         "required": true,
         "description": null
       }
@@ -6494,7 +6494,7 @@
       {
         "name": "kind",
         "kind": "property",
-        "type": "\"host\" | \"registry\" | \"project\" | \"install-root\" | \"package\" | \"projection\" | \"migration\"",
+        "type": "\"host\" | \"registry\" | \"install-root\" | \"migration\" | \"package\" | \"project\" | \"projection\"",
         "required": true,
         "description": null
       },
@@ -6533,7 +6533,7 @@
       {
         "name": "inspectExtensionEvidenceAsync",
         "kind": "property",
-        "type": "(input: { readonly rootPath: string; readonly inventory: ApmDependencyInventory; }) => Promise<ApmExtensionEvidence>",
+        "type": "(input: { readonly inventory: ApmDependencyInventory; readonly rootPath: string; }) => Promise<ApmExtensionEvidence>",
         "required": true,
         "description": null
       }
@@ -7615,7 +7615,7 @@
       {
         "name": "scope",
         "kind": "property",
-        "type": "{ readonly kind: \"package-metadata\" | \"descriptor\" | \"history\" | \"migration\" | \"projection\" | \"extension\" | \"effect\"; readonly id?: string; }",
+        "type": "{ readonly kind: \"descriptor\" | \"effect\" | \"extension\" | \"history\" | \"migration\" | \"package-metadata\" | \"projection\"; readonly id?: string; }",
         "required": true,
         "description": null
       }
@@ -8082,7 +8082,7 @@
       {
         "name": "verifyAsync",
         "kind": "property",
-        "type": "(input: { readonly journal: ApmApplyJournal; readonly plan: ApmPlanResult; readonly step: ApmPlanStep; readonly status: ApmStatusResult; }) => Promise<readonly ApmVerifyCheckResult[]>",
+        "type": "(input: { readonly journal: ApmApplyJournal; readonly plan: ApmPlanResult; readonly status: ApmStatusResult; readonly step: ApmPlanStep; }) => Promise<readonly ApmVerifyCheckResult[]>",
         "required": true,
         "description": null
       }
@@ -8098,7 +8098,7 @@
     "modulePath": "src/features/apply/application/applyAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/apply/application/applyAsync.ts",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -8187,7 +8187,7 @@
     "modulePath": "src/cli/createCliProvider.ts",
     "sourceLocation": {
       "filePath": "src/cli/createCliProvider.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -8221,7 +8221,7 @@
     "modulePath": "src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts",
     "sourceLocation": {
       "filePath": "src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -8279,7 +8279,7 @@
     "modulePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
     "sourceLocation": {
       "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -8345,7 +8345,7 @@
     "modulePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -8552,7 +8552,7 @@
     "modulePath": "src/features/status/application/statusAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/status/application/statusAsync.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -8678,7 +8678,7 @@
     "modulePath": "src/features/plan/domain/validateSavedPlanAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/plan/domain/validateSavedPlanAsync.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -8737,7 +8737,7 @@
     "modulePath": "src/features/update-protocol/domain/validateUpdateDescriptor.ts",
     "sourceLocation": {
       "filePath": "src/features/update-protocol/domain/validateUpdateDescriptor.ts",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -8775,7 +8775,7 @@
     "modulePath": "src/features/update-protocol/domain/validateUpdateExtensionBinding.ts",
     "sourceLocation": {
       "filePath": "src/features/update-protocol/domain/validateUpdateExtensionBinding.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [

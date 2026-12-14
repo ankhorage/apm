@@ -106,7 +106,7 @@ Source: `src/types/apply.ts:118:1`
 | evidence | property | `readonly string[]` | yes |  |
 | nextAction | property | `string` | no |  |
 | reason | property | `string` | yes |  |
-| scope | property | `{ readonly kind: "project" \| "operation" \| "step" \| "host"; readonly id?: string; readonly path?: string; }` | yes |  |
+| scope | property | `{ readonly kind: "host" \| "operation" \| "project" \| "step"; readonly id?: string; readonly path?: string; }` | yes |  |
 
 ## ApmApplyBlockerCode
 
@@ -245,8 +245,8 @@ Source: `src/types/apply.ts:138:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| acquireAsync | property | `(input: { readonly rootPath: string; readonly operationId: string; readonly planId: string; readonly resume: boolean; }) => Promise<ApmApplyLockAcquireResult>` | yes |  |
-| recoverStaleAsync | property | `(input: { readonly rootPath: string; readonly operationId: string; readonly planId: string; readonly stale: ApmApplyLockIdentity; }) => Promise<ApmApplyLockAcquireResult>` | yes |  |
+| acquireAsync | property | `(input: { readonly operationId: string; readonly planId: string; readonly resume: boolean; readonly rootPath: string; }) => Promise<ApmApplyLockAcquireResult>` | yes |  |
+| recoverStaleAsync | property | `(input: { readonly operationId: string; readonly planId: string; readonly rootPath: string; readonly stale: ApmApplyLockIdentity; }) => Promise<ApmApplyLockAcquireResult>` | yes |  |
 | releaseAsync | property | `(rootPath: string, operationId: string) => Promise<void>` | yes |  |
 
 ## ApmApplyOperationIdPort
@@ -285,7 +285,7 @@ Source: `src/types/apply.ts:167:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| validateAsync | property | `(input: { readonly plan: ApmPlanResult; readonly status: ApmStatusResult; readonly executor: ApmPlanExecutorIdentity; }) => Promise<readonly ApmPlanBlocker[]>` | yes |  |
+| validateAsync | property | `(input: { readonly executor: ApmPlanExecutorIdentity; readonly plan: ApmPlanResult; readonly status: ApmStatusResult; }) => Promise<readonly ApmPlanBlocker[]>` | yes |  |
 
 ## ApmApplyPorts
 
@@ -320,7 +320,7 @@ Source: `src/types/apply.ts:194:1`
 | --- | --- | --- | --- | --- |
 | message | property | `string` | yes |  |
 | operationId | property | `string` | yes |  |
-| state | property | `"pending" \| "intended" \| "effect-started" \| "effect-observed" \| "committed" \| "failed" \| "cancelled" \| "recovery-required" \| "running" \| "completed"` | yes |  |
+| state | property | `"pending" \| "cancelled" \| "committed" \| "effect-observed" \| "effect-started" \| "failed" \| "intended" \| "recovery-required" \| "completed" \| "running"` | yes |  |
 | stepId | property | `string` | no |  |
 
 ## ApmApplyProgressPort
@@ -484,7 +484,7 @@ Source: `src/types/status.ts:162:1`
 | name | property | `string` | yes |  |
 | packageId | property | `string` | yes |  |
 | role | property | `"application" \| "host"` | yes |  |
-| source | property | `"registry" \| "workspace" \| "file" \| "git" \| "unknown"` | no |  |
+| source | property | `"file" \| "git" \| "registry" \| "unknown" \| "workspace"` | no |  |
 
 ## ApmCompatibilityConstraint
 
@@ -700,7 +700,7 @@ Source: `src/types/status.ts:111:1`
 | location | property | `string` | no |  |
 | packageId | property | `string` | yes |  |
 | reason | property | `string` | no |  |
-| source | property | `"unknown" \| "node-modules" \| "pnpm-store" \| "yarn-state" \| "pnp-data" \| "bun-store"` | yes |  |
+| source | property | `"unknown" \| "bun-store" \| "node-modules" \| "pnp-data" \| "pnpm-store" \| "yarn-state"` | yes |  |
 | state | property | `ApmInstallationState` | yes |  |
 | version | property | `string` | no |  |
 
@@ -762,7 +762,7 @@ Source: `src/types/status.ts:100:1`
 | name | property | `string` | yes |  |
 | optional | property | `boolean` | yes |  |
 | peerContext | property | `string` | no |  |
-| source | property | `"registry" \| "workspace" \| "file" \| "git" \| "unknown"` | yes |  |
+| source | property | `"file" \| "git" \| "registry" \| "unknown" \| "workspace"` | yes |  |
 | version | property | `string` | no |  |
 
 ## ApmLockfileEvidence
@@ -778,7 +778,7 @@ Source: `src/types/status.ts:128:1`
 | evidence | property | `readonly string[]` | yes |  |
 | format | property | `string` | no |  |
 | path | property | `string` | no |  |
-| state | property | `"supported" \| "unsupported" \| "missing" \| "conflict"` | yes |  |
+| state | property | `"conflict" \| "missing" \| "supported" \| "unsupported"` | yes |  |
 | version | property | `string` | no |  |
 
 ## ApmMigrationArtifactRole
@@ -802,7 +802,7 @@ Source: `src/types/update-protocol.ts:101:1`
 | from | property | `ApmMigrationSource` | yes |  |
 | id | property | `string` | yes |  |
 | implementation | property | `ApmMigrationImplementation` | yes |  |
-| phase | property | `"pre-install" \| "post-install"` | yes |  |
+| phase | property | `"post-install" \| "pre-install"` | yes |  |
 | prerequisites | property | `readonly ApmMigrationPrerequisite[]` | yes |  |
 | recovery | property | `ApmMigrationRecoveryDescriptor` | yes |  |
 | sideEffects | property | `readonly ApmMigrationSideEffect[]` | yes |  |
@@ -1097,7 +1097,7 @@ Source: `src/types/status.ts:121:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | name | property | `ApmPackageManagerName` | no |  |
-| source | property | `"package-manager-field" \| "lockfile" \| "project-detector"` | no |  |
+| source | property | `"lockfile" \| "package-manager-field" \| "project-detector"` | no |  |
 | state | property | `"unknown" \| "conflict" \| "selected"` | yes |  |
 | version | property | `string` | no |  |
 
@@ -1148,7 +1148,7 @@ Source: `src/types/plan.ts:122:1`
 | integrity | property | `string` | no |  |
 | packageName | property | `string` | yes |  |
 | resolved | property | `string` | no |  |
-| source | property | `"registry" \| "workspace" \| "file" \| "git"` | yes |  |
+| source | property | `"file" \| "git" \| "registry" \| "workspace"` | yes |  |
 | version | property | `string` | no |  |
 
 ## ApmPlanBlocker
@@ -1161,7 +1161,7 @@ Source: `src/types/plan.ts:85:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| code | property | `ApmPlanBlockerCode \| `protocol.${string}`` | yes |  |
+| code | property | ``protocol.${string}` \| ApmPlanBlockerCode` | yes |  |
 | evidence | property | `readonly string[]` | yes |  |
 | nextAction | property | `string` | no |  |
 | reason | property | `string` | yes |  |
@@ -1184,7 +1184,7 @@ Source: `src/types/plan.ts:79:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | id | property | `string` | no |  |
-| kind | property | `"host" \| "project" \| "install-root" \| "package" \| "projection" \| "migration"` | yes |  |
+| kind | property | `"host" \| "install-root" \| "migration" \| "package" \| "project" \| "projection"` | yes |  |
 | path | property | `string` | no |  |
 
 ## ApmPlanDependencyTarget
@@ -1206,7 +1206,7 @@ Source: `src/types/plan.ts:93:1`
 | ownerPath | property | `string` | no |  |
 | packageId | property | `string` | yes |  |
 | reason | property | `string` | yes |  |
-| source | property | `"compatible" \| "latest" \| "exact"` | yes |  |
+| source | property | `"compatible" \| "exact" \| "latest"` | yes |  |
 | targetRange | property | `string` | no |  |
 | targetVersion | property | `string` | yes |  |
 
@@ -1239,7 +1239,7 @@ Source: `src/types/plan.ts:180:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | apmVersion | property | `string` | yes |  |
-| runtime | property | `"node" \| "browser" \| "other"` | yes |  |
+| runtime | property | `"browser" \| "node" \| "other"` | yes |  |
 | runtimeVersion | property | `string` | no |  |
 
 ## ApmPlanFileChange
@@ -1256,7 +1256,7 @@ Source: `src/types/plan.ts:113:1`
 | afterDigest | property | `string` | no |  |
 | beforeContent | property | `string` | no |  |
 | beforeDigest | property | `string` | no |  |
-| kind | property | `"create" \| "update" \| "delete"` | yes |  |
+| kind | property | `"create" \| "delete" \| "update"` | yes |  |
 | path | property | `string` | yes |  |
 
 ## ApmPlanInput
@@ -1446,7 +1446,7 @@ Source: `src/types/plan.ts:154:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| cache | property | `"manager-default" \| "isolated"` | yes |  |
+| cache | property | `"isolated" \| "manager-default"` | yes |  |
 | lifecycleScripts | property | `false` | yes |  |
 | network | property | `"offline" \| "allowed"` | yes |  |
 | projectWrites | property | `false` | yes |  |
@@ -1522,7 +1522,7 @@ Source: `src/types/plan.ts:131:1`
 | integrity | property | `string` | no |  |
 | name | property | `string` | yes |  |
 | peerContext | property | `string` | no |  |
-| source | property | `"registry" \| "workspace" \| "file" \| "git"` | yes |  |
+| source | property | `"file" \| "git" \| "registry" \| "workspace"` | yes |  |
 | version | property | `string` | no |  |
 
 ## ApmPlanResult
@@ -1567,7 +1567,7 @@ Source: `src/types/plan.ts:208:1`
 | execution | property | `ApmPlanStepExecution` | yes |  |
 | id | property | `string` | yes |  |
 | installRootId | property | `string` | no |  |
-| kind | property | `"projection" \| "migration" \| "dependency-files" \| "install" \| "validation" \| "host-restart" \| "follow-up"` | yes |  |
+| kind | property | `"migration" \| "projection" \| "dependency-files" \| "follow-up" \| "host-restart" \| "install" \| "validation"` | yes |  |
 | owner | property | `string` | no |  |
 | prerequisites | property | `readonly string[]` | yes |  |
 | reason | property | `string` | yes |  |
@@ -1615,7 +1615,7 @@ Source: `src/types/update-extension.ts:26:1`
 | --- | --- | --- | --- | --- |
 | content | property | `string` | no |  |
 | digest | property | `string` | no |  |
-| encoding | property | `"utf8" \| "base64"` | no |  |
+| encoding | property | `"base64" \| "utf8"` | no |  |
 | exists | property | `boolean` | yes |  |
 | path | property | `string` | yes |  |
 
@@ -1801,7 +1801,7 @@ Source: `src/types/update-protocol.ts:125:1`
 | evidence | property | `readonly string[]` | yes |  |
 | kind | property | `ApmReleaseRequirementEffectKind` | yes |  |
 | reason | property | `string` | yes |  |
-| requirement | property | `"unknown" \| "required" \| "not-required"` | yes |  |
+| requirement | property | `"unknown" \| "not-required" \| "required"` | yes |  |
 
 ## ApmReleaseRequirementEffectKind
 
@@ -1825,7 +1825,7 @@ Source: `src/types/status.ts:188:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| queryAvailabilityAsync | property | `(input: { readonly rootPath: string; readonly mode: ApmStatusAvailabilityMode; readonly packages: readonly ApmAvailabilityRequest[]; }) => Promise<ApmAvailabilityEvidence>` | yes |  |
+| queryAvailabilityAsync | property | `(input: { readonly mode: ApmStatusAvailabilityMode; readonly packages: readonly ApmAvailabilityRequest[]; readonly rootPath: string; }) => Promise<ApmAvailabilityEvidence>` | yes |  |
 
 ## ApmStatusCurrency
 
@@ -1881,7 +1881,7 @@ Source: `src/types/status.ts:50:1`
 | nextAction | property | `string` | no |  |
 | reason | property | `string` | yes |  |
 | scope | property | `ApmStatusDiagnosticScope` | yes |  |
-| severity | property | `"info" \| "warning" \| "error"` | yes |  |
+| severity | property | `"error" \| "info" \| "warning"` | yes |  |
 
 ## ApmStatusDiagnosticScope
 
@@ -1894,7 +1894,7 @@ Source: `src/types/status.ts:43:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | id | property | `string` | no |  |
-| kind | property | `"host" \| "registry" \| "project" \| "install-root" \| "package" \| "projection" \| "migration"` | yes |  |
+| kind | property | `"host" \| "registry" \| "install-root" \| "migration" \| "package" \| "project" \| "projection"` | yes |  |
 | path | property | `string` | no |  |
 
 ## ApmStatusExtensionEvidencePort
@@ -1907,7 +1907,7 @@ Source: `src/types/status.ts:213:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| inspectExtensionEvidenceAsync | property | `(input: { readonly rootPath: string; readonly inventory: ApmDependencyInventory; }) => Promise<ApmExtensionEvidence>` | yes |  |
+| inspectExtensionEvidenceAsync | property | `(input: { readonly inventory: ApmDependencyInventory; readonly rootPath: string; }) => Promise<ApmExtensionEvidence>` | yes |  |
 
 ## ApmStatusFinding
 
@@ -2212,7 +2212,7 @@ Source: `src/types/update-validation.ts:39:1`
 | evidence | property | `readonly string[]` | yes |  |
 | nextAction | property | `string` | no |  |
 | reason | property | `string` | yes |  |
-| scope | property | `{ readonly kind: "package-metadata" \| "descriptor" \| "history" \| "migration" \| "projection" \| "extension" \| "effect"; readonly id?: string; }` | yes |  |
+| scope | property | `{ readonly kind: "descriptor" \| "effect" \| "extension" \| "history" \| "migration" \| "package-metadata" \| "projection"; readonly id?: string; }` | yes |  |
 
 ## ApmUpdateProtocolBlockerCode
 
@@ -2350,13 +2350,13 @@ Source: `src/types/verify.ts:36:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| verifyAsync | property | `(input: { readonly journal: ApmApplyJournal; readonly plan: ApmPlanResult; readonly step: ApmPlanStep; readonly status: ApmStatusResult; }) => Promise<readonly ApmVerifyCheckResult[]>` | yes |  |
+| verifyAsync | property | `(input: { readonly journal: ApmApplyJournal; readonly plan: ApmPlanResult; readonly status: ApmStatusResult; readonly step: ApmPlanStep; }) => Promise<readonly ApmVerifyCheckResult[]>` | yes |  |
 
 ## applyAsync
 
 Kind: `function`
 Module: `src/features/apply/application/applyAsync.ts`
-Source: `src/features/apply/application/applyAsync.ts:19:1`
+Source: `src/features/apply/application/applyAsync.ts:20:1`
 
 Start or resume one reviewed plan under an exclusive durable project operation lock.
 
@@ -2386,7 +2386,7 @@ Compose durable Node execution/recovery adapters behind the shared headless appl
 
 Kind: `function`
 Module: `src/cli/createCliProvider.ts`
-Source: `src/cli/createCliProvider.ts:12:1`
+Source: `src/cli/createCliProvider.ts:13:1`
 
 Create the thin Ankh command provider over the same standalone APM command adapter.
 
@@ -2400,7 +2400,7 @@ Create the thin Ankh command provider over the same standalone APM command adapt
 
 Kind: `function`
 Module: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts`
-Source: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts:30:1`
+Source: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts:31:1`
 
 Create the Node native package-manager resolution adapter used by headless project planning.
 
@@ -2426,7 +2426,7 @@ Create the Node project-writer lock adapter with conservative same-host stale re
 
 Kind: `function`
 Module: `src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts`
-Source: `src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts:21:1`
+Source: `src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts:22:1`
 
 Create a bounded npm-compatible registry adapter with redacted config and process-local TTL cache.
 
@@ -2453,7 +2453,7 @@ Create the Node SHA-256 digest adapter used for semantic input fingerprints and 
 
 Kind: `function`
 Module: `src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts`
-Source: `src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts:23:1`
+Source: `src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts:24:1`
 
 Inspect package declarations, lock instances, and installed state without running package code.
 
@@ -2526,7 +2526,7 @@ Resolve one exact npm-compatible package artifact to immutable protocol identity
 
 Kind: `function`
 Module: `src/features/status/application/statusAsync.ts`
-Source: `src/features/status/application/statusAsync.ts:20:1`
+Source: `src/features/status/application/statusAsync.ts:21:1`
 
 Build evidence-based, serializable APM status without mutating the inspected project.
 
@@ -2575,7 +2575,7 @@ Validate package.json `ankhorage.apm` discovery metadata before descriptor loadi
 
 Kind: `function`
 Module: `src/features/plan/domain/validateSavedPlanAsync.ts`
-Source: `src/features/plan/domain/validateSavedPlanAsync.ts:12:1`
+Source: `src/features/plan/domain/validateSavedPlanAsync.ts:13:1`
 
 Revalidate a saved plan against current project evidence and executor identity before mutation.
 
@@ -2592,7 +2592,7 @@ Revalidate a saved plan against current project evidence and executor identity b
 
 Kind: `function`
 Module: `src/features/update-protocol/domain/validateUpdateDescriptor.ts`
-Source: `src/features/update-protocol/domain/validateUpdateDescriptor.ts:19:1`
+Source: `src/features/update-protocol/domain/validateUpdateDescriptor.ts:20:1`
 
 Validate unknown static package metadata and all canonical update-protocol invariants.
 
@@ -2606,7 +2606,7 @@ Validate unknown static package metadata and all canonical update-protocol invar
 
 Kind: `function`
 Module: `src/features/update-protocol/domain/validateUpdateExtensionBinding.ts`
-Source: `src/features/update-protocol/domain/validateUpdateExtensionBinding.ts:9:1`
+Source: `src/features/update-protocol/domain/validateUpdateExtensionBinding.ts:10:1`
 
 Validate loaded owner code against the exact immutable artifact identity selected by APM.
 
