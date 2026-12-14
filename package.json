@@ -150,7 +150,7 @@
   "dependencies": {
     "@ankhorage/contracts": "^28.7.1",
     "@ankhorage/project-detector": "^0.1.0",
-    "@ankhorage/utility": "^1.12.0",
+    "@ankhorage/utility": "^1.13.0",
     "jsonc-parser": "^3.3.1",
     "semver": "^7.8.6",
     "yaml": "^2.9.1"
