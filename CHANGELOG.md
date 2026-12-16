@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.23
+
+### Patch Changes
+
+- ac52cf0: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.8.22
 
 ### Patch Changes
