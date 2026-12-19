@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.52
+
+### Patch Changes
+
+- d40f2cc: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.8.51
 
 ### Patch Changes
