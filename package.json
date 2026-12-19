@@ -24,7 +24,6 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
@@ -133,19 +132,20 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
     "check-types": "tsc --noEmit -p tsconfig.json",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun test src",
-    "typecheck": "bun run check-types",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun run check-types"
   },
   "dependencies": {
     "@ankhorage/contracts": "^29.17.0",
@@ -166,11 +166,12 @@
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.30",
     "@ankhorage/capability": "^0.2.1",
-    "@ankhorage/devtools": "^2.18.8",
+    "@ankhorage/devtools": "^3.4.6",
     "@ankhorage/paradox": "^0.1.26",
-    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/semver": "^7.8.0",
+    "@types/bun": "^1.4.5",
     "typescript": "~6.0.3"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }
