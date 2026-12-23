@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/apm",
-  "version": "0.8.78",
+  "version": "0.8.79",
   "description": "Headless project update analysis, planning, execution, recovery, and verification for Ankhorage tooling.",
   "keywords": [
     "ankhorage",
