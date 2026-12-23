@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.85
+
+### Patch Changes
+
+- 42e8125: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.8.84
 
 ### Patch Changes
