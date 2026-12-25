@@ -3,7 +3,7 @@
 
 # @ankhorage/apm
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v0.8.90](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![docs: paradox](././paradox/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v0.8.91](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![docs: paradox](././paradox/badges/docs.svg)
 
 Headless project update analysis, planning, execution, recovery, and verification.
 
