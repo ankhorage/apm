@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-
 import { describe, expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 
 import { areCapabilityCatalogsEqual, isCapabilityCatalog } from '@ankhorage/capability';
 import type { Capability } from '@ankhorage/contracts/capability';

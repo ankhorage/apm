@@ -1,8 +1,7 @@
+import { expect, test } from 'bun:test';
 import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import metadata from '../../../../package.json' with { type: 'json' };
 import type { ApmApplyJournal, ApmApplyPorts } from '../../../types/apply.js';

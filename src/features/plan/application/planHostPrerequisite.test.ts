@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto';
-
 import { expect, test } from 'bun:test';
+import { createHash } from 'node:crypto';
 
 import type { ApmPlanDigestPort, ApmPlanProtocolPort } from '../../../types/plan.js';
 import type { ApmStatusResult } from '../../../types/status.js';

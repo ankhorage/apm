@@ -1,8 +1,7 @@
+import { expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import { createNodeApplyLockPort } from './nodeApm.js';
 

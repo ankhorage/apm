@@ -1,9 +1,8 @@
+import { expect, test } from 'bun:test';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import process from 'node:process';
-
-import { expect, test } from 'bun:test';
 
 import { inspectProjectAsync } from '@ankhorage/project-detector/node';
 
