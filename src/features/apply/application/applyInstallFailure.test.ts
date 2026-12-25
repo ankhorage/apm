@@ -1,8 +1,7 @@
+import { expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import type { ApmApplyPorts } from '../../../types/apply.js';
 import type { ApmPlanResult } from '../../../types/plan.js';

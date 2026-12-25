@@ -1,6 +1,5 @@
-import path from 'node:path';
-
 import { describe, expect, it } from 'bun:test';
+import path from 'node:path';
 
 import { parseProjectCommandArguments } from './parseProjectCommandArguments.js';
 

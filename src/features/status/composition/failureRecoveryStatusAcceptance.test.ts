@@ -1,8 +1,7 @@
+import { expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import type { ApmRegistryFetch } from '../../../types/registry.js';
 import { createNpmRegistryAvailabilityPort } from '../adapters/outbound/createNpmRegistryAvailabilityPort.js';
