@@ -7,9 +7,8 @@ on:
 permissions:
   contents: read
 
-# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
-# declares no suite ownership (declared suites would also run in the CI validate job).
-# Only documentation-only pull requests skip them; pushes to main always run everything.
+# External e2e suite of ankh.ciImpact.suites: the canonical impact planner decides per pull request
+# whether it runs. A missing decision runs it. Manual runs are full runs.
 jobs:
   published-cli:
     if: >-
@@ -56,17 +55,17 @@ jobs:
         run: bun ./node_modules/.bin/ankhorage-ci-impact plan
 
       - name: Setup pnpm
-        if: matrix.manager == 'pnpm' && steps.impact.outputs.unit != 'skip'
+        if: matrix.manager == 'pnpm' && fromJSON(steps.impact.outputs.impact).jobs['test:e2e:published-cli'].state != 'skipped'
         run: npm install --global pnpm@10
 
       - name: Setup Yarn
-        if: matrix.manager == 'yarn' && steps.impact.outputs.unit != 'skip'
+        if: matrix.manager == 'yarn' && fromJSON(steps.impact.outputs.impact).jobs['test:e2e:published-cli'].state != 'skipped'
         run: |
           corepack enable
           corepack prepare yarn@4.9.2 --activate
 
       - name: Run published CLI lifecycle
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact).jobs['test:e2e:published-cli'].state != 'skipped'
         env:
           YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
-        run: bun scripts/published-cli-acceptance.ts ${{ matrix.manager }}
+        run: bun run test:e2e:published-cli ${{ matrix.manager }}

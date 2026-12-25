@@ -63,6 +63,21 @@
     "examples"
   ],
   "ankh": {
+    "ciImpact": {
+      "complete": {
+        "e2e": true
+      },
+      "suites": [
+        {
+          "kind": "e2e",
+          "script": "test:e2e:published-cli",
+          "execution": "external",
+          "paths": [
+            "scripts/published-cli-acceptance.ts"
+          ]
+        }
+      ]
+    },
     "category": "apm",
     "provider": "./dist/cli/provider.js",
     "capabilities": [
@@ -146,6 +161,7 @@
     "docs": "paradox",
     "prepack": "bun run build",
     "test": "bun test src",
+    "test:e2e:published-cli": "bun scripts/published-cli-acceptance.ts",
     "typecheck": "bun run check-types"
   },
   "dependencies": {
@@ -167,7 +183,7 @@
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.48",
     "@ankhorage/capability": "^0.2.1",
-    "@ankhorage/devtools": "^3.4.43",
+    "@ankhorage/devtools": "^3.4.46",
     "@ankhorage/paradox": "^0.1.26",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
