@@ -2,13 +2,16 @@ name: Published CLI acceptance
 
 on:
   pull_request:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 # External e2e suite of ankh.ciImpact.suites: the canonical impact planner decides per pull request
-# whether it runs. A missing decision runs it. Manual runs are full runs.
+# whether it runs. A missing decision runs it. Pushes to main and manual runs are full runs.
 jobs:
   published-cli:
     if: >-
