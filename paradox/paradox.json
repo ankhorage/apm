@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.87",
+      "value": "v0.8.88",
       "color": "cb3837"
     },
     {
@@ -32,14 +32,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -13134,7 +13134,7 @@
       "description": "Compose real Node install execution with project-local durable journal persistence.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyInstallFailure.test.ts",
-        "line": 46,
+        "line": 45,
         "column": 1
       }
     },
@@ -13143,7 +13143,7 @@
       "description": "Build one frozen npm install that must fail because the fixture has no package-lock.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyInstallFailure.test.ts",
-        "line": 60,
+        "line": 59,
         "column": 1
       }
     },
@@ -13152,7 +13152,7 @@
       "description": "Build neutral complete status required by the unused start-validation port.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyInstallFailure.test.ts",
-        "line": 105,
+        "line": 104,
         "column": 1
       }
     },
@@ -13161,7 +13161,7 @@
       "description": "Build unused lock methods for direct state-machine execution.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyInstallFailure.test.ts",
-        "line": 130,
+        "line": 129,
         "column": 1
       }
     },
@@ -13170,7 +13170,7 @@
       "description": "Return a stable timestamp for deterministic journal fixtures.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyInstallFailure.test.ts",
-        "line": 147,
+        "line": 146,
         "column": 1
       }
     },
@@ -13179,7 +13179,7 @@
       "description": "Exercise one package-owner failure after mutation and prove snapshot rollback stays scope-local.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 29,
+        "line": 28,
         "column": 1
       }
     },
@@ -13188,7 +13188,7 @@
       "description": "Compose the real Node snapshot/rollback wrapper around one deliberately failing owner port.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 54,
+        "line": 53,
         "column": 1
       }
     },
@@ -13197,7 +13197,7 @@
       "description": "Simulate package-owner code that mutates its reviewed scope before returning a known failure.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 72,
+        "line": 71,
         "column": 1
       }
     },
@@ -13206,7 +13206,7 @@
       "description": "Build a one-step owner plan whose local file scope is explicitly reversible.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 94,
+        "line": 93,
         "column": 1
       }
     },
@@ -13215,7 +13215,7 @@
       "description": "Build one reversible migration with an exact reviewed local write mutation.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 137,
+        "line": 136,
         "column": 1
       }
     },
@@ -13224,7 +13224,7 @@
       "description": "Build one reversible projection owning exactly the same local file scope.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 172,
+        "line": 171,
         "column": 1
       }
     },
@@ -13233,7 +13233,7 @@
       "description": "Persist one in-memory journal update.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 184,
+        "line": 183,
         "column": 1
       }
     },
@@ -13242,7 +13242,7 @@
       "description": "Build unused lock methods for direct state-machine execution.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 190,
+        "line": 189,
         "column": 1
       }
     },
@@ -13251,7 +13251,7 @@
       "description": "Return a stable timestamp for deterministic journal fixtures.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyOwnerFailureRecovery.test.ts",
-        "line": 207,
+        "line": 206,
         "column": 1
       }
     },
@@ -13260,7 +13260,7 @@
       "description": "Compose real Node step execution with in-memory operation persistence for validation behavior.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyValidationFailure.test.ts",
-        "line": 47,
+        "line": 46,
         "column": 1
       }
     },
@@ -13269,7 +13269,7 @@
       "description": "Build one required validation command that deterministically fails without shell execution.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyValidationFailure.test.ts",
-        "line": 75,
+        "line": 74,
         "column": 1
       }
     },
@@ -13278,7 +13278,7 @@
       "description": "Build complete neutral status evidence for unused apply port requirements.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyValidationFailure.test.ts",
-        "line": 123,
+        "line": 122,
         "column": 1
       }
     },
@@ -13287,7 +13287,7 @@
       "description": "Build a lock identity for unused in-memory lock methods.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/applyValidationFailure.test.ts",
-        "line": 148,
+        "line": 147,
         "column": 1
       }
     },
@@ -13413,7 +13413,7 @@
       "description": "Compose real Node lock, journal and step adapters around one frozen acceptance plan.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 145,
+        "line": 144,
         "column": 1
       }
     },
@@ -13422,7 +13422,7 @@
       "description": "Build one complete file update plan with exact SHA-256 before/after preconditions.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 159,
+        "line": 158,
         "column": 1
       }
     },
@@ -13431,7 +13431,7 @@
       "description": "Build one complete plan shell for acceptance cases that own their concrete reviewed steps.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 196,
+        "line": 195,
         "column": 1
       }
     },
@@ -13440,7 +13440,7 @@
       "description": "Convert a fresh journal to durable interruption state after its local effect started.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 225,
+        "line": 224,
         "column": 1
       }
     },
@@ -13449,7 +13449,7 @@
       "description": "Build current project evidence used only by ports that are not reached in resume execution.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 239,
+        "line": 238,
         "column": 1
       }
     },
@@ -13458,7 +13458,7 @@
       "description": "Run one isolated project-root acceptance case and clean all durable APM state afterwards.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 264,
+        "line": 263,
         "column": 1
       }
     },
@@ -13467,7 +13467,7 @@
       "description": "Return one deterministic journal timestamp for acceptance fixtures.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/failureRecoveryAcceptance.test.ts",
-        "line": 277,
+        "line": 276,
         "column": 1
       }
     },
@@ -13521,7 +13521,7 @@
       "description": "Compose real Node lock, journal and step adapters for interrupted-effect recovery.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 95,
+        "line": 94,
         "column": 1
       }
     },
@@ -13530,7 +13530,7 @@
       "description": "Build one reviewed restartable migration whose escaped effect is observable from disk.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 113,
+        "line": 112,
         "column": 1
       }
     },
@@ -13539,7 +13539,7 @@
       "description": "Build the exact reviewed migration descriptor and file mutation used by resume acceptance.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 131,
+        "line": 130,
         "column": 1
       }
     },
@@ -13548,7 +13548,7 @@
       "description": "Observe a migration's escaped post-state and fail if resume tries to repeat the owner effect.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 166,
+        "line": 165,
         "column": 1
       }
     },
@@ -13557,7 +13557,7 @@
       "description": "Build an install step whose empty frozen graph is already materialized after interruption.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 179,
+        "line": 178,
         "column": 1
       }
     },
@@ -13566,7 +13566,7 @@
       "description": "Build one complete plan shell for interrupted-effect acceptance.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 204,
+        "line": 203,
         "column": 1
       }
     },
@@ -13575,7 +13575,7 @@
       "description": "Convert a fresh journal to durable process-interruption state after its effect started.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 233,
+        "line": 232,
         "column": 1
       }
     },
@@ -13584,7 +13584,7 @@
       "description": "Build current project evidence unused by resume after durable journal admission.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 251,
+        "line": 250,
         "column": 1
       }
     },
@@ -13593,7 +13593,7 @@
       "description": "Run one isolated project-root acceptance case and clean durable APM state afterwards.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 276,
+        "line": 275,
         "column": 1
       }
     },
@@ -13602,7 +13602,7 @@
       "description": "Return one deterministic journal timestamp for interrupted recovery fixtures.",
       "sourceLocation": {
         "filePath": "src/features/apply/application/interruptedRecoveryAcceptance.test.ts",
-        "line": 289,
+        "line": 288,
         "column": 1
       }
     },
@@ -14475,7 +14475,7 @@
       "description": "Create one isolated Bun staging fixture with an explicit text lock version.",
       "sourceLocation": {
         "filePath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.test.ts",
-        "line": 45,
+        "line": 44,
         "column": 1
       }
     },
@@ -14484,7 +14484,7 @@
       "description": "Build the plan resolution request used by staged Bun reinspection tests.",
       "sourceLocation": {
         "filePath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.test.ts",
-        "line": 76,
+        "line": 75,
         "column": 1
       }
     },
@@ -14511,7 +14511,7 @@
       "description": "Create a package fixture containing source that must never enter the planning workspace.",
       "sourceLocation": {
         "filePath": "src/features/plan/adapters/outbound/stagePlanInstallRootAsync.test.ts",
-        "line": 81,
+        "line": 80,
         "column": 1
       }
     },
@@ -14520,7 +14520,7 @@
       "description": "Build one reviewed direct range update for staging behavior tests.",
       "sourceLocation": {
         "filePath": "src/features/plan/adapters/outbound/stagePlanInstallRootAsync.test.ts",
-        "line": 113,
+        "line": 112,
         "column": 1
       }
     },
@@ -14700,7 +14700,7 @@
       "description": "Build canonical plan input around one immutable status snapshot.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 99,
+        "line": 98,
         "column": 1
       }
     },
@@ -14709,7 +14709,7 @@
       "description": "Build deterministic resolver/protocol ports for core planning behavior tests.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 104,
+        "line": 103,
         "column": 1
       }
     },
@@ -14718,7 +14718,7 @@
       "description": "Build one native package-manager resolution result with exact reviewed file content.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 113,
+        "line": 112,
         "column": 1
       }
     },
@@ -14727,7 +14727,7 @@
       "description": "Build package-owned migration/projection planning evidence chained after dependency installation.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 162,
+        "line": 161,
         "column": 1
       }
     },
@@ -14736,7 +14736,7 @@
       "description": "Build executable owner steps used by the protocol composition fixture.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 196,
+        "line": 195,
         "column": 1
       }
     },
@@ -14745,7 +14745,7 @@
       "description": "Build one complete npm status snapshot with a compatible direct update.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 241,
+        "line": 240,
         "column": 1
       }
     },
@@ -14754,7 +14754,7 @@
       "description": "Change one semantic declaration while retaining otherwise equivalent status evidence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 262,
+        "line": 261,
         "column": 1
       }
     },
@@ -14763,7 +14763,7 @@
       "description": "Build one minimal JS project summary for planning tests.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 283,
+        "line": 282,
         "column": 1
       }
     },
@@ -14772,7 +14772,7 @@
       "description": "Build one direct dependency with compatible and latest registry evidence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planAsync.test.ts",
-        "line": 295,
+        "line": 294,
         "column": 1
       }
     },
@@ -14916,7 +14916,7 @@
       "description": "Build explicit selected-mode input so owner requirements, not safe updates, drive the fixed point.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 66,
+        "line": 65,
         "column": 1
       }
     },
@@ -14925,7 +14925,7 @@
       "description": "Record each native resolution target set and return deterministic reviewed lock evidence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 79,
+        "line": 78,
         "column": 1
       }
     },
@@ -14934,7 +14934,7 @@
       "description": "Require the coupled core package until it is visible in the resolved target graph.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 89,
+        "line": 88,
         "column": 1
       }
     },
@@ -14943,7 +14943,7 @@
       "description": "Require another package on each bounded pass so the second iteration proves non-convergence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 101,
+        "line": 100,
         "column": 1
       }
     },
@@ -14952,7 +14952,7 @@
       "description": "Build one protocol response with dependency requirements but no hidden project mutation.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 116,
+        "line": 115,
         "column": 1
       }
     },
@@ -14961,7 +14961,7 @@
       "description": "Convert native target requests into exact package/artifact evidence and a staged lock diff.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 131,
+        "line": 130,
         "column": 1
       }
     },
@@ -14970,7 +14970,7 @@
       "description": "Build one exact package selection that intentionally crosses the current declared major range.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 175,
+        "line": 174,
         "column": 1
       }
     },
@@ -14979,7 +14979,7 @@
       "description": "Build a complete status snapshot containing all packages an owner may couple into the plan.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 183,
+        "line": 182,
         "column": 1
       }
     },
@@ -14988,7 +14988,7 @@
       "description": "Build one direct registry dependency whose explicit v2 target is available.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 213,
+        "line": 212,
         "column": 1
       }
     },
@@ -14997,7 +14997,7 @@
       "description": "Build one selected npm install root for fixed-point dependency resolution.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planFixedPoint.test.ts",
-        "line": 245,
+        "line": 244,
         "column": 1
       }
     },
@@ -15006,7 +15006,7 @@
       "description": "Represent package-owned compatibility evidence that requires a host restart before project planning.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planHostPrerequisite.test.ts",
-        "line": 46,
+        "line": 45,
         "column": 1
       }
     },
@@ -15015,7 +15015,7 @@
       "description": "Keep host availability separate from app dependency targets in the planning snapshot.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planHostPrerequisite.test.ts",
-        "line": 72,
+        "line": 71,
         "column": 1
       }
     },
@@ -15024,7 +15024,7 @@
       "description": "Build host availability evidence independently from project dependency targets.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planHostPrerequisite.test.ts",
-        "line": 97,
+        "line": 96,
         "column": 1
       }
     },
@@ -15033,7 +15033,7 @@
       "description": "Build the host update finding shared by aggregate and per-host status evidence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planHostPrerequisite.test.ts",
-        "line": 114,
+        "line": 113,
         "column": 1
       }
     },
@@ -15042,7 +15042,7 @@
       "description": "Plan one stale generated projection without requiring package dependency changes.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planProjectionRepair.test.ts",
-        "line": 46,
+        "line": 45,
         "column": 1
       }
     },
@@ -15051,7 +15051,7 @@
       "description": "Build complete status evidence whose only drift is a stale package-owned projection.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planProjectionRepair.test.ts",
-        "line": 90,
+        "line": 89,
         "column": 1
       }
     },
@@ -15060,7 +15060,7 @@
       "description": "Build one selected dependency-range update used by shipment evidence tests.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 84,
+        "line": 83,
         "column": 1
       }
     },
@@ -15069,7 +15069,7 @@
       "description": "Return deterministic source and lock changes for the reviewed dependency target.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 105,
+        "line": 104,
         "column": 1
       }
     },
@@ -15078,7 +15078,7 @@
       "description": "Build exact reviewed package-manager resolution evidence for the selected runtime update.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 110,
+        "line": 109,
         "column": 1
       }
     },
@@ -15087,7 +15087,7 @@
       "description": "Build the exact resolved runtime package.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 146,
+        "line": 145,
         "column": 1
       }
     },
@@ -15096,7 +15096,7 @@
       "description": "Build the immutable target artifact identity.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 158,
+        "line": 157,
         "column": 1
       }
     },
@@ -15105,7 +15105,7 @@
       "description": "Expose package-owned release effects without adding migration or projection work.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 169,
+        "line": 168,
         "column": 1
       }
     },
@@ -15114,7 +15114,7 @@
       "description": "Build one required shipment effect with explicit owner/platform evidence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 187,
+        "line": 186,
         "column": 1
       }
     },
@@ -15123,7 +15123,7 @@
       "description": "Build complete dependency evidence for an installed v1 runtime and available v2 release.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 200,
+        "line": 199,
         "column": 1
       }
     },
@@ -15132,7 +15132,7 @@
       "description": "Build the selected npm install root containing the runtime dependency.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 226,
+        "line": 225,
         "column": 1
       }
     },
@@ -15141,7 +15141,7 @@
       "description": "Build the locked v1 runtime package evidence.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 255,
+        "line": 254,
         "column": 1
       }
     },
@@ -15150,7 +15150,7 @@
       "description": "Build the direct dependency whose declaration and source graph are updated by the plan.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planShipmentEvidence.test.ts",
-        "line": 269,
+        "line": 268,
         "column": 1
       }
     },
@@ -15159,7 +15159,7 @@
       "description": "Resolve the selected target graph without executing migration code during planning.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 58,
+        "line": 57,
         "column": 1
       }
     },
@@ -15168,7 +15168,7 @@
       "description": "Resolve the real update-protocol migration graph and expose its ordered steps to APM planning.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 106,
+        "line": 105,
         "column": 1
       }
     },
@@ -15177,7 +15177,7 @@
       "description": "Bridge protocol validation evidence into the CLI/Studio-neutral plan blocker schema.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 155,
+        "line": 154,
         "column": 1
       }
     },
@@ -15186,7 +15186,7 @@
       "description": "Define a package-owned v1 -> v2 -> v3 path requiring the intermediate v2 artifact.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 175,
+        "line": 174,
         "column": 1
       }
     },
@@ -15195,7 +15195,7 @@
       "description": "Build one immutable migration descriptor edge for the skipped-release fixture.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 198,
+        "line": 197,
         "column": 1
       }
     },
@@ -15204,7 +15204,7 @@
       "description": "Build complete status evidence for an installed v1 package with an explicit v3 target available.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 224,
+        "line": 223,
         "column": 1
       }
     },
@@ -15213,7 +15213,7 @@
       "description": "Build the current direct owner dependency instance.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planSkippedMigration.test.ts",
-        "line": 263,
+        "line": 262,
         "column": 1
       }
     },
@@ -15222,7 +15222,7 @@
       "description": "Record the transitive target and return one exact lock-only native graph update.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planTransitiveUpdate.test.ts",
-        "line": 55,
+        "line": 54,
         "column": 1
       }
     },
@@ -15231,7 +15231,7 @@
       "description": "Build status with one direct parent and one independently identified transitive package instance.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planTransitiveUpdate.test.ts",
-        "line": 106,
+        "line": 105,
         "column": 1
       }
     },
@@ -15240,7 +15240,7 @@
       "description": "Build the direct parent dependency retaining its root declaration.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planTransitiveUpdate.test.ts",
-        "line": 133,
+        "line": 132,
         "column": 1
       }
     },
@@ -15249,7 +15249,7 @@
       "description": "Build the duplicate-safe transitive instance selected for a lock-only update.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planTransitiveUpdate.test.ts",
-        "line": 166,
+        "line": 165,
         "column": 1
       }
     },
@@ -15258,7 +15258,7 @@
       "description": "Build the npm lock graph with the parent edge pointing at the exact transitive instance.",
       "sourceLocation": {
         "filePath": "src/features/plan/application/planTransitiveUpdate.test.ts",
-        "line": 188,
+        "line": 187,
         "column": 1
       }
     },
@@ -16419,7 +16419,7 @@
       "description": "Build complete owner-aware status whose extension evidence participates in the saved-plan fingerprint.",
       "sourceLocation": {
         "filePath": "src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts",
-        "line": 54,
+        "line": 53,
         "column": 1
       }
     },
@@ -16428,7 +16428,7 @@
       "description": "Write a Bun graph with optional-only subtrees plus one package reached by both optional and required paths.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunOptionalReachability.test.ts",
-        "line": 41,
+        "line": 40,
         "column": 1
       }
     },
@@ -16437,7 +16437,7 @@
       "description": "Resolve one locked package by package name from the single-root fixture.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunOptionalReachability.test.ts",
-        "line": 82,
+        "line": 81,
         "column": 1
       }
     },
@@ -16446,7 +16446,7 @@
       "description": "Resolve one installed-state observation by lock package id.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunOptionalReachability.test.ts",
-        "line": 89,
+        "line": 88,
         "column": 1
       }
     },
@@ -16455,7 +16455,7 @@
       "description": "Evaluate install finding codes using the same status-domain boundary as production status.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunOptionalReachability.test.ts",
-        "line": 101,
+        "line": 100,
         "column": 1
       }
     },
@@ -16464,7 +16464,7 @@
       "description": "Keep filesystem evidence isolated and remove it after success or failure.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunOptionalReachability.test.ts",
-        "line": 113,
+        "line": 112,
         "column": 1
       }
     },
@@ -16473,7 +16473,7 @@
       "description": "Exercise the Node inventory boundary with the published detector and a real isolated filesystem.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlacement.test.ts",
-        "line": 132,
+        "line": 131,
         "column": 1
       }
     },
@@ -16482,7 +16482,7 @@
       "description": "Create deterministic Bun text-lock v2 data independently from the implementation being tested.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlacement.test.ts",
-        "line": 137,
+        "line": 136,
         "column": 1
       }
     },
@@ -16491,7 +16491,7 @@
       "description": "Write a data-only installed package manifest at a manually specified expected physical location.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlacement.test.ts",
-        "line": 156,
+        "line": 155,
         "column": 1
       }
     },
@@ -16500,7 +16500,7 @@
       "description": "Keep all filesystem state test-local and remove it on failures as well as success.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlacement.test.ts",
-        "line": 167,
+        "line": 166,
         "column": 1
       }
     },
@@ -16509,7 +16509,7 @@
       "description": "Exercise required and host-excluded Bun lock entries through the real inventory boundary.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlatformConstraints.test.ts",
-        "line": 23,
+        "line": 22,
         "column": 1
       }
     },
@@ -16518,7 +16518,7 @@
       "description": "Write Bun lock evidence with one applicable and one current-host-excluded package.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlatformConstraints.test.ts",
-        "line": 48,
+        "line": 47,
         "column": 1
       }
     },
@@ -16527,7 +16527,7 @@
       "description": "Resolve one locked package from the single-root platform fixture.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlatformConstraints.test.ts",
-        "line": 72,
+        "line": 71,
         "column": 1
       }
     },
@@ -16536,7 +16536,7 @@
       "description": "Resolve one installed-state observation from the single-root platform fixture.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlatformConstraints.test.ts",
-        "line": 83,
+        "line": 82,
         "column": 1
       }
     },
@@ -16545,7 +16545,7 @@
       "description": "Evaluate status finding codes for one locked/installed package pair.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlatformConstraints.test.ts",
-        "line": 94,
+        "line": 93,
         "column": 1
       }
     },
@@ -16554,7 +16554,7 @@
       "description": "Keep filesystem evidence isolated and remove it after every platform-constraint regression.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/bunPlatformConstraints.test.ts",
-        "line": 108,
+        "line": 107,
         "column": 1
       }
     },
@@ -16563,7 +16563,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.test.ts",
-        "line": 20,
+        "line": 19,
         "column": 11
       }
     },
@@ -16572,7 +16572,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.test.ts",
-        "line": 66,
+        "line": 65,
         "column": 11
       }
     },
@@ -16581,7 +16581,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.test.ts",
-        "line": 90,
+        "line": 89,
         "column": 11
       }
     },
@@ -16590,7 +16590,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.test.ts",
-        "line": 113,
+        "line": 112,
         "column": 11
       }
     },
@@ -16599,7 +16599,7 @@
       "description": "Render the registry request target without falling back to Object stringification.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.test.ts",
-        "line": 142,
+        "line": 141,
         "column": 1
       }
     },
@@ -16608,7 +16608,7 @@
       "description": "Run one isolated registry-config fixture and clean it after each behavior assertion.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.test.ts",
-        "line": 149,
+        "line": 148,
         "column": 1
       }
     },
@@ -16878,7 +16878,7 @@
       "description": "Run one isolated filesystem fixture and remove it after the assertion.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 134,
+        "line": 133,
         "column": 1
       }
     },
@@ -16887,7 +16887,7 @@
       "description": "Write JSON fixture data while creating any nested package directory.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 144,
+        "line": 143,
         "column": 1
       }
     },
@@ -16896,7 +16896,7 @@
       "description": "Build the minimum Bun text-lock fixture used by manager-selection tests.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 151,
+        "line": 150,
         "column": 1
       }
     },
@@ -16905,7 +16905,7 @@
       "description": "Build the minimum pnpm v9 lock fixture used by inventory parsing tests.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 161,
+        "line": 160,
         "column": 1
       }
     },
@@ -16914,7 +16914,7 @@
       "description": "Build the minimum Yarn Berry lock fixture used by PnP safety tests.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 179,
+        "line": 178,
         "column": 1
       }
     },
@@ -16923,7 +16923,7 @@
       "description": "Build the minimum npm package-lock fixture used by selection tests.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 191,
+        "line": 190,
         "column": 1
       }
     },
@@ -16932,7 +16932,7 @@
       "description": "Build npm lock evidence with two physical versions of the same transitive package.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 211,
+        "line": 210,
         "column": 1
       }
     },
@@ -16941,7 +16941,7 @@
       "description": "Build Project Detector evidence without coupling adapter tests to filesystem scanning.",
       "sourceLocation": {
         "filePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.test.ts",
-        "line": 229,
+        "line": 228,
         "column": 1
       }
     },
@@ -17832,7 +17832,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/status/composition/failureRecoveryStatusAcceptance.test.ts",
-        "line": 15,
+        "line": 14,
         "column": 11
       }
     },
@@ -17841,7 +17841,7 @@
       "description": "Require unavailable registry evidence to remain explicitly incomplete and unknown.",
       "sourceLocation": {
         "filePath": "src/features/status/composition/failureRecoveryStatusAcceptance.test.ts",
-        "line": 55,
+        "line": 54,
         "column": 1
       }
     },
@@ -17850,7 +17850,7 @@
       "description": "Run one isolated locked dependency fixture and preserve its source files for mutation assertions.",
       "sourceLocation": {
         "filePath": "src/features/status/composition/failureRecoveryStatusAcceptance.test.ts",
-        "line": 71,
+        "line": 70,
         "column": 1
       }
     },
@@ -17859,7 +17859,7 @@
       "description": "Build one npm manifest with a direct dependency whose registry evidence is intentionally absent.",
       "sourceLocation": {
         "filePath": "src/features/status/composition/failureRecoveryStatusAcceptance.test.ts",
-        "line": 88,
+        "line": 87,
         "column": 1
       }
     },
@@ -17868,7 +17868,7 @@
       "description": "Build the matching npm lockfile so only registry availability is incomplete.",
       "sourceLocation": {
         "filePath": "src/features/status/composition/failureRecoveryStatusAcceptance.test.ts",
-        "line": 101,
+        "line": 100,
         "column": 1
       }
     },
@@ -18219,7 +18219,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.test.ts",
-        "line": 67,
+        "line": 66,
         "column": 1
       }
     },
@@ -18228,7 +18228,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.test.ts",
-        "line": 77,
+        "line": 76,
         "column": 1
       }
     },
@@ -18237,7 +18237,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.test.ts",
-        "line": 88,
+        "line": 87,
         "column": 1
       }
     },
@@ -18246,7 +18246,7 @@
       "description": null,
       "sourceLocation": {
         "filePath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.test.ts",
-        "line": 105,
+        "line": 104,
         "column": 1
       }
     },
@@ -19812,7 +19812,7 @@
       "description": "Acquire the public Node writer lock with one concise fixture identity.",
       "sourceLocation": {
         "filePath": "src/nodeApm.test.ts",
-        "line": 53,
+        "line": 52,
         "column": 1
       }
     },
