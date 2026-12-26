@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.98
+
+### Patch Changes
+
+- d554daf: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.8.97
 
 ### Patch Changes
