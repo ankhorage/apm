@@ -1,10 +1,9 @@
 import path from 'node:path';
 
-import { inspectProjectAsync } from '@ankhorage/project-detector/node';
-
 import type { ApmPlanStage } from '../../../../types/plan-staging.js';
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import type { ApmInstallRootInventory, ApmStatusDiagnostic } from '../../../../types/status.js';
+import { inspectApmProjectAsync } from '../../../status/adapters/outbound/inspectApmProjectAsync.js';
 import { inspectDependencyInventoryAsync } from '../../../status/adapters/outbound/inspectDependencyInventoryAsync.js';
 
 export interface ApmStagedPlanInventoryInspection {
@@ -17,7 +16,7 @@ export async function inspectStagedPlanInventoryAsync(
   request: ApmPlanResolutionRequest,
   stage: ApmPlanStage,
 ): Promise<ApmStagedPlanInventoryInspection> {
-  const inspection = await inspectProjectAsync(stage.rootPath);
+  const inspection = await inspectApmProjectAsync(stage.rootPath);
   const inventory = await inspectDependencyInventoryAsync({ inspection });
   const root = inventory.roots.find(
     (candidate) => path.resolve(candidate.rootPath) === path.resolve(stage.rootPath),
