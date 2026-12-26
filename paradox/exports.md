@@ -2546,7 +2546,7 @@ Hosts can call this boundary without a terminal and can test it with determinist
 
 Kind: `function`
 Module: `src/features/status/composition/statusProjectAsync.ts`
-Source: `src/features/status/composition/statusProjectAsync.ts:11:1`
+Source: `src/features/status/composition/statusProjectAsync.ts:10:1`
 
 Compose APM status with published Project Detector, local package-manager, registry, and optional owner-extension evidence.
 

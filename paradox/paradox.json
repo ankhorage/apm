@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.95",
+      "value": "v0.8.96",
       "color": "cb3837"
     },
     {
@@ -553,6 +553,7 @@
       "path": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
         "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
         "src/types/status.ts"
       ],
@@ -1098,6 +1099,7 @@
       "path": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
         "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
         "src/types/plan-staging.ts",
         "src/types/plan.ts",
@@ -1645,6 +1647,14 @@
       ]
     },
     {
+      "path": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "inspectApmProjectAsync"
+      ]
+    },
+    {
       "path": "src/features/status/adapters/outbound/inspectBunInstallationAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1937,6 +1947,14 @@
       ]
     },
     {
+      "path": "src/features/status/composition/largeAnkhManifest.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/status/composition/statusProjectAsync.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/status/composition/statusProjectAsync.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1950,6 +1968,7 @@
       "dependencies": [
         "package.json",
         "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
+        "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
         "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
         "src/features/status/application/statusAsync.ts",
         "src/types/status-project.ts",
@@ -12025,7 +12044,7 @@
       "modulePath": "src/features/status/composition/statusProjectAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/status/composition/statusProjectAsync.ts",
-        "line": 11,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -12855,7 +12874,7 @@
       "description": "Reuse Project Detector and status inventory adapters to inspect local dependency state without registry access.",
       "sourceLocation": {
         "filePath": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts",
-        "line": 7,
+        "line": 6,
         "column": 1
       }
     },
@@ -14493,7 +14512,7 @@
       "description": "Re-inspect the staged native lock graph using the same tested status adapters as project status.",
       "sourceLocation": {
         "filePath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts",
-        "line": 16,
+        "line": 15,
         "column": 1
       }
     },
@@ -16811,6 +16830,15 @@
       }
     },
     {
+      "name": "inspectApmProjectAsync",
+      "description": "Inspect the project evidence APM evaluates. An Ankhorage app manifest carries no dependency\nevidence and can exceed the detector's manifest budget, so it stays outside the inspection.",
+      "sourceLocation": {
+        "filePath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "inspectBunInstallationAsync",
       "description": "Inspect Bun isolated-store or hoisted node_modules installation evidence.",
       "sourceLocation": {
@@ -17805,7 +17833,7 @@
       "description": "Build deterministic fake outbound ports for status behavior tests.",
       "sourceLocation": {
         "filePath": "src/features/status/application/statusAsync.test.ts",
-        "line": 254,
+        "line": 256,
         "column": 1
       }
     },
@@ -17886,7 +17914,7 @@
       "description": "Compose APM status with published Project Detector, local package-manager, registry, and optional owner-extension evidence.",
       "sourceLocation": {
         "filePath": "src/features/status/composition/statusProjectAsync.ts",
-        "line": 11,
+        "line": 10,
         "column": 1
       }
     },
@@ -21836,6 +21864,11 @@
         "sourcePath": "src/features/status/composition/inspectProjectStatusAsync.ts"
       },
       {
+        "fromPath": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toPath": "src/features/status/composition/statusProjectAsync.ts",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
         "fromPath": "src/features/status/composition/statusProjectAsync.test.ts",
         "toPath": "src/features/status/composition/statusProjectAsync.ts",
         "sourcePath": "src/features/status/composition/statusProjectAsync.test.ts"
@@ -21858,6 +21891,11 @@
       {
         "fromPath": "src/features/status/composition/statusProjectAsync.ts",
         "toPath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
+        "sourcePath": "src/features/status/composition/statusProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/status/composition/statusProjectAsync.ts",
+        "toPath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
         "sourcePath": "src/features/status/composition/statusProjectAsync.ts"
       },
       {
@@ -22757,6 +22795,11 @@
       },
       {
         "fromPath": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts",
+        "toPath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+        "sourcePath": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts",
         "toPath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
         "sourcePath": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts"
       },
@@ -23028,6 +23071,11 @@
       {
         "fromPath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts",
         "toPath": "src/types/status.ts",
+        "sourcePath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts",
+        "toPath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
         "sourcePath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts"
       },
       {
@@ -28081,6 +28129,54 @@
         "sourcePath": "src/features/status/composition/inspectProjectStatusAsync.ts"
       },
       {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "statusProjectAsync",
+        "callExpression": "statusProjectAsync",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/status/composition/largeAnkhManifest.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/status/composition/largeAnkhManifest.test.ts"
+      },
+      {
         "fromSymbol": "src/features/status/composition/statusProjectAsync.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -30650,8 +30746,8 @@
       },
       {
         "fromSymbol": "inspectApplyDependencyInventoryAsync",
-        "toSymbol": "inspectProjectAsync",
-        "callExpression": "inspectProjectAsync",
+        "toSymbol": "inspectApmProjectAsync",
+        "callExpression": "inspectApmProjectAsync",
         "sourcePath": "src/features/apply/adapters/outbound/inspectApplyDependencyInventoryAsync.ts"
       },
       {
@@ -31244,8 +31340,8 @@
       },
       {
         "fromSymbol": "inspectStagedPlanInventoryAsync",
-        "toSymbol": "inspectProjectAsync",
-        "callExpression": "inspectProjectAsync",
+        "toSymbol": "inspectApmProjectAsync",
+        "callExpression": "inspectApmProjectAsync",
         "sourcePath": "src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts"
       },
       {
@@ -32057,6 +32153,12 @@
         "toSymbol": "toPortablePath",
         "callExpression": "toPortablePath",
         "sourcePath": "src/features/status/adapters/outbound/discoverInstallRootsAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectApmProjectAsync",
+        "toSymbol": "inspectProjectAsync",
+        "callExpression": "inspectProjectAsync",
+        "sourcePath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts"
       },
       {
         "fromSymbol": "inspectBunInstallationAsync",

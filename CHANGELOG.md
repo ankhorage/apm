@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.96
+
+### Patch Changes
+
+- b833f81: Plan updates for projects with a large `ankh.config.json`. APM no longer reads that file while inspecting a project, so it cannot make dependency evidence incomplete.
+
 ## 0.8.95
 
 ### Patch Changes
