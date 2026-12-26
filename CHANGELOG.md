@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.93
+
+### Patch Changes
+
+- fccbab6: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.8.92
 
 ### Patch Changes
