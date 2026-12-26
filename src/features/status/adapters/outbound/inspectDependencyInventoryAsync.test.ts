@@ -251,6 +251,8 @@ function createInspection(
       detection,
     })),
     workspaces: [],
+    directories: [],
+    files: [],
     manifests,
     diagnostics: [],
   };

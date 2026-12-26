@@ -1,9 +1,8 @@
-import { inspectProjectAsync } from '@ankhorage/project-detector/node';
-
 import metadata from '../../../../package.json' with { type: 'json' };
 import type { ApmStatusProjectOptions } from '../../../types/status-project.js';
 import type { ApmStatusInput, ApmStatusResult } from '../../../types/status.js';
 import { createNpmRegistryAvailabilityPort } from '../adapters/outbound/createNpmRegistryAvailabilityPort.js';
+import { inspectApmProjectAsync } from '../adapters/outbound/inspectApmProjectAsync.js';
 import { inspectDependencyInventoryAsync } from '../adapters/outbound/inspectDependencyInventoryAsync.js';
 import { statusAsync } from '../application/statusAsync.js';
 
@@ -20,7 +19,7 @@ export async function statusProjectAsync(
       ],
     },
     {
-      projectInspection: { inspectProjectAsync },
+      projectInspection: { inspectProjectAsync: inspectApmProjectAsync },
       dependencyInventory: { inspectDependencyInventoryAsync },
       availability: options.availability ?? registryAvailabilityPort,
       ...(options.extensions === undefined ? {} : { extensions: options.extensions }),

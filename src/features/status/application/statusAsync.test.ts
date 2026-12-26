@@ -25,6 +25,8 @@ const inspection: ProjectInspection = {
   },
   packages: [],
   workspaces: [],
+  directories: [],
+  files: [],
   manifests: ['package.json'],
   diagnostics: [],
 };
