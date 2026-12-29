@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.113
+
+### Patch Changes
+
+- 3222f9b: Update dependencies: `@ankhorage/project-detector`.
+
 ## 0.8.112
 
 ### Patch Changes
