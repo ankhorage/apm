@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.116
+
+### Patch Changes
+
+- 6fde134: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.8.115
 
 ### Patch Changes
