@@ -173,7 +173,7 @@
     "yaml": "^2.9.1"
   },
   "peerDependencies": {
-    "@ankhorage/ankh": "^0.13.65"
+    "@ankhorage/ankh": "^0.13.67"
   },
   "peerDependenciesMeta": {
     "@ankhorage/ankh": {
