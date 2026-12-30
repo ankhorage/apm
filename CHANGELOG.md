@@ -1,5 +1,12 @@
 # @ankhorage/apm
 
+## 0.8.124
+
+### Patch Changes
+
+- 441eba7: Update dependencies: `@ankhorage/utility`.
+- 809ed7f: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.8.123
 
 ### Patch Changes
