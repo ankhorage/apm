@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.120
+
+### Patch Changes
+
+- bee3144: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.8.119
 
 ### Patch Changes
