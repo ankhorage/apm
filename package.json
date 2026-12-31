@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/apm",
-  "version": "0.8.127",
+  "version": "0.8.128",
   "description": "Headless project update analysis, planning, execution, recovery, and verification for Ankhorage tooling.",
   "keywords": [
     "ankhorage",
@@ -189,7 +189,7 @@
     "yaml": "^2.9.1"
   },
   "peerDependencies": {
-    "@ankhorage/ankh": "^0.13.69"
+    "@ankhorage/ankh": "^0.13.70"
   },
   "peerDependenciesMeta": {
     "@ankhorage/ankh": {
@@ -199,7 +199,7 @@
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.70",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/devtools": "^4.0.80",
+    "@ankhorage/devtools": "^4.0.81",
     "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",

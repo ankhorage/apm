@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_isRecord as isRecord
+  participant participant_parseApmConfig as parseApmConfig
+  participant_parseApmConfig->>participant_isRecord: isRecord()
+  participant_isRecord-->>participant_parseApmConfig: return

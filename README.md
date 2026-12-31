@@ -3,23 +3,29 @@
 
 # @ankhorage/apm
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v0.8.127](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![docs: paradox](././paradox/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v0.8.128](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: canonical](././paradox/badges/docs.svg)
 
-Headless project update analysis, planning, execution, recovery, and verification.
+Analyzes, plans, applies, recovers, and verifies evidence-based project dependency updates through headless APIs and CLI capabilities.
 
-## Generated documentation
+Provide reviewable and recoverable project updates without executing inspected project code or hiding uncertainty in dependency evidence.
 
-- [Interactive documentation app](././paradox/index.html)
-- [Public API reference](././paradox/exports.md)
-- [Component registry](././paradox/components.md)
-- [Architecture overview](././paradox/diagrams/architecture-overview.mmd)
-- [Module relationships](././paradox/diagrams/module-relationships.mmd)
-- [Export graph](././paradox/diagrams/export-graph.mmd)
-- [apm sequence](././paradox/diagrams/sequences/apm.mmd)
-- [createNpmRegistryAvailabilityPort sequence](././paradox/diagrams/sequences/create-npm-registry-availability-port.mmd)
-- [inspectDependencyInventoryAsync sequence](././paradox/diagrams/sequences/inspect-dependency-inventory-async.mmd)
-- [validatePackageUpdateMetadata sequence](././paradox/diagrams/sequences/validate-package-update-metadata.mmd)
-- [validateUpdateExtensionCapabilities sequence](././paradox/diagrams/sequences/validate-update-extension-capabilities.mmd)
+## Usage
+
+### CLI
+
+Ankhorage packages expose their command-line interface through `ankh`. Use `ankh --help` to discover available package commands, or run a package command with `--help` for package-specific usage.
+
+```zsh
+# Install the Ankhorage CLI
+bun add --global @ankhorage/ankh
+
+# Show usage information for apm
+ankh apm --help
+```
+
+## Documentation
+
+Open `./paradox/index.html` locally in your browser to browse the complete documentation.
 
 ## Public API
 
@@ -140,3 +146,15 @@ Source: `src/features/status/application/statusAsync.ts:21:1`
 Related symbols: `ApmStatusInput`, `ApmStatusPorts`, `ApmStatusResult`
 
 </details>
+
+## Contributors
+
+<a href="https://github.com/ankhorage-renovate-sync%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/323340348?s=64" width="40" height="40" alt="ankhorage-renovate-sync%5Bbot%5D" /></a>
+<a href="https://github.com/artiphishle"><img src="https://avatars.githubusercontent.com/u/137318798?s=64" width="40" height="40" alt="artiphishle" /></a>
+<a href="https://github.com/github-actions%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/41898282?s=64" width="40" height="40" alt="github-actions%5Bbot%5D" /></a>
+
+## Donation
+
+If this project is useful to you, you can support its continued development.
+
+[Support @ankhorage](https://github.com/sponsors/ankhorage)
