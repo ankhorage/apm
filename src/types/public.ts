@@ -50,6 +50,12 @@ export type {
 } from './status.js';
 export type * from './update-extension.js';
 export type * from './update-protocol.js';
+export type {
+  ApmUpdateEdit,
+  ApmUpdateRepositoryInput,
+  ApmUpdateRepositoryResult,
+  ApmUpdateSelector,
+} from './update-repository.js';
 export type * from './update-validation.js';
 export type * from './verify-project.js';
 export type * from './verify.js';
