@@ -1,9 +1,11 @@
 [
   {
     "name": "APM_PLAN_SUPPORT",
+    "title": null,
     "description": "Publish the deterministic planning guarantees and native resolver matrix implemented by APM.\n\n`plan` is read-only with respect to the inspected project. Package-manager resolution runs in a\ndisposable staging directory and uses the selected project's native npm, pnpm, Yarn, or Bun\nresolver. Lifecycle scripts are disabled. Only reviewed manifest and lockfile changes are returned\nas serializable plan evidence; staging/cache/network effects remain outside the project tree.\n\nThe default dependency policy is conservative: only direct registry packages with a newer version\nsatisfying their existing declared range are selected automatically. Latest majors, prereleases,\ndowngrades and exact versions require explicit selections and APM never invents a new caret range.\nExplicit transitive selections remain lock-only; they are not promoted into root dependencies.\n\nNative solver output is re-inspected through the same package-manager evidence adapters used by\n`status`. Duplicate package instances, peer contexts and workspace links keep their native identity.\nUnknown artifact sources, peer conflicts, unsupported lock/linker modes and unresolved targets are\nblockers rather than partial executable plans.\n\nPackage-owned migration/projection planners can request additional dependency selections. APM\nresolves those through a bounded fixed-point loop (four iterations by default). Conflicting owner\nrequirements or non-convergence block the plan, and intermediate diffs are never exposed as an\nexecutable result. Required host/extension upgrades are explicit restart-and-re-plan boundaries.\n\nSaved plans contain exact targets, reviewed file content/digests, resolved graph/artifact identities,\nordered step prerequisites, executor identity and a semantic input fingerprint. Registry freshness\ntimestamps are recorded separately from fingerprint validity: refreshing identical registry evidence\ndoes not invalidate an otherwise identical plan. Apply must revalidate the project fingerprint and\nexecutor instead of re-resolving `latest`.\n\nShipment effects remain separate from source updates. In particular, dependency graph changes are\nnever assumed OTA-safe; without package/platform evidence APM records OTA eligibility as `unknown`.",
     "isReadme": true,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "value",
     "modulePath": "src/features/plan/constants/support.ts",
     "sourceLocation": {
@@ -22,9 +24,11 @@
   },
   {
     "name": "APM_STATUS_SUPPORT",
+    "title": null,
     "description": "Publish the exact read-only status matrix proven by the evidence adapters.\n\nRuntime: APM requires Node 24 or newer. Development uses Bun 1.4.2, but inspected customer\nprojects may use any explicitly supported manager below.\n\nOrdinary JavaScript and TypeScript projects require no `ankh.config.json`. APM derives package,\nworkspace and package-manager evidence from Project Detector plus package-manager-native files.\nDetected non-JavaScript ecosystems remain inspection-only until an explicit APM adapter owns\ntheir dependency semantics; they never become a false complete/current result.\n\nInstall-root selection is evidence based. An explicit `packageManager` declaration wins over\nlockfile heuristics while stale lockfiles from other managers remain diagnostic evidence. If\nmultiple manager lockfiles exist without an explicit selection, the root is conflicting and\nincomplete. Nested packages that carry their own manager/lock evidence become independent\ninstall roots rather than being folded into the parent workspace.\n\nnpm: package-lock v2 and v3 are parsed. The physical node_modules locations recorded by npm are\nchecked without executing package code. package-lock v1 is detected but remains inspection-only.\nDuplicate versions remain separate physical package instances and dependency edges retain the\ninstance identity they actually resolve to.\n\npnpm: lockfile v9 is parsed, including importer roots, package/snapshot instance identities,\nworkspace links and peer-context suffixes. Installed state is confirmed from the pnpm virtual\nstore lock when present; unknown/custom layouts stay explicit. Peer variants therefore remain\ndistinct package instances rather than being collapsed by package name.\n\nYarn: Berry lock metadata v8 is parsed. `nodeLinker: node-modules` uses `.yarn-state.yml`;\n`nodeLinker: pnp` reads `.pnp.data.json` when present and never executes `.pnp.cjs`. An inlined\nPnP map therefore remains incomplete by design. Yarn Classic and Yarn's pnpm linker are detected\nbut are not claimed as complete inventory modes in this release.\n\nBun: text `bun.lock` v1 and v2 are parsed. Bun's isolated `.bun` store and ordinary node_modules links are\ninspected as data. Hoisted lock-path keys retain nested and scoped package placements; installed\nidentity/version mismatches remain explicit incomplete evidence. Binary `bun.lockb` and unknown lock versions are inspection-only.\n\nRegistry availability uses npm-compatible registries selected from project/user npmrc and\nenvironment overrides. Credentials are used only at the HTTP edge and are never returned in\nreports. Lookups deduplicate registry names, retain each instance's declared constraint, and run\nin batches of at most eight requests (configurable 1–64), with a default budget of 4096 names.\nHosts can pass a configured registry availability port to `statusProjectAsync`; exceeding an\nexplicit budget leaves uncached packages unknown rather than truncating them from the report.\nOffline cache misses and registry/auth/network failures make availability unknown.\n\n`status` and `plan` are read-only project operations. Status reads manifests, lockfiles,\ninstallation metadata and registry data. Plan performs package-manager-native resolution only in\ndisposable staging and returns reviewed diffs without writing the inspected project. Neither\noperation executes project lifecycle hooks or migrations. `apply` and `verify` remain separate\nroadmap operations.",
     "isReadme": true,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "value",
     "modulePath": "src/features/status/constants/support.ts",
     "sourceLocation": {
@@ -43,9 +47,11 @@
   },
   {
     "name": "ApmApplyBlocker",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -102,9 +108,11 @@
   },
   {
     "name": "ApmApplyBlockerCode",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -123,9 +131,11 @@
   },
   {
     "name": "ApmApplyCancellationPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -152,9 +162,11 @@
   },
   {
     "name": "ApmApplyClockPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -181,9 +193,11 @@
   },
   {
     "name": "ApmApplyExecutorIdentityPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -212,9 +226,11 @@
   },
   {
     "name": "ApmApplyFailure",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -262,9 +278,11 @@
   },
   {
     "name": "ApmApplyInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -283,9 +301,11 @@
   },
   {
     "name": "ApmApplyJournal",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -381,9 +401,11 @@
   },
   {
     "name": "ApmApplyJournalPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -426,9 +448,11 @@
   },
   {
     "name": "ApmApplyJournalStatus",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -447,9 +471,11 @@
   },
   {
     "name": "ApmApplyLockAcquireResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -468,9 +494,11 @@
   },
   {
     "name": "ApmApplyLockIdentity",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -532,9 +560,11 @@
   },
   {
     "name": "ApmApplyLockPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -578,9 +608,11 @@
   },
   {
     "name": "ApmApplyOperationIdPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -607,9 +639,11 @@
   },
   {
     "name": "ApmApplyPermissions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -650,9 +684,11 @@
   },
   {
     "name": "ApmApplyPlanValidationPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -684,9 +720,11 @@
   },
   {
     "name": "ApmApplyPorts",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -787,9 +825,11 @@
   },
   {
     "name": "ApmApplyProgressEvent",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -837,9 +877,11 @@
   },
   {
     "name": "ApmApplyProgressPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -868,9 +910,11 @@
   },
   {
     "name": "ApmApplyProjectOptions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply-project.ts",
     "sourceLocation": {
@@ -923,9 +967,11 @@
   },
   {
     "name": "ApmApplyResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1020,9 +1066,11 @@
   },
   {
     "name": "ApmApplyResultStatus",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1041,9 +1089,11 @@
   },
   {
     "name": "ApmApplyStatusPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1072,9 +1122,11 @@
   },
   {
     "name": "ApmApplyStepExecutionResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1125,9 +1177,11 @@
   },
   {
     "name": "ApmApplyStepJournal",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1192,9 +1246,11 @@
   },
   {
     "name": "ApmApplyStepObservation",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1235,9 +1291,11 @@
   },
   {
     "name": "ApmApplyStepPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1283,9 +1341,11 @@
   },
   {
     "name": "ApmApplyStepState",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/apply.ts",
     "sourceLocation": {
@@ -1304,9 +1364,11 @@
   },
   {
     "name": "ApmAvailabilityEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1350,9 +1412,11 @@
   },
   {
     "name": "ApmAvailabilityRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1414,9 +1478,11 @@
   },
   {
     "name": "ApmCompatibilityConstraint",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -1464,9 +1530,11 @@
   },
   {
     "name": "ApmCompletedMigrationEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -1499,10 +1567,43 @@
     "structuredRows": []
   },
   {
-    "name": "ApmDependencyDeclaration",
+    "name": "ApmConfig",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/apm-config.ts",
+    "sourceLocation": {
+      "filePath": "src/types/apm-config.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "repositories",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmDependencyDeclaration",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1559,9 +1660,11 @@
   },
   {
     "name": "ApmDependencyInventory",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1605,9 +1708,11 @@
   },
   {
     "name": "ApmDependencyKind",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1626,9 +1731,11 @@
   },
   {
     "name": "ApmExtensionArtifactIdentity",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -1685,9 +1792,11 @@
   },
   {
     "name": "ApmExtensionArtifactIdentityRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/extension-artifact.ts",
     "sourceLocation": {
@@ -1744,9 +1853,11 @@
   },
   {
     "name": "ApmExtensionArtifactIdentityResolution",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/extension-artifact.ts",
     "sourceLocation": {
@@ -1765,9 +1876,11 @@
   },
   {
     "name": "ApmExtensionEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1818,9 +1931,11 @@
   },
   {
     "name": "ApmExtensionExecutionContext",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -1870,9 +1985,11 @@
   },
   {
     "name": "ApmExtensionInvocationResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -1891,9 +2008,11 @@
   },
   {
     "name": "ApmExtensionObservation",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -1965,9 +2084,11 @@
   },
   {
     "name": "ApmExtensionProjectReadPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2004,9 +2125,11 @@
   },
   {
     "name": "ApmExtensionProjectWritePort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2033,9 +2156,11 @@
   },
   {
     "name": "ApmExtensionVerificationResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2076,9 +2201,11 @@
   },
   {
     "name": "ApmInstallationState",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -2097,9 +2224,11 @@
   },
   {
     "name": "ApmInstalledPackageEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -2163,9 +2292,11 @@
   },
   {
     "name": "ApmInstallRootInventory",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -2269,9 +2400,11 @@
   },
   {
     "name": "ApmJsonValue",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -2290,9 +2423,11 @@
   },
   {
     "name": "ApmLockedDependencyEdge",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -2333,9 +2468,11 @@
   },
   {
     "name": "ApmLockedPackageEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -2413,9 +2550,11 @@
   },
   {
     "name": "ApmLockfileEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -2470,9 +2609,11 @@
   },
   {
     "name": "ApmMigrationArtifactRole",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -2491,9 +2632,11 @@
   },
   {
     "name": "ApmMigrationDescriptor",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -2599,9 +2742,11 @@
   },
   {
     "name": "ApmMigrationExecutionInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2655,9 +2800,11 @@
   },
   {
     "name": "ApmMigrationExecutionInvocation",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2718,9 +2865,11 @@
   },
   {
     "name": "ApmMigrationExecutionResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2761,9 +2910,11 @@
   },
   {
     "name": "ApmMigrationHandler",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -2818,9 +2969,11 @@
   },
   {
     "name": "ApmMigrationImplementation",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -2856,9 +3009,11 @@
   },
   {
     "name": "ApmMigrationPathInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -2916,9 +3071,11 @@
   },
   {
     "name": "ApmMigrationPathResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -2969,9 +3126,11 @@
   },
   {
     "name": "ApmMigrationPlanInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -3016,9 +3175,11 @@
   },
   {
     "name": "ApmMigrationPlanInvocation",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -3070,9 +3231,11 @@
   },
   {
     "name": "ApmMigrationPlanResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -3122,9 +3285,11 @@
   },
   {
     "name": "ApmMigrationPrerequisite",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3158,9 +3323,11 @@
   },
   {
     "name": "ApmMigrationRecoveryDescriptor",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3208,9 +3375,11 @@
   },
   {
     "name": "ApmMigrationSideEffect",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3229,9 +3398,11 @@
   },
   {
     "name": "ApmMigrationSource",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3265,9 +3436,11 @@
   },
   {
     "name": "ApmMigrationState",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -3286,9 +3459,11 @@
   },
   {
     "name": "ApmMigrationTarget",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3322,9 +3497,11 @@
   },
   {
     "name": "ApmMigrationVerificationInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -3377,9 +3554,11 @@
   },
   {
     "name": "ApmMigrationVerificationRequirement",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3420,9 +3599,11 @@
   },
   {
     "name": "ApmOtaEligibilityEffect",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3470,9 +3651,11 @@
   },
   {
     "name": "ApmPackageAvailabilityEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -3548,9 +3731,11 @@
   },
   {
     "name": "ApmPackageManagerEvidence",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -3600,9 +3785,11 @@
   },
   {
     "name": "ApmPackageManagerName",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -3621,9 +3808,11 @@
   },
   {
     "name": "ApmPackageUpdateMetadata",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -3657,9 +3846,11 @@
   },
   {
     "name": "ApmPackageUpdateMetadataValidationResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -3703,9 +3894,11 @@
   },
   {
     "name": "ApmPlanArtifactIdentity",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -3767,9 +3960,11 @@
   },
   {
     "name": "ApmPlanBlocker",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -3827,9 +4022,11 @@
   },
   {
     "name": "ApmPlanBlockerCode",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -3848,9 +4045,11 @@
   },
   {
     "name": "ApmPlanBlockerScope",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -3891,9 +4090,11 @@
   },
   {
     "name": "ApmPlanDependencyTarget",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -3997,9 +4198,11 @@
   },
   {
     "name": "ApmPlanDependencyUpdateMode",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4018,9 +4221,11 @@
   },
   {
     "name": "ApmPlanDigestPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4047,9 +4252,11 @@
   },
   {
     "name": "ApmPlanExecutorIdentity",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4090,9 +4297,11 @@
   },
   {
     "name": "ApmPlanFileChange",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4154,9 +4363,11 @@
   },
   {
     "name": "ApmPlanInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4201,9 +4412,11 @@
   },
   {
     "name": "ApmPlanInputFingerprint",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4244,9 +4457,11 @@
   },
   {
     "name": "ApmPlanPackageSelection",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4283,9 +4498,11 @@
   },
   {
     "name": "ApmPlanPackageSelector",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4333,9 +4550,11 @@
   },
   {
     "name": "ApmPlanPolicy",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4393,9 +4612,11 @@
   },
   {
     "name": "ApmPlanPolicyInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4453,9 +4674,11 @@
   },
   {
     "name": "ApmPlanPorts",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4500,9 +4723,11 @@
   },
   {
     "name": "ApmPlanProjectInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4546,9 +4771,11 @@
   },
   {
     "name": "ApmPlanProjectOptions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4585,9 +4812,11 @@
   },
   {
     "name": "ApmPlanProtocolPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4617,9 +4846,11 @@
   },
   {
     "name": "ApmPlanProtocolRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4680,9 +4911,11 @@
   },
   {
     "name": "ApmPlanProtocolResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4774,9 +5007,11 @@
   },
   {
     "name": "ApmPlanResolutionEffects",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4824,9 +5059,11 @@
   },
   {
     "name": "ApmPlanResolutionPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4856,9 +5093,11 @@
   },
   {
     "name": "ApmPlanResolutionRequest",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -4944,9 +5183,11 @@
   },
   {
     "name": "ApmPlanResolutionResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -5058,9 +5299,11 @@
   },
   {
     "name": "ApmPlanResolvedPackage",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -5136,9 +5379,11 @@
   },
   {
     "name": "ApmPlanResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -5290,9 +5535,11 @@
   },
   {
     "name": "ApmPlanStep",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -5370,9 +5617,11 @@
   },
   {
     "name": "ApmPlanStepExecution",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/plan-execution.ts",
     "sourceLocation": {
@@ -5391,9 +5640,11 @@
   },
   {
     "name": "ApmPlanTargetSelection",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -5412,9 +5663,11 @@
   },
   {
     "name": "ApmPlanTargetSelectionResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
@@ -5451,9 +5704,11 @@
   },
   {
     "name": "ApmPlanValidationCheck",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/plan-execution.ts",
     "sourceLocation": {
@@ -5472,9 +5727,11 @@
   },
   {
     "name": "ApmProjectFileSnapshot",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5529,9 +5786,11 @@
   },
   {
     "name": "ApmProjectionDescriptor",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -5581,9 +5840,11 @@
   },
   {
     "name": "ApmProjectionHandler",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5644,9 +5905,11 @@
   },
   {
     "name": "ApmProjectionInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5691,9 +5954,11 @@
   },
   {
     "name": "ApmProjectionInspectionResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5755,9 +6020,11 @@
   },
   {
     "name": "ApmProjectionMaterializeInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5811,9 +6078,11 @@
   },
   {
     "name": "ApmProjectionPlanResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5870,9 +6139,11 @@
   },
   {
     "name": "ApmProjectionState",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -5891,9 +6162,11 @@
   },
   {
     "name": "ApmProjectMutation",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -5912,9 +6185,11 @@
   },
   {
     "name": "ApmProjectScope",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -5933,9 +6208,11 @@
   },
   {
     "name": "ApmProjectStatusPort",
+    "title": null,
     "description": "Reusable project-status boundary shared by planning, apply validation, and verification composition.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status-project.ts",
     "sourceLocation": {
@@ -5965,9 +6242,11 @@
   },
   {
     "name": "ApmRegistryAvailabilityOptions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/registry.ts",
     "sourceLocation": {
@@ -6038,9 +6317,11 @@
   },
   {
     "name": "ApmRegistryFetch",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/registry.ts",
     "sourceLocation": {
@@ -6059,9 +6340,11 @@
   },
   {
     "name": "ApmRegistryRequestOptions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/registry.ts",
     "sourceLocation": {
@@ -6104,9 +6387,11 @@
   },
   {
     "name": "ApmReleaseEffect",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -6125,9 +6410,11 @@
   },
   {
     "name": "ApmReleaseRequirementEffect",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -6177,9 +6464,11 @@
   },
   {
     "name": "ApmReleaseRequirementEffectKind",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -6198,9 +6487,11 @@
   },
   {
     "name": "ApmStatusAvailabilityMode",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6219,9 +6510,11 @@
   },
   {
     "name": "ApmStatusAvailabilityPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6252,9 +6545,11 @@
   },
   {
     "name": "ApmStatusCurrency",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6273,9 +6568,11 @@
   },
   {
     "name": "ApmStatusDependency",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6370,9 +6667,11 @@
   },
   {
     "name": "ApmStatusDependencyInventoryPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6401,9 +6700,11 @@
   },
   {
     "name": "ApmStatusDiagnostic",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6467,9 +6768,11 @@
   },
   {
     "name": "ApmStatusDiagnosticScope",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6510,9 +6813,11 @@
   },
   {
     "name": "ApmStatusExtensionEvidencePort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6542,9 +6847,11 @@
   },
   {
     "name": "ApmStatusFinding",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6602,9 +6909,11 @@
   },
   {
     "name": "ApmStatusFindingCode",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6623,9 +6932,11 @@
   },
   {
     "name": "ApmStatusHostPackage",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6673,9 +6984,11 @@
   },
   {
     "name": "ApmStatusHostPackageResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6740,9 +7053,11 @@
   },
   {
     "name": "ApmStatusInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6786,9 +7101,11 @@
   },
   {
     "name": "ApmStatusLanguage",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6829,9 +7146,11 @@
   },
   {
     "name": "ApmStatusPorts",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6884,9 +7203,11 @@
   },
   {
     "name": "ApmStatusProjectInspectionPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -6913,9 +7234,11 @@
   },
   {
     "name": "ApmStatusProjectOptions",
+    "title": null,
     "description": "Optional owner-specific status evidence composed around the default Node status adapters.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status-project.ts",
     "sourceLocation": {
@@ -6952,9 +7275,11 @@
   },
   {
     "name": "ApmStatusProjectSummary",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -7018,9 +7343,11 @@
   },
   {
     "name": "ApmStatusResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/status.ts",
     "sourceLocation": {
@@ -7133,9 +7460,11 @@
   },
   {
     "name": "ApmSupportedSourceHistory",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7176,9 +7505,11 @@
   },
   {
     "name": "ApmUnsupportedSourceHistory",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7219,9 +7550,11 @@
   },
   {
     "name": "ApmUpdateDescriptor",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7311,9 +7644,11 @@
   },
   {
     "name": "ApmUpdateDescriptorSchemaVersion",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7332,9 +7667,11 @@
   },
   {
     "name": "ApmUpdateDescriptorValidationInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -7384,9 +7721,11 @@
   },
   {
     "name": "ApmUpdateDescriptorValidationResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -7429,10 +7768,73 @@
     "structuredRows": []
   },
   {
-    "name": "ApmUpdateExtension",
+    "name": "ApmUpdateEdit",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmDependencyKind"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "ApmDependencyKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifestPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetRange",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateExtension",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-extension.ts",
     "sourceLocation": {
@@ -7483,9 +7885,11 @@
   },
   {
     "name": "ApmUpdateHistoryDescriptor",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7529,9 +7933,11 @@
   },
   {
     "name": "ApmUpdateOwnerIdentity",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7565,9 +7971,11 @@
   },
   {
     "name": "ApmUpdateProtocolBlocker",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -7624,9 +8032,11 @@
   },
   {
     "name": "ApmUpdateProtocolBlockerCode",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-validation.ts",
     "sourceLocation": {
@@ -7645,9 +8055,11 @@
   },
   {
     "name": "ApmUpdateProtocolVersion",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/update-protocol.ts",
     "sourceLocation": {
@@ -7665,10 +8077,136 @@
     "structuredRows": []
   },
   {
-    "name": "ApmVerifyCheckKind",
+    "name": "ApmUpdateRepositoryInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateSelector"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rootPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selector",
+        "kind": "property",
+        "type": "ApmUpdateSelector",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateRepositoryResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateEdit"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "changedFiles",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "edits",
+        "kind": "property",
+        "type": "readonly ApmUpdateEdit[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ownerBoundaries",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "releasedPackages",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateSelector",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmVerifyCheckKind",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -7687,9 +8225,11 @@
   },
   {
     "name": "ApmVerifyCheckResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -7754,9 +8294,11 @@
   },
   {
     "name": "ApmVerifyCheckStatus",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "unknown",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -7775,9 +8317,11 @@
   },
   {
     "name": "ApmVerifyInput",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -7811,9 +8355,11 @@
   },
   {
     "name": "ApmVerifyJournalPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -7842,9 +8388,11 @@
   },
   {
     "name": "ApmVerifyPorts",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -7889,9 +8437,11 @@
   },
   {
     "name": "ApmVerifyProjectOptions",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify-project.ts",
     "sourceLocation": {
@@ -7928,9 +8478,11 @@
   },
   {
     "name": "ApmVerifyResult",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -8025,9 +8577,11 @@
   },
   {
     "name": "ApmVerifyStatusPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -8056,9 +8610,11 @@
   },
   {
     "name": "ApmVerifyStepPort",
+    "title": null,
     "description": null,
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "type",
     "modulePath": "src/types/verify.ts",
     "sourceLocation": {
@@ -8091,9 +8647,11 @@
   },
   {
     "name": "applyAsync",
+    "title": null,
     "description": "Start or resume one reviewed plan under an exclusive durable project operation lock.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/apply/application/applyAsync.ts",
     "sourceLocation": {
@@ -8136,9 +8694,11 @@
   },
   {
     "name": "applyProjectAsync",
+    "title": null,
     "description": "Compose durable Node execution/recovery adapters behind the shared headless apply use case.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/apply/composition/applyProjectAsync.ts",
     "sourceLocation": {
@@ -8180,14 +8740,16 @@
   },
   {
     "name": "createCliProvider",
+    "title": null,
     "description": "Create the thin Ankh command provider over the same standalone APM command adapter.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/cli/createCliProvider.ts",
     "sourceLocation": {
       "filePath": "src/cli/createCliProvider.ts",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -8214,9 +8776,11 @@
   },
   {
     "name": "createNativePlanResolutionPort",
+    "title": null,
     "description": "Create the Node native package-manager resolution adapter used by headless project planning.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts",
     "sourceLocation": {
@@ -8243,9 +8807,11 @@
   },
   {
     "name": "createNodeApplyLockPort",
+    "title": null,
     "description": "Create the Node project-writer lock adapter with conservative same-host stale recovery.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/apply/adapters/outbound/createNodeApplyLockPort.ts",
     "sourceLocation": {
@@ -8272,9 +8838,11 @@
   },
   {
     "name": "createNpmRegistryAvailabilityPort",
+    "title": null,
     "description": "Create a bounded npm-compatible registry adapter with redacted config and process-local TTL cache.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
     "sourceLocation": {
@@ -8309,9 +8877,11 @@
   },
   {
     "name": "createSha256PlanDigestPort",
+    "title": null,
     "description": "Create the Node SHA-256 digest adapter used for semantic input fingerprints and plan IDs.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/plan/adapters/outbound/createSha256PlanDigestPort.ts",
     "sourceLocation": {
@@ -8338,9 +8908,11 @@
   },
   {
     "name": "inspectDependencyInventoryAsync",
+    "title": null,
     "description": "Inspect package declarations, lock instances, and installed state without running package code.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/status/adapters/outbound/inspectDependencyInventoryAsync.ts",
     "sourceLocation": {
@@ -8373,10 +8945,51 @@
     "structuredRows": []
   },
   {
+    "name": "parseApmConfig",
+    "title": null,
+    "description": "Parse the shared APM configuration JSON and reject anything except repository identities.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/config/domain/parseApmConfig.ts",
+    "sourceLocation": {
+      "filePath": "src/features/config/domain/parseApmConfig.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(text: string) => ApmConfig",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ApmConfig",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "planAsync",
+    "title": null,
     "description": "Build one serializable reproducible update plan without mutating the inspected project.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/plan/application/planAsync.ts",
     "sourceLocation": {
@@ -8419,9 +9032,11 @@
   },
   {
     "name": "planProjectAsync",
+    "title": null,
     "description": "Compose project status and native Node planning adapters behind the shared headless plan use case.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/plan/composition/planProjectAsync.ts",
     "sourceLocation": {
@@ -8462,10 +9077,50 @@
     "structuredRows": []
   },
   {
+    "name": "readApmConfigAsync",
+    "title": null,
+    "description": "Read the persisted APM configuration; a missing file is an empty selection.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(filePath?: string) => Promise<ApmConfig>",
+        "parameters": [
+          {
+            "name": "filePath",
+            "type": "string",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmConfig>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "resolveMigrationPath",
+    "title": null,
     "description": "Resolve one complete deterministic owner migration path for an exact source and target.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/update-protocol/domain/resolveMigrationPath.ts",
     "sourceLocation": {
@@ -8501,9 +9156,11 @@
   },
   {
     "name": "resolveNpmExtensionArtifactIdentityAsync",
+    "title": null,
     "description": "Resolve one exact npm-compatible package artifact to immutable protocol identity using registry dist integrity.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.ts",
     "sourceLocation": {
@@ -8545,9 +9202,11 @@
   },
   {
     "name": "statusAsync",
+    "title": null,
     "description": "Build evidence-based, serializable APM status without mutating the inspected project.\n\nThe use case separates Project Detector evidence, package-manager inventory, registry\navailability, and optional package-owned projection/migration evidence behind outbound ports.\nMissing or partial evidence makes currency `unknown`; it never becomes a green current result.\nHosts can call this boundary without a terminal and can test it with deterministic fake ports.",
     "isReadme": true,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/status/application/statusAsync.ts",
     "sourceLocation": {
@@ -8590,9 +9249,11 @@
   },
   {
     "name": "statusProjectAsync",
+    "title": null,
     "description": "Compose APM status with published Project Detector, local package-manager, registry, and optional owner-extension evidence.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/status/composition/statusProjectAsync.ts",
     "sourceLocation": {
@@ -8633,10 +9294,51 @@
     "structuredRows": []
   },
   {
+    "name": "updateRepositoryProjectAsync",
+    "title": null,
+    "description": "Update one Bun repository checkout with its own released toolchain.\n\nThe checkout must be clean, installed and disposable: a failure leaves a partial candidate that\nthe caller discards.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateRepositoryInput",
+      "ApmUpdateRepositoryResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmUpdateRepositoryInput) => Promise<ApmUpdateRepositoryResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmUpdateRepositoryInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmUpdateRepositoryResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "validatePackageUpdateMetadata",
+    "title": null,
     "description": "Validate package.json `ankhorage.apm` discovery metadata before descriptor loading.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/update-protocol/domain/validatePackageUpdateMetadata.ts",
     "sourceLocation": {
@@ -8671,9 +9373,11 @@
   },
   {
     "name": "validateSavedPlanAsync",
+    "title": null,
     "description": "Revalidate a saved plan against current project evidence and executor identity before mutation.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/plan/domain/validateSavedPlanAsync.ts",
     "sourceLocation": {
@@ -8730,9 +9434,11 @@
   },
   {
     "name": "validateUpdateDescriptor",
+    "title": null,
     "description": "Validate unknown static package metadata and all canonical update-protocol invariants.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/update-protocol/domain/validateUpdateDescriptor.ts",
     "sourceLocation": {
@@ -8768,9 +9474,11 @@
   },
   {
     "name": "validateUpdateExtensionBinding",
+    "title": null,
     "description": "Validate loaded owner code against the exact immutable artifact identity selected by APM.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/update-protocol/domain/validateUpdateExtensionBinding.ts",
     "sourceLocation": {
@@ -8812,9 +9520,11 @@
   },
   {
     "name": "validateUpdateExtensionCapabilities",
+    "title": null,
     "description": "Validate only the handlers required from the selected source/target/intermediate artifact.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/update-protocol/domain/validateUpdateExtensionCapabilities.ts",
     "sourceLocation": {
@@ -8864,9 +9574,11 @@
   },
   {
     "name": "verifyAsync",
+    "title": null,
     "description": "Verify one durable applied operation against fresh project and reviewed step postconditions.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/verify/application/verifyAsync.ts",
     "sourceLocation": {
@@ -8909,9 +9621,11 @@
   },
   {
     "name": "verifyProjectAsync",
+    "title": null,
     "description": "Compose durable Node journal/status/postcondition adapters behind the shared headless verify use case.",
     "isReadme": false,
-    "examples": [],
+    "see": [],
+    "security": [],
     "kind": "function",
     "modulePath": "src/features/verify/composition/verifyProjectAsync.ts",
     "sourceLocation": {

@@ -26,6 +26,11 @@ graph TD
   module_src_cli_commands_apply_ts --> module_src_features_plan_domain_parsePlanResult_ts
   module_src_cli_commands_apply_ts --> module_src_types_apply_ts
   module_src_cli_commands_apply_ts --> module_src_types_cli_ts
+  module_src_cli_commands_config_ts["src/cli/commands/config.ts"]
+  package__ankhorage_apm -.-> module_src_cli_commands_config_ts
+  module_src_cli_commands_config_ts --> module_src_features_config_composition_configureProjectAsync_ts
+  module_src_cli_commands_config_ts --> module_src_features_config_utils_apmConfigPath_ts
+  module_src_cli_commands_config_ts --> module_src_types_cli_ts
   module_src_cli_commands_plan_ts["src/cli/commands/plan.ts"]
   package__ankhorage_apm -.-> module_src_cli_commands_plan_ts
   module_src_cli_commands_plan_ts --> module_src_cli_utils_parseProjectCommandArguments_ts
@@ -50,6 +55,7 @@ graph TD
   module_src_cli_createCliProvider_ts["src/cli/createCliProvider.ts"]
   module_src_cli_createCliProvider_ts --> module_src_capabilities_index_ts
   module_src_cli_createCliProvider_ts --> module_src_cli_commands_apply_ts
+  module_src_cli_createCliProvider_ts --> module_src_cli_commands_config_ts
   module_src_cli_createCliProvider_ts --> module_src_cli_commands_plan_ts
   module_src_cli_createCliProvider_ts --> module_src_cli_commands_status_ts
   module_src_cli_createCliProvider_ts --> module_src_cli_commands_verify_ts
@@ -64,6 +70,7 @@ graph TD
   module_src_cli_runAsync_ts["src/cli/runAsync.ts"]
   package__ankhorage_apm -.-> module_src_cli_runAsync_ts
   module_src_cli_runAsync_ts --> module_src_cli_commands_apply_ts
+  module_src_cli_runAsync_ts --> module_src_cli_commands_config_ts
   module_src_cli_runAsync_ts --> module_src_cli_commands_plan_ts
   module_src_cli_runAsync_ts --> module_src_cli_commands_status_ts
   module_src_cli_runAsync_ts --> module_src_cli_commands_verify_ts
@@ -347,6 +354,59 @@ graph TD
   module_src_features_apply_utils_applySnapshotPath_ts --> module_src_features_apply_utils_applyStatePaths_ts
   module_src_features_apply_utils_applyStatePaths_ts["src/features/apply/utils/applyStatePaths.ts"]
   package__ankhorage_apm -.-> module_src_features_apply_utils_applyStatePaths_ts
+  module_src_features_config_adapters_outbound_askTerminalOwnerAsync_ts["src/features/config/adapters/outbound/askTerminalOwnerAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_adapters_outbound_askTerminalOwnerAsync_ts
+  module_src_features_config_adapters_outbound_listGitHubOwnerRepositoriesAsync_ts["src/features/config/adapters/outbound/listGitHubOwnerRepositoriesAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_adapters_outbound_listGitHubOwnerRepositoriesAsync_ts
+  module_src_features_config_adapters_outbound_listGitHubOwnerRepositoriesAsync_ts --> module_src_types_apm_config_ts
+  module_src_features_config_adapters_outbound_readApmConfigAsync_ts["src/features/config/adapters/outbound/readApmConfigAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_features_config_adapters_outbound_readApmConfigAsync_ts --> module_src_features_config_domain_parseApmConfig_ts
+  module_src_features_config_adapters_outbound_readApmConfigAsync_ts --> module_src_features_config_utils_apmConfigPath_ts
+  module_src_features_config_adapters_outbound_readApmConfigAsync_ts --> module_src_types_apm_config_ts
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_test_ts["src/features/config/adapters/outbound/selectWithTerminalChecklistAsync.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_test_ts
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_test_ts --> module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts["src/features/config/adapters/outbound/selectWithTerminalChecklistAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts --> module_src_features_config_domain_reduceChecklist_ts
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts --> module_src_types_apm_config_ts
+  module_src_features_config_adapters_outbound_writeApmConfigAsync_ts["src/features/config/adapters/outbound/writeApmConfigAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_adapters_outbound_writeApmConfigAsync_ts
+  module_src_features_config_adapters_outbound_writeApmConfigAsync_ts --> module_src_types_apm_config_ts
+  module_src_features_config_application_configureAsync_test_ts["src/features/config/application/configureAsync.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_application_configureAsync_test_ts
+  module_src_features_config_application_configureAsync_test_ts --> module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_features_config_application_configureAsync_test_ts --> module_src_features_config_adapters_outbound_writeApmConfigAsync_ts
+  module_src_features_config_application_configureAsync_test_ts --> module_src_features_config_application_configureAsync_ts
+  module_src_features_config_application_configureAsync_test_ts --> module_src_types_apm_config_ts
+  module_src_features_config_application_configureAsync_ts["src/features/config/application/configureAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_application_configureAsync_ts
+  module_src_features_config_application_configureAsync_ts --> module_src_features_config_domain_replaceOwnerSelection_ts
+  module_src_features_config_application_configureAsync_ts --> module_src_types_apm_config_ts
+  module_src_features_config_composition_configureProjectAsync_ts["src/features/config/composition/configureProjectAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_composition_configureProjectAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_features_config_adapters_outbound_askTerminalOwnerAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_features_config_adapters_outbound_listGitHubOwnerRepositoriesAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_features_config_adapters_outbound_writeApmConfigAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_features_config_application_configureAsync_ts
+  module_src_features_config_composition_configureProjectAsync_ts --> module_src_types_apm_config_ts
+  module_src_features_config_domain_parseApmConfig_test_ts["src/features/config/domain/parseApmConfig.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_domain_parseApmConfig_test_ts
+  module_src_features_config_domain_parseApmConfig_test_ts --> module_src_features_config_domain_parseApmConfig_ts
+  module_src_features_config_domain_parseApmConfig_ts["src/features/config/domain/parseApmConfig.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_domain_parseApmConfig_ts
+  module_src_features_config_domain_parseApmConfig_ts --> module_src_types_apm_config_ts
+  module_src_features_config_domain_reduceChecklist_ts["src/features/config/domain/reduceChecklist.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_domain_reduceChecklist_ts
+  module_src_features_config_domain_reduceChecklist_ts --> module_src_types_apm_config_ts
+  module_src_features_config_domain_replaceOwnerSelection_ts["src/features/config/domain/replaceOwnerSelection.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_domain_replaceOwnerSelection_ts
+  module_src_features_config_domain_replaceOwnerSelection_ts --> module_src_types_apm_config_ts
+  module_src_features_config_utils_apmConfigPath_ts["src/features/config/utils/apmConfigPath.ts"]
+  package__ankhorage_apm -.-> module_src_features_config_utils_apmConfigPath_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts["src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts"]
   package__ankhorage_apm -.-> module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --> module_src_types_plan_staging_ts
@@ -1042,6 +1102,56 @@ graph TD
   package__ankhorage_apm -.-> module_src_features_update_protocol_utils_isProtocolProjectPath_ts
   module_src_features_update_protocol_utils_migrationIdentity_ts["src/features/update-protocol/utils/migrationIdentity.ts"]
   package__ankhorage_apm -.-> module_src_features_update_protocol_utils_migrationIdentity_ts
+  module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts["src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts
+  module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts --> module_src_features_status_adapters_outbound_inspectApmProjectAsync_ts
+  module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts --> module_src_types_update_repository_ts
+  module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts["src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts
+  module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts --> module_src_types_status_ts
+  module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts --> module_src_types_update_repository_ts
+  module_src_features_update_adapters_outbound_runUpdateCommandAsync_ts["src/features/update/adapters/outbound/runUpdateCommandAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_adapters_outbound_runUpdateCommandAsync_ts
+  module_src_features_update_adapters_outbound_runUpdateCommandAsync_ts --> module_src_utils_runPackageManagerCommandAsync_ts
+  module_src_features_update_adapters_outbound_writeUpdateEditsAsync_ts["src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_adapters_outbound_writeUpdateEditsAsync_ts
+  module_src_features_update_adapters_outbound_writeUpdateEditsAsync_ts --> module_src_types_update_repository_ts
+  module_src_features_update_application_updateRepositoryAsync_test_ts["src/features/update/application/updateRepositoryAsync.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_application_updateRepositoryAsync_test_ts
+  module_src_features_update_application_updateRepositoryAsync_test_ts --> module_src_features_update_application_updateRepositoryAsync_ts
+  module_src_features_update_application_updateRepositoryAsync_test_ts --> module_src_types_update_repository_ts
+  module_src_features_update_application_updateRepositoryAsync_ts["src/features/update/application/updateRepositoryAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_application_updateRepositoryAsync_ts
+  module_src_features_update_application_updateRepositoryAsync_ts --> module_src_features_update_domain_listReleaseImpactedPackages_ts
+  module_src_features_update_application_updateRepositoryAsync_ts --> module_src_features_update_domain_rewriteDeclaredRange_ts
+  module_src_features_update_application_updateRepositoryAsync_ts --> module_src_features_update_domain_selectUpdateCandidates_ts
+  module_src_features_update_application_updateRepositoryAsync_ts --> module_src_types_update_repository_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts["src/features/update/composition/updateRepositoryProjectAsync.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_composition_updateRepositoryProjectAsync_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_status_adapters_outbound_createNpmRegistryAvailabilityPort_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_update_adapters_outbound_runUpdateCommandAsync_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_update_adapters_outbound_writeUpdateEditsAsync_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_update_application_updateRepositoryAsync_ts
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_listReleaseImpactedPackages_ts["src/features/update/domain/listReleaseImpactedPackages.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_domain_listReleaseImpactedPackages_ts
+  module_src_features_update_domain_listReleaseImpactedPackages_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_resolveAllowedVersions_ts["src/features/update/domain/resolveAllowedVersions.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_domain_resolveAllowedVersions_ts
+  module_src_features_update_domain_rewriteDeclaredRange_ts["src/features/update/domain/rewriteDeclaredRange.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_domain_rewriteDeclaredRange_ts
+  module_src_features_update_domain_rewriteDeclaredRange_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_selectUpdateCandidates_test_ts["src/features/update/domain/selectUpdateCandidates.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_domain_selectUpdateCandidates_test_ts
+  module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_features_update_domain_rewriteDeclaredRange_ts
+  module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_features_update_domain_selectUpdateCandidates_ts
+  module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_selectUpdateCandidates_ts["src/features/update/domain/selectUpdateCandidates.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_domain_selectUpdateCandidates_ts
+  module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_features_update_domain_resolveAllowedVersions_ts
+  module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_types_update_repository_ts
   module_src_features_verify_adapters_outbound_createNodeVerifyStepPort_ts["src/features/verify/adapters/outbound/createNodeVerifyStepPort.ts"]
   package__ankhorage_apm -.-> module_src_features_verify_adapters_outbound_createNodeVerifyStepPort_ts
   module_src_features_verify_adapters_outbound_createNodeVerifyStepPort_ts --> module_src_features_apply_adapters_outbound_executeNodeValidationStepAsync_ts
@@ -1067,6 +1177,8 @@ graph TD
   package__ankhorage_apm -.-> module_src_nodeApm_test_ts
   module_src_nodeApm_test_ts --> module_src_nodeApm_ts
   module_src_nodeApm_ts["src/nodeApm.ts"]
+  module_src_types_apm_config_ts["src/types/apm-config.ts"]
+  package__ankhorage_apm -.-> module_src_types_apm_config_ts
   module_src_types_apply_project_ts["src/types/apply-project.ts"]
   package__ankhorage_apm -.-> module_src_types_apply_project_ts
   module_src_types_apply_project_ts --> module_src_types_apply_ts
@@ -1122,6 +1234,9 @@ graph TD
   module_src_types_update_extension_ts --> module_src_types_update_validation_ts
   module_src_types_update_protocol_ts["src/types/update-protocol.ts"]
   package__ankhorage_apm -.-> module_src_types_update_protocol_ts
+  module_src_types_update_repository_ts["src/types/update-repository.ts"]
+  package__ankhorage_apm -.-> module_src_types_update_repository_ts
+  module_src_types_update_repository_ts --> module_src_types_status_ts
   module_src_types_update_validation_ts["src/types/update-validation.ts"]
   package__ankhorage_apm -.-> module_src_types_update_validation_ts
   module_src_types_update_validation_ts --> module_src_types_update_protocol_ts

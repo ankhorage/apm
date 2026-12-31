@@ -20,9 +20,8 @@ const STUDIO_PLATFORM_PACKAGES = new Set([
  * Apply the canonical Renovate ownership rules to one external package.
  *
  * Returns the semver range of allowed versions, or undefined when another owner updates it.
- * Ankhorage packages are always unrestricted.
- *
- * @see https://github.com/ankhorage/renovate/blob/main/default.json
+ * Ankhorage packages are always unrestricted. The rules mirror the `default.json` preset of
+ * `ankhorage/renovate`.
  */
 export function resolveAllowedVersions(
   repository: string,

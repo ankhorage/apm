@@ -1,5 +1,23 @@
 # @ankhorage/apm
 
+## 0.8.129
+
+### Patch Changes
+
+- 3a9d8ca: Add `updateRepositoryProjectAsync` (`./node`): build one dependency update candidate for a single
+  repository with the latest published versions allowed by the canonical Renovate policy, lockfile
+  update, Devtools synchronization and a patch Changeset when published declarations change.
+
+## 0.8.128
+
+### Patch Changes
+
+- 46146bf: Update dependencies: `@ankhorage/ankh`.
+- 3615e93: Update dependencies: `@ankhorage/contracts`.
+- e660580: Add `apm config`: interactively select the GitHub repositories APM manages and persist them to
+  `~/.ankh/apm.config.json`, with `readApmConfigAsync` and `parseApmConfig` for headless reuse.
+- 023c2bc: Update dependencies: `@ankhorage/utility`.
+
 ## 0.8.127
 
 ### Patch Changes

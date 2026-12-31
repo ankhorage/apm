@@ -6,6 +6,7 @@ graph LR
   module_src_capabilities_index_test_ts["src/capabilities/index.test.ts"]
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_cli_commands_apply_ts["src/cli/commands/apply.ts"]
+  module_src_cli_commands_config_ts["src/cli/commands/config.ts"]
   module_src_cli_commands_plan_ts["src/cli/commands/plan.ts"]
   module_src_cli_commands_status_ts["src/cli/commands/status.ts"]
   module_src_cli_commands_verify_ts["src/cli/commands/verify.ts"]
@@ -60,6 +61,20 @@ graph LR
   module_src_features_apply_domain_validateResumeJournal_ts["src/features/apply/domain/validateResumeJournal.ts"]
   module_src_features_apply_utils_applySnapshotPath_ts["src/features/apply/utils/applySnapshotPath.ts"]
   module_src_features_apply_utils_applyStatePaths_ts["src/features/apply/utils/applyStatePaths.ts"]
+  module_src_features_config_adapters_outbound_askTerminalOwnerAsync_ts["src/features/config/adapters/outbound/askTerminalOwnerAsync.ts"]
+  module_src_features_config_adapters_outbound_listGitHubOwnerRepositoriesAsync_ts["src/features/config/adapters/outbound/listGitHubOwnerRepositoriesAsync.ts"]
+  module_src_features_config_adapters_outbound_readApmConfigAsync_ts["src/features/config/adapters/outbound/readApmConfigAsync.ts"]
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_test_ts["src/features/config/adapters/outbound/selectWithTerminalChecklistAsync.test.ts"]
+  module_src_features_config_adapters_outbound_selectWithTerminalChecklistAsync_ts["src/features/config/adapters/outbound/selectWithTerminalChecklistAsync.ts"]
+  module_src_features_config_adapters_outbound_writeApmConfigAsync_ts["src/features/config/adapters/outbound/writeApmConfigAsync.ts"]
+  module_src_features_config_application_configureAsync_test_ts["src/features/config/application/configureAsync.test.ts"]
+  module_src_features_config_application_configureAsync_ts["src/features/config/application/configureAsync.ts"]
+  module_src_features_config_composition_configureProjectAsync_ts["src/features/config/composition/configureProjectAsync.ts"]
+  module_src_features_config_domain_parseApmConfig_test_ts["src/features/config/domain/parseApmConfig.test.ts"]
+  module_src_features_config_domain_parseApmConfig_ts["src/features/config/domain/parseApmConfig.ts"]
+  module_src_features_config_domain_reduceChecklist_ts["src/features/config/domain/reduceChecklist.ts"]
+  module_src_features_config_domain_replaceOwnerSelection_ts["src/features/config/domain/replaceOwnerSelection.ts"]
+  module_src_features_config_utils_apmConfigPath_ts["src/features/config/utils/apmConfigPath.ts"]
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts["src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts"]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts["src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.test.ts"]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts["src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.ts"]
@@ -203,11 +218,24 @@ graph LR
   module_src_features_update_protocol_utils_isProtocolPackageSubpath_ts["src/features/update-protocol/utils/isProtocolPackageSubpath.ts"]
   module_src_features_update_protocol_utils_isProtocolProjectPath_ts["src/features/update-protocol/utils/isProtocolProjectPath.ts"]
   module_src_features_update_protocol_utils_migrationIdentity_ts["src/features/update-protocol/utils/migrationIdentity.ts"]
+  module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts["src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"]
+  module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts["src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"]
+  module_src_features_update_adapters_outbound_runUpdateCommandAsync_ts["src/features/update/adapters/outbound/runUpdateCommandAsync.ts"]
+  module_src_features_update_adapters_outbound_writeUpdateEditsAsync_ts["src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"]
+  module_src_features_update_application_updateRepositoryAsync_test_ts["src/features/update/application/updateRepositoryAsync.test.ts"]
+  module_src_features_update_application_updateRepositoryAsync_ts["src/features/update/application/updateRepositoryAsync.ts"]
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts["src/features/update/composition/updateRepositoryProjectAsync.ts"]
+  module_src_features_update_domain_listReleaseImpactedPackages_ts["src/features/update/domain/listReleaseImpactedPackages.ts"]
+  module_src_features_update_domain_resolveAllowedVersions_ts["src/features/update/domain/resolveAllowedVersions.ts"]
+  module_src_features_update_domain_rewriteDeclaredRange_ts["src/features/update/domain/rewriteDeclaredRange.ts"]
+  module_src_features_update_domain_selectUpdateCandidates_test_ts["src/features/update/domain/selectUpdateCandidates.test.ts"]
+  module_src_features_update_domain_selectUpdateCandidates_ts["src/features/update/domain/selectUpdateCandidates.ts"]
   module_src_features_verify_adapters_outbound_createNodeVerifyStepPort_ts["src/features/verify/adapters/outbound/createNodeVerifyStepPort.ts"]
   module_src_features_verify_application_verifyAsync_ts["src/features/verify/application/verifyAsync.ts"]
   module_src_features_verify_composition_verifyProjectAsync_ts["src/features/verify/composition/verifyProjectAsync.ts"]
   module_src_nodeApm_test_ts["src/nodeApm.test.ts"]
   module_src_nodeApm_ts["src/nodeApm.ts"]
+  module_src_types_apm_config_ts["src/types/apm-config.ts"]
   module_src_types_apply_project_ts["src/types/apply-project.ts"]
   module_src_types_apply_runtime_ts["src/types/apply-runtime.ts"]
   module_src_types_apply_storage_ts["src/types/apply-storage.ts"]
@@ -226,6 +254,7 @@ graph LR
   module_src_types_status_ts["src/types/status.ts"]
   module_src_types_update_extension_ts["src/types/update-extension.ts"]
   module_src_types_update_protocol_ts["src/types/update-protocol.ts"]
+  module_src_types_update_repository_ts["src/types/update-repository.ts"]
   module_src_types_update_validation_ts["src/types/update-validation.ts"]
   module_src_types_verify_project_ts["src/types/verify-project.ts"]
   module_src_types_verify_ts["src/types/verify.ts"]
@@ -345,6 +374,8 @@ graph LR
   module_src_types_update_protocol_ts --> export_ApmCompatibilityConstraint
   export_ApmCompletedMigrationEvidence["ApmCompletedMigrationEvidence"]
   module_src_types_update_validation_ts --> export_ApmCompletedMigrationEvidence
+  export_ApmConfig["ApmConfig"]
+  module_src_types_apm_config_ts --> export_ApmConfig
   export_ApmDependencyDeclaration["ApmDependencyDeclaration"]
   module_src_types_status_ts --> export_ApmDependencyDeclaration
   export_ApmDependencyDeclaration -.-> export_ApmDependencyKind
@@ -768,6 +799,9 @@ graph LR
   module_src_types_update_validation_ts --> export_ApmUpdateDescriptorValidationResult
   export_ApmUpdateDescriptorValidationResult -.-> export_ApmUpdateDescriptor
   export_ApmUpdateDescriptorValidationResult -.-> export_ApmUpdateProtocolBlocker
+  export_ApmUpdateEdit["ApmUpdateEdit"]
+  module_src_types_update_repository_ts --> export_ApmUpdateEdit
+  export_ApmUpdateEdit -.-> export_ApmDependencyKind
   export_ApmUpdateExtension["ApmUpdateExtension"]
   module_src_types_update_extension_ts --> export_ApmUpdateExtension
   export_ApmUpdateExtension -.-> export_ApmMigrationHandler
@@ -785,6 +819,14 @@ graph LR
   module_src_types_update_validation_ts --> export_ApmUpdateProtocolBlockerCode
   export_ApmUpdateProtocolVersion["ApmUpdateProtocolVersion"]
   module_src_types_update_protocol_ts --> export_ApmUpdateProtocolVersion
+  export_ApmUpdateRepositoryInput["ApmUpdateRepositoryInput"]
+  module_src_types_update_repository_ts --> export_ApmUpdateRepositoryInput
+  export_ApmUpdateRepositoryInput -.-> export_ApmUpdateSelector
+  export_ApmUpdateRepositoryResult["ApmUpdateRepositoryResult"]
+  module_src_types_update_repository_ts --> export_ApmUpdateRepositoryResult
+  export_ApmUpdateRepositoryResult -.-> export_ApmUpdateEdit
+  export_ApmUpdateSelector["ApmUpdateSelector"]
+  module_src_types_update_repository_ts --> export_ApmUpdateSelector
   export_ApmVerifyCheckKind["ApmVerifyCheckKind"]
   module_src_types_verify_ts --> export_ApmVerifyCheckKind
   export_ApmVerifyCheckResult["ApmVerifyCheckResult"]
@@ -851,6 +893,9 @@ graph LR
   export_inspectDependencyInventoryAsync["inspectDependencyInventoryAsync"]
   module_src_features_status_adapters_outbound_inspectDependencyInventoryAsync_ts --> export_inspectDependencyInventoryAsync
   export_inspectDependencyInventoryAsync -.-> export_ApmDependencyInventory
+  export_parseApmConfig["parseApmConfig"]
+  module_src_features_config_domain_parseApmConfig_ts --> export_parseApmConfig
+  export_parseApmConfig -.-> export_ApmConfig
   export_planAsync["planAsync"]
   module_src_features_plan_application_planAsync_ts --> export_planAsync
   export_planAsync -.-> export_ApmPlanInput
@@ -861,6 +906,9 @@ graph LR
   export_planProjectAsync -.-> export_ApmPlanProjectInput
   export_planProjectAsync -.-> export_ApmPlanProjectOptions
   export_planProjectAsync -.-> export_ApmPlanResult
+  export_readApmConfigAsync["readApmConfigAsync"]
+  module_src_features_config_adapters_outbound_readApmConfigAsync_ts --> export_readApmConfigAsync
+  export_readApmConfigAsync -.-> export_ApmConfig
   export_resolveMigrationPath["resolveMigrationPath"]
   module_src_features_update_protocol_domain_resolveMigrationPath_ts --> export_resolveMigrationPath
   export_resolveMigrationPath -.-> export_ApmMigrationPathInput
@@ -880,6 +928,10 @@ graph LR
   export_statusProjectAsync -.-> export_ApmStatusInput
   export_statusProjectAsync -.-> export_ApmStatusProjectOptions
   export_statusProjectAsync -.-> export_ApmStatusResult
+  export_updateRepositoryProjectAsync["updateRepositoryProjectAsync"]
+  module_src_features_update_composition_updateRepositoryProjectAsync_ts --> export_updateRepositoryProjectAsync
+  export_updateRepositoryProjectAsync -.-> export_ApmUpdateRepositoryInput
+  export_updateRepositoryProjectAsync -.-> export_ApmUpdateRepositoryResult
   export_validatePackageUpdateMetadata["validatePackageUpdateMetadata"]
   module_src_features_update_protocol_domain_validatePackageUpdateMetadata_ts --> export_validatePackageUpdateMetadata
   export_validatePackageUpdateMetadata -.-> export_ApmPackageUpdateMetadataValidationResult

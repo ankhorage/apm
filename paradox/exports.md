@@ -514,6 +514,18 @@ Source: `src/types/update-validation.ts:79:1`
 | checksum | property | `string` | yes |  |
 | id | property | `string` | yes |  |
 
+## ApmConfig
+
+Kind: `type`
+Module: `src/types/apm-config.ts`
+Source: `src/types/apm-config.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| repositories | property | `readonly string[]` | yes |  |
+
 ## ApmDependencyDeclaration
 
 Kind: `type`
@@ -2156,6 +2168,22 @@ Source: `src/types/update-validation.ts:73:1`
 | descriptor | property | `ApmUpdateDescriptor` | no |  |
 | valid | property | `boolean` | yes |  |
 
+## ApmUpdateEdit
+
+Kind: `type`
+Module: `src/types/update-repository.ts`
+Source: `src/types/update-repository.ts:38:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `ApmDependencyKind` | yes |  |
+| manifestPath | property | `string` | yes |  |
+| name | property | `string` | yes |  |
+| range | property | `string` | yes |  |
+| targetRange | property | `string` | yes |  |
+
 ## ApmUpdateExtension
 
 Kind: `type`
@@ -2225,6 +2253,41 @@ Source: `src/types/update-validation.ts:7:1`
 Kind: `unknown`
 Module: `src/types/update-protocol.ts`
 Source: `src/types/update-protocol.ts:1:1`
+
+## ApmUpdateRepositoryInput
+
+Kind: `type`
+Module: `src/types/update-repository.ts`
+Source: `src/types/update-repository.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| repository | property | `string` | yes |  |
+| rootPath | property | `string` | yes |  |
+| selector | property | `ApmUpdateSelector` | yes |  |
+
+## ApmUpdateRepositoryResult
+
+Kind: `type`
+Module: `src/types/update-repository.ts`
+Source: `src/types/update-repository.ts:43:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| changedFiles | property | `readonly string[]` | yes |  |
+| edits | property | `readonly ApmUpdateEdit[]` | yes |  |
+| ownerBoundaries | property | `readonly string[]` | yes |  |
+| releasedPackages | property | `readonly string[]` | yes |  |
+
+## ApmUpdateSelector
+
+Kind: `unknown`
+Module: `src/types/update-repository.ts`
+Source: `src/types/update-repository.ts:3:1`
 
 ## ApmVerifyCheckKind
 
@@ -2386,7 +2449,7 @@ Compose durable Node execution/recovery adapters behind the shared headless appl
 
 Kind: `function`
 Module: `src/cli/createCliProvider.ts`
-Source: `src/cli/createCliProvider.ts:13:1`
+Source: `src/cli/createCliProvider.ts:14:1`
 
 Create the thin Ankh command provider over the same standalone APM command adapter.
 
@@ -2463,6 +2526,20 @@ Inspect package declarations, lock instances, and installed state without runnin
   - input: `{ readonly inspection: ProjectInspection; }`
   - returns: `Promise<ApmDependencyInventory>`
 
+## parseApmConfig
+
+Kind: `function`
+Module: `src/features/config/domain/parseApmConfig.ts`
+Source: `src/features/config/domain/parseApmConfig.ts:8:1`
+
+Parse the shared APM configuration JSON and reject anything except repository identities.
+
+### Signatures
+
+- `(text: string) => ApmConfig`
+  - text: `string`
+  - returns: `ApmConfig`
+
 ## planAsync
 
 Kind: `function`
@@ -2492,6 +2569,20 @@ Compose project status and native Node planning adapters behind the shared headl
   - input: `ApmPlanProjectInput`
   - options: `ApmPlanProjectOptions` (optional)
   - returns: `Promise<ApmPlanResult>`
+
+## readApmConfigAsync
+
+Kind: `function`
+Module: `src/features/config/adapters/outbound/readApmConfigAsync.ts`
+Source: `src/features/config/adapters/outbound/readApmConfigAsync.ts:10:1`
+
+Read the persisted APM configuration; a missing file is an empty selection.
+
+### Signatures
+
+- `(filePath?: string) => Promise<ApmConfig>`
+  - filePath: `string` (optional)
+  - returns: `Promise<ApmConfig>`
 
 ## resolveMigrationPath
 
@@ -2556,6 +2647,23 @@ Compose APM status with published Project Detector, local package-manager, regis
   - input: `ApmStatusInput`
   - options: `ApmStatusProjectOptions` (optional)
   - returns: `Promise<ApmStatusResult>`
+
+## updateRepositoryProjectAsync
+
+Kind: `function`
+Module: `src/features/update/composition/updateRepositoryProjectAsync.ts`
+Source: `src/features/update/composition/updateRepositoryProjectAsync.ts:20:1`
+
+Update one Bun repository checkout with its own released toolchain.
+
+The checkout must be clean, installed and disposable: a failure leaves a partial candidate that
+the caller discards.
+
+### Signatures
+
+- `(input: ApmUpdateRepositoryInput) => Promise<ApmUpdateRepositoryResult>`
+  - input: `ApmUpdateRepositoryInput`
+  - returns: `Promise<ApmUpdateRepositoryResult>`
 
 ## validatePackageUpdateMetadata
 
