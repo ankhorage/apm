@@ -1794,11 +1794,68 @@ Source: `src/types/registry.ts:6:1`
 | fetchFn | property | `ApmRegistryFetch` | no |  |
 | home | property | `string` | no |  |
 
+## ApmReleaseBlocker
+
+Kind: `type`
+Module: `src/types/release-order.ts`
+Source: `src/types/release-order.ts:26:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| evidence | property | `readonly string[]` | yes |  |
+| reason | property | `"cycle" \| "unavailable-version" \| "upstream-blocked"` | yes |  |
+| repository | property | `string` | yes |  |
+
 ## ApmReleaseEffect
 
 Kind: `unknown`
 Module: `src/types/update-protocol.ts`
 Source: `src/types/update-protocol.ts:139:1`
+
+## ApmReleaseOrder
+
+Kind: `type`
+Module: `src/types/release-order.ts`
+Source: `src/types/release-order.ts:32:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| blocked | property | `readonly ApmReleaseBlocker[]` | yes |  |
+| waves | property | `readonly (readonly ApmReleaseStep[])[]` | yes |  |
+
+## ApmReleaseOrderInput
+
+Kind: `type`
+Module: `src/types/release-order.ts`
+Source: `src/types/release-order.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| packages | property | `readonly ApmReleasePackage[]` | yes |  |
+| publishedVersions | property | `Readonly<Record<string, string>>` | yes |  |
+| upstream | property | `readonly string[]` | no |  |
+
+## ApmReleasePackage
+
+Kind: `type`
+Module: `src/types/release-order.ts`
+Source: `src/types/release-order.ts:3:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| declarations | property | `readonly ApmUpdateDeclaration[]` | yes |  |
+| isPrivate | property | `boolean` | yes |  |
+| manifestPath | property | `string` | yes |  |
+| name | property | `string` | no |  |
+| repository | property | `string` | yes |  |
 
 ## ApmReleaseRequirementEffect
 
@@ -1820,6 +1877,21 @@ Source: `src/types/update-protocol.ts:125:1`
 Kind: `unknown`
 Module: `src/types/update-protocol.ts`
 Source: `src/types/update-protocol.ts:122:1`
+
+## ApmReleaseStep
+
+Kind: `type`
+Module: `src/types/release-order.ts`
+Source: `src/types/release-order.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dependencies | property | `readonly string[]` | yes |  |
+| releases | property | `readonly string[]` | yes |  |
+| repository | property | `string` | yes |  |
+| waitsFor | property | `readonly string[]` | yes |  |
 
 ## ApmStatusAvailabilityMode
 
@@ -2113,6 +2185,20 @@ Source: `src/types/update-protocol.ts:29:1`
 | reason | property | `string` | yes |  |
 | sourceRange | property | `string` | yes |  |
 
+## ApmUpdateDeclaration
+
+Kind: `type`
+Module: `src/types/update-repository.ts`
+Source: `src/types/update-repository.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `ApmDependencyKind` | yes |  |
+| name | property | `string` | yes |  |
+| range | property | `string` | yes |  |
+
 ## ApmUpdateDescriptor
 
 Kind: `type`
@@ -2212,6 +2298,21 @@ Source: `src/types/update-protocol.ts:35:1`
 | downgrade | property | `"unsupported" \| "manual"` | yes |  |
 | supported | property | `readonly ApmSupportedSourceHistory[]` | yes |  |
 | unsupported | property | `readonly ApmUnsupportedSourceHistory[]` | yes |  |
+
+## ApmUpdateManifest
+
+Kind: `type`
+Module: `src/types/update-repository.ts`
+Source: `src/types/update-repository.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| declarations | property | `readonly ApmUpdateDeclaration[]` | yes |  |
+| isPrivate | property | `boolean` | yes |  |
+| manifestPath | property | `string` | yes |  |
+| name | property | `string` | no |  |
 
 ## ApmUpdateOwnerIdentity
 
@@ -2569,6 +2670,23 @@ Compose project status and native Node planning adapters behind the shared headl
   - input: `ApmPlanProjectInput`
   - options: `ApmPlanProjectOptions` (optional)
   - returns: `Promise<ApmPlanResult>`
+
+## planReleaseOrder
+
+Kind: `function`
+Module: `src/features/release-order/domain/planReleaseOrder.ts`
+Source: `src/features/release-order/domain/planReleaseOrder.ts:17:1`
+
+Plan consolidated bottom-up update waves from current manifests and published versions.
+
+Each affected repository appears once. Genuine cycles and unpublished internal dependencies are
+reported while unrelated branches still proceed.
+
+### Signatures
+
+- `(input: ApmReleaseOrderInput) => ApmReleaseOrder`
+  - input: `ApmReleaseOrderInput`
+  - returns: `ApmReleaseOrder`
 
 ## readApmConfigAsync
 

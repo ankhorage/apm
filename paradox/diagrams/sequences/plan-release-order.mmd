@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant participant_buildReleaseEdges as buildReleaseEdges
+  participant participant_collectAffectedRepositories as collectAffectedRepositories
+  participant participant_planReleaseOrder as planReleaseOrder
+  participant participant_toWaves as toWaves
+  participant_planReleaseOrder->>participant_collectAffectedRepositories: collectAffectedRepositories()
+  participant_collectAffectedRepositories->>participant_collectAffectedRepositories: collectAffectedRepositories()
+  participant_collectAffectedRepositories-->>participant_collectAffectedRepositories: return
+  participant_collectAffectedRepositories-->>participant_planReleaseOrder: return
+  participant_planReleaseOrder->>participant_buildReleaseEdges: buildReleaseEdges()
+  participant_buildReleaseEdges-->>participant_planReleaseOrder: return
+  participant_planReleaseOrder->>participant_toWaves: toWaves()
+  participant_toWaves->>participant_toWaves: toWaves()
+  participant_toWaves-->>participant_toWaves: return
+  participant_toWaves-->>participant_planReleaseOrder: return

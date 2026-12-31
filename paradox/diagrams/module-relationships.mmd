@@ -125,6 +125,10 @@ graph LR
   module_src_features_plan_domain_selectDependencyTargetsQualifiedIdentity_test_ts["src/features/plan/domain/selectDependencyTargetsQualifiedIdentity.test.ts"]
   module_src_features_plan_domain_validateSavedPlanAsync_ts["src/features/plan/domain/validateSavedPlanAsync.ts"]
   module_src_features_plan_utils_readOptionalTextAsync_ts["src/features/plan/utils/readOptionalTextAsync.ts"]
+  module_src_features_release_order_domain_buildReleaseEdges_ts["src/features/release-order/domain/buildReleaseEdges.ts"]
+  module_src_features_release_order_domain_collectAffectedRepositories_ts["src/features/release-order/domain/collectAffectedRepositories.ts"]
+  module_src_features_release_order_domain_planReleaseOrder_test_ts["src/features/release-order/domain/planReleaseOrder.test.ts"]
+  module_src_features_release_order_domain_planReleaseOrder_ts["src/features/release-order/domain/planReleaseOrder.ts"]
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts["src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts"]
   module_src_features_status_adapters_outbound_bunOptionalReachability_test_ts["src/features/status/adapters/outbound/bunOptionalReachability.test.ts"]
   module_src_features_status_adapters_outbound_bunPlacement_test_ts["src/features/status/adapters/outbound/bunPlacement.test.ts"]
@@ -226,6 +230,7 @@ graph LR
   module_src_features_update_application_updateRepositoryAsync_ts["src/features/update/application/updateRepositoryAsync.ts"]
   module_src_features_update_composition_updateRepositoryProjectAsync_ts["src/features/update/composition/updateRepositoryProjectAsync.ts"]
   module_src_features_update_domain_listReleaseImpactedPackages_ts["src/features/update/domain/listReleaseImpactedPackages.ts"]
+  module_src_features_update_domain_parseDependencyDeclaration_ts["src/features/update/domain/parseDependencyDeclaration.ts"]
   module_src_features_update_domain_resolveAllowedVersions_ts["src/features/update/domain/resolveAllowedVersions.ts"]
   module_src_features_update_domain_rewriteDeclaredRange_ts["src/features/update/domain/rewriteDeclaredRange.ts"]
   module_src_features_update_domain_selectUpdateCandidates_test_ts["src/features/update/domain/selectUpdateCandidates.test.ts"]
@@ -248,6 +253,7 @@ graph LR
   module_src_types_plan_ts["src/types/plan.ts"]
   module_src_types_public_ts["src/types/public.ts"]
   module_src_types_registry_ts["src/types/registry.ts"]
+  module_src_types_release_order_ts["src/types/release-order.ts"]
   module_src_types_status_inventory_ts["src/types/status-inventory.ts"]
   module_src_types_status_project_ts["src/types/status-project.ts"]
   module_src_types_status_registry_ts["src/types/status-registry.ts"]
@@ -670,6 +676,18 @@ graph LR
   module_src_features_plan_domain_validateSavedPlanAsync_ts --> module_src_features_plan_domain_executorMatches_ts
   module_src_features_plan_domain_validateSavedPlanAsync_ts --> module_src_types_plan_ts
   module_src_features_plan_domain_validateSavedPlanAsync_ts --> module_src_types_status_ts
+  module_src_features_release_order_domain_buildReleaseEdges_ts --> module_src_types_release_order_ts
+  module_src_features_release_order_domain_buildReleaseEdges_ts --> module_src_types_update_repository_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_features_update_domain_parseDependencyDeclaration_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_features_update_domain_rewriteDeclaredRange_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_types_release_order_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_types_update_repository_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts --> module_src_features_release_order_domain_planReleaseOrder_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts --> module_src_types_release_order_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts --> module_src_types_update_repository_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts --> module_src_features_release_order_domain_buildReleaseEdges_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts --> module_src_features_release_order_domain_collectAffectedRepositories_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts --> module_src_types_release_order_ts
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts --> module_src_features_apply_composition_applyProjectAsync_ts
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts --> module_src_features_plan_composition_planProjectAsync_ts
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts --> module_src_features_verify_composition_verifyProjectAsync_ts
@@ -942,10 +960,12 @@ graph LR
   module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_features_update_application_updateRepositoryAsync_ts
   module_src_features_update_composition_updateRepositoryProjectAsync_ts --> module_src_types_update_repository_ts
   module_src_features_update_domain_listReleaseImpactedPackages_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_parseDependencyDeclaration_ts --> module_src_types_update_repository_ts
   module_src_features_update_domain_rewriteDeclaredRange_ts --> module_src_types_update_repository_ts
   module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_features_update_domain_rewriteDeclaredRange_ts
   module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_features_update_domain_selectUpdateCandidates_ts
   module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_features_update_domain_parseDependencyDeclaration_ts
   module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_features_update_domain_resolveAllowedVersions_ts
   module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_types_update_repository_ts
   module_src_features_verify_adapters_outbound_createNodeVerifyStepPort_ts --> module_src_features_apply_adapters_outbound_executeNodeValidationStepAsync_ts
@@ -979,6 +999,7 @@ graph LR
   module_src_types_plan_ts --> module_src_types_status_project_ts
   module_src_types_plan_ts --> module_src_types_status_ts
   module_src_types_plan_ts --> module_src_types_update_protocol_ts
+  module_src_types_release_order_ts --> module_src_types_update_repository_ts
   module_src_types_status_inventory_ts --> module_src_types_status_ts
   module_src_types_status_project_ts --> module_src_types_status_ts
   module_src_types_update_extension_ts --> module_src_types_update_protocol_ts

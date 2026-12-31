@@ -1,5 +1,12 @@
 # @ankhorage/apm
 
+## 0.8.130
+
+### Patch Changes
+
+- d076e36: Add `planReleaseOrder`: a pure plan of consolidated, bottom-up, parallel update waves for internal
+  package releases from current manifests and published versions.
+
 ## 0.8.129
 
 ### Patch Changes

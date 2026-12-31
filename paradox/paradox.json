@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.129",
+      "value": "v0.8.130",
       "color": "cb3837"
     },
     {
@@ -233,9 +233,14 @@
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions",
+        "ApmReleaseBlocker",
         "ApmReleaseEffect",
+        "ApmReleaseOrder",
+        "ApmReleaseOrderInput",
+        "ApmReleasePackage",
         "ApmReleaseRequirementEffect",
         "ApmReleaseRequirementEffectKind",
+        "ApmReleaseStep",
         "ApmStatusAvailabilityMode",
         "ApmStatusAvailabilityPort",
         "ApmStatusCurrency",
@@ -257,6 +262,7 @@
         "ApmStatusResult",
         "ApmSupportedSourceHistory",
         "ApmUnsupportedSourceHistory",
+        "ApmUpdateDeclaration",
         "ApmUpdateDescriptor",
         "ApmUpdateDescriptorSchemaVersion",
         "ApmUpdateDescriptorValidationInput",
@@ -264,6 +270,7 @@
         "ApmUpdateEdit",
         "ApmUpdateExtension",
         "ApmUpdateHistoryDescriptor",
+        "ApmUpdateManifest",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolBlocker",
         "ApmUpdateProtocolBlockerCode",
@@ -284,6 +291,7 @@
         "applyAsync",
         "parseApmConfig",
         "planAsync",
+        "planReleaseOrder",
         "resolveMigrationPath",
         "statusAsync",
         "validatePackageUpdateMetadata",
@@ -1733,6 +1741,52 @@
       ]
     },
     {
+      "path": "src/features/release-order/domain/buildReleaseEdges.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/release-order.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "buildReleaseEdges"
+      ]
+    },
+    {
+      "path": "src/features/release-order/domain/collectAffectedRepositories.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/domain/parseDependencyDeclaration.ts",
+        "src/features/update/domain/rewriteDeclaredRange.ts",
+        "src/types/release-order.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "collectAffectedRepositories"
+      ]
+    },
+    {
+      "path": "src/features/release-order/domain/planReleaseOrder.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/release-order/domain/planReleaseOrder.ts",
+        "src/types/release-order.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/release-order/domain/planReleaseOrder.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/release-order/domain/buildReleaseEdges.ts",
+        "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "src/types/release-order.ts"
+      ],
+      "exports": [
+        "planReleaseOrder"
+      ]
+    },
+    {
       "path": "src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2868,6 +2922,16 @@
       ]
     },
     {
+      "path": "src/features/update/domain/parseDependencyDeclaration.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "parseDependencyDeclaration"
+      ]
+    },
+    {
       "path": "src/features/update/domain/resolveAllowedVersions.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -2899,6 +2963,7 @@
       "path": "src/features/update/domain/selectUpdateCandidates.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/update/domain/parseDependencyDeclaration.ts",
         "src/features/update/domain/resolveAllowedVersions.ts",
         "src/types/update-repository.ts"
       ],
@@ -3088,9 +3153,14 @@
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions",
+        "ApmReleaseBlocker",
         "ApmReleaseEffect",
+        "ApmReleaseOrder",
+        "ApmReleaseOrderInput",
+        "ApmReleasePackage",
         "ApmReleaseRequirementEffect",
         "ApmReleaseRequirementEffectKind",
+        "ApmReleaseStep",
         "ApmStatusAvailabilityMode",
         "ApmStatusAvailabilityPort",
         "ApmStatusCurrency",
@@ -3112,6 +3182,7 @@
         "ApmStatusResult",
         "ApmSupportedSourceHistory",
         "ApmUnsupportedSourceHistory",
+        "ApmUpdateDeclaration",
         "ApmUpdateDescriptor",
         "ApmUpdateDescriptorSchemaVersion",
         "ApmUpdateDescriptorValidationInput",
@@ -3119,6 +3190,7 @@
         "ApmUpdateEdit",
         "ApmUpdateExtension",
         "ApmUpdateHistoryDescriptor",
+        "ApmUpdateManifest",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolBlocker",
         "ApmUpdateProtocolBlockerCode",
@@ -3146,6 +3218,7 @@
         "parseApmConfig",
         "planAsync",
         "planProjectAsync",
+        "planReleaseOrder",
         "readApmConfigAsync",
         "resolveMigrationPath",
         "resolveNpmExtensionArtifactIdentityAsync",
@@ -3469,9 +3542,14 @@
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions",
+        "ApmReleaseBlocker",
         "ApmReleaseEffect",
+        "ApmReleaseOrder",
+        "ApmReleaseOrderInput",
+        "ApmReleasePackage",
         "ApmReleaseRequirementEffect",
         "ApmReleaseRequirementEffectKind",
+        "ApmReleaseStep",
         "ApmStatusAvailabilityMode",
         "ApmStatusAvailabilityPort",
         "ApmStatusCurrency",
@@ -3493,6 +3571,7 @@
         "ApmStatusResult",
         "ApmSupportedSourceHistory",
         "ApmUnsupportedSourceHistory",
+        "ApmUpdateDeclaration",
         "ApmUpdateDescriptor",
         "ApmUpdateDescriptorSchemaVersion",
         "ApmUpdateDescriptorValidationInput",
@@ -3500,6 +3579,7 @@
         "ApmUpdateEdit",
         "ApmUpdateExtension",
         "ApmUpdateHistoryDescriptor",
+        "ApmUpdateManifest",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolBlocker",
         "ApmUpdateProtocolBlockerCode",
@@ -3527,6 +3607,20 @@
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions"
+      ]
+    },
+    {
+      "path": "src/types/release-order.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "ApmReleaseBlocker",
+        "ApmReleaseOrder",
+        "ApmReleaseOrderInput",
+        "ApmReleasePackage",
+        "ApmReleaseStep"
       ]
     },
     {
@@ -10166,6 +10260,51 @@
       "structuredRows": []
     },
     {
+      "name": "ApmReleaseBlocker",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/release-order.ts",
+      "sourceLocation": {
+        "filePath": "src/types/release-order.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "evidence",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reason",
+          "kind": "property",
+          "type": "\"cycle\" | \"unavailable-version\" | \"upstream-blocked\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApmReleaseEffect",
       "title": null,
       "description": null,
@@ -10186,6 +10325,155 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmReleaseOrder",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/release-order.ts",
+      "sourceLocation": {
+        "filePath": "src/types/release-order.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmReleaseBlocker",
+        "ApmReleaseStep"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "blocked",
+          "kind": "property",
+          "type": "readonly ApmReleaseBlocker[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "waves",
+          "kind": "property",
+          "type": "readonly (readonly ApmReleaseStep[])[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmReleaseOrderInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/release-order.ts",
+      "sourceLocation": {
+        "filePath": "src/types/release-order.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmReleasePackage"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "packages",
+          "kind": "property",
+          "type": "readonly ApmReleasePackage[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "publishedVersions",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "upstream",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmReleasePackage",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/release-order.ts",
+      "sourceLocation": {
+        "filePath": "src/types/release-order.ts",
+        "line": 3,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmUpdateDeclaration"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "declarations",
+          "kind": "property",
+          "type": "readonly ApmUpdateDeclaration[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "isPrivate",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "manifestPath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -10263,6 +10551,58 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmReleaseStep",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/release-order.ts",
+      "sourceLocation": {
+        "filePath": "src/types/release-order.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dependencies",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "releases",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "waitsFor",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -11329,6 +11669,53 @@
       "structuredRows": []
     },
     {
+      "name": "ApmUpdateDeclaration",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/update-repository.ts",
+      "sourceLocation": {
+        "filePath": "src/types/update-repository.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmDependencyKind"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "ApmDependencyKind",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "range",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApmUpdateDescriptor",
       "title": null,
       "description": null,
@@ -11706,6 +12093,60 @@
           "kind": "property",
           "type": "readonly ApmUnsupportedSourceHistory[]",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmUpdateManifest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/update-repository.ts",
+      "sourceLocation": {
+        "filePath": "src/types/update-repository.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmUpdateDeclaration"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "declarations",
+          "kind": "property",
+          "type": "readonly ApmUpdateDeclaration[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "isPrivate",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "manifestPath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": false,
           "description": null
         }
       ],
@@ -12850,6 +13291,46 @@
             }
           ],
           "returnType": "Promise<ApmPlanResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "planReleaseOrder",
+      "title": null,
+      "description": "Plan consolidated bottom-up update waves from current manifests and published versions.\n\nEach affected repository appears once. Genuine cycles and unpublished internal dependencies are\nreported while unrelated branches still proceed.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/release-order/domain/planReleaseOrder.ts",
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmReleaseOrder",
+        "ApmReleaseOrderInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ApmReleaseOrderInput) => ApmReleaseOrder",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ApmReleaseOrderInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ApmReleaseOrder",
           "returnDescription": null
         }
       ],
@@ -18564,6 +19045,138 @@
       }
     },
     {
+      "name": "buildReleaseEdges",
+      "description": "Order repositories behind the releases they consume.\n\nRuntime and optional edges are always kept, so a genuine cycle stays visible. Peer and then\ndevelopment edges are added only while they cannot create an artificial cycle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/buildReleaseEdges.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "reaches",
+      "description": "Decide whether one repository already waits, directly or transitively, for another.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/buildReleaseEdges.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectAffectedRepositories",
+      "description": "Find the pending internal declarations of every affected repository and their transitive closure.\n\nA declaration is pending when it is behind the published version, or when its target releases\nanother patch in this run. Only published declarations of public packages propagate a release.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "toPendingDeclaration",
+      "description": "Keep one internal declaration when this run has to change it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "pkg",
+      "description": "Build one public fixture package in its own repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "runtime",
+      "description": "Declare one runtime dependency on a fixture package.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "waves",
+      "description": "Reduce a plan to the repository names of each wave.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "planReleaseOrder",
+      "description": "Plan consolidated bottom-up update waves from current manifests and published versions.\n\nEach affected repository appears once. Genuine cycles and unpublished internal dependencies are\nreported while unrelated branches still proceed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "toWaves",
+      "description": "Group every step whose prerequisites are settled into the next parallel wave.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "toBlocker",
+      "description": "Distinguish members of a dependency cycle from repositories merely behind a blocker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "visit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "line": 72,
+        "column": 9
+      }
+    },
+    {
+      "name": "sortedUnique",
+      "description": "Keep deterministic unique names independently of manifest ordering.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
       "name": "statusFixture",
       "description": "Build complete owner-aware status whose extension evidence participates in the saved-plan fingerprint.",
       "see": [],
@@ -22711,6 +23324,17 @@
       }
     },
     {
+      "name": "parseDependencyDeclaration",
+      "description": "Separate an npm alias into its registry package and version range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/parseDependencyDeclaration.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveAllowedVersions",
       "description": "Apply the canonical Renovate ownership rules to one external package.\n\nReturns the semver range of allowed versions, or undefined when another owner updates it.\nAnkhorage packages are always unrestricted. The rules mirror the `default.json` preset of\n`ankhorage/renovate`.",
       "see": [],
@@ -22761,18 +23385,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
-        "line": 15,
-        "column": 1
-      }
-    },
-    {
-      "name": "parseDeclaration",
-      "description": "Separate an npm alias into its registry package and version range.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
-        "line": 35,
+        "line": 13,
         "column": 1
       }
     },
@@ -22783,7 +23396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
-        "line": 46,
+        "line": 33,
         "column": 1
       }
     },
@@ -23217,6 +23830,14 @@
     },
     {
       "kind": "export",
+      "name": "planReleaseOrder",
+      "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts",
+      "symbolName": "planReleaseOrder",
+      "description": "Plan consolidated bottom-up update waves from current manifests and published versions.\n\nEach affected repository appears once. Genuine cycles and unpublished internal dependencies are\nreported while unrelated branches still proceed.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "readApmConfigAsync",
       "sourcePath": "src/features/config/adapters/outbound/readApmConfigAsync.ts",
       "symbolName": "readApmConfigAsync",
@@ -23345,6 +23966,11 @@
       {
         "fromPath": "src/apm.ts",
         "toPath": "src/features/plan/domain/validateSavedPlanAsync.ts",
+        "sourcePath": "src/apm.ts"
+      },
+      {
+        "fromPath": "src/apm.ts",
+        "toPath": "src/features/release-order/domain/planReleaseOrder.ts",
         "sourcePath": "src/apm.ts"
       },
       {
@@ -23684,6 +24310,11 @@
       },
       {
         "fromPath": "src/types/public.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/types/public.ts"
+      },
+      {
+        "fromPath": "src/types/public.ts",
         "toPath": "src/types/status-project.ts",
         "sourcePath": "src/types/public.ts"
       },
@@ -23721,6 +24352,11 @@
         "fromPath": "src/types/public.ts",
         "toPath": "src/types/verify.ts",
         "sourcePath": "src/types/public.ts"
+      },
+      {
+        "fromPath": "src/types/release-order.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/types/release-order.ts"
       },
       {
         "fromPath": "src/types/status-inventory.ts",
@@ -25108,6 +25744,66 @@
         "sourcePath": "src/features/plan/domain/validateSavedPlanAsync.ts"
       },
       {
+        "fromPath": "src/features/release-order/domain/buildReleaseEdges.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/features/release-order/domain/buildReleaseEdges.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/buildReleaseEdges.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/release-order/domain/buildReleaseEdges.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "toPath": "src/features/update/domain/parseDependencyDeclaration.ts",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "toPath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toPath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "toPath": "src/features/release-order/domain/buildReleaseEdges.ts",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromPath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "toPath": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
         "fromPath": "src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts",
         "toPath": "src/types/status-project.ts",
         "sourcePath": "src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts"
@@ -25403,6 +26099,11 @@
         "sourcePath": "src/features/update/domain/listReleaseImpactedPackages.ts"
       },
       {
+        "fromPath": "src/features/update/domain/parseDependencyDeclaration.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/parseDependencyDeclaration.ts"
+      },
+      {
         "fromPath": "src/features/update/domain/rewriteDeclaredRange.ts",
         "toPath": "src/types/update-repository.ts",
         "sourcePath": "src/features/update/domain/rewriteDeclaredRange.ts"
@@ -25425,6 +26126,11 @@
       {
         "fromPath": "src/features/update/domain/selectUpdateCandidates.ts",
         "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toPath": "src/features/update/domain/parseDependencyDeclaration.ts",
         "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
       },
       {
@@ -31586,6 +32292,138 @@
         "sourcePath": "src/features/plan/utils/readOptionalTextAsync.ts"
       },
       {
+        "fromSymbol": "src/features/release-order/domain/buildReleaseEdges.ts",
+        "toSymbol": "reaches",
+        "callExpression": "reaches",
+        "sourcePath": "src/features/release-order/domain/buildReleaseEdges.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/collectAffectedRepositories.ts",
+        "toSymbol": "toPendingDeclaration",
+        "callExpression": "toPendingDeclaration",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromSymbol": "collectAffectedRepositories",
+        "toSymbol": "collectAffectedRepositories",
+        "callExpression": "collectAffectedRepositories",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromSymbol": "toPendingDeclaration",
+        "toSymbol": "parseDependencyDeclaration",
+        "callExpression": "parseDependencyDeclaration",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromSymbol": "toPendingDeclaration",
+        "toSymbol": "validRange",
+        "callExpression": "validRange",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromSymbol": "toPendingDeclaration",
+        "toSymbol": "inc",
+        "callExpression": "inc",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromSymbol": "toPendingDeclaration",
+        "toSymbol": "rewriteDeclaredRange",
+        "callExpression": "rewriteDeclaredRange",
+        "sourcePath": "src/features/release-order/domain/collectAffectedRepositories.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "planReleaseOrder",
+        "callExpression": "planReleaseOrder",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "pkg",
+        "callExpression": "pkg",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "runtime",
+        "callExpression": "runtime",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.test.ts",
+        "toSymbol": "waves",
+        "callExpression": "waves",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.test.ts"
+      },
+      {
+        "fromSymbol": "planReleaseOrder",
+        "toSymbol": "collectAffectedRepositories",
+        "callExpression": "collectAffectedRepositories",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "planReleaseOrder",
+        "toSymbol": "buildReleaseEdges",
+        "callExpression": "buildReleaseEdges",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.ts",
+        "toSymbol": "sortedUnique",
+        "callExpression": "sortedUnique",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "planReleaseOrder",
+        "toSymbol": "toWaves",
+        "callExpression": "toWaves",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.ts",
+        "toSymbol": "toBlocker",
+        "callExpression": "toBlocker",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "toWaves",
+        "toSymbol": "toWaves",
+        "callExpression": "toWaves",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "src/features/release-order/domain/planReleaseOrder.ts",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "toBlocker",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
         "fromSymbol": "src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -32475,8 +33313,8 @@
       },
       {
         "fromSymbol": "src/features/update/domain/selectUpdateCandidates.ts",
-        "toSymbol": "parseDeclaration",
-        "callExpression": "parseDeclaration",
+        "toSymbol": "parseDependencyDeclaration",
+        "callExpression": "parseDependencyDeclaration",
         "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
       },
       {
@@ -37828,6 +38666,16 @@
         "sourcePath": "src/features/plan/domain/validateSavedPlanAsync.ts"
       },
       {
+        "fromSymbol": "planReleaseOrder",
+        "toType": "ApmReleaseOrder",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
+        "fromSymbol": "planReleaseOrder",
+        "toType": "ApmReleaseOrderInput",
+        "sourcePath": "src/features/release-order/domain/planReleaseOrder.ts"
+      },
+      {
         "fromSymbol": "statusAsync",
         "toType": "ApmStatusInput",
         "sourcePath": "src/features/status/application/statusAsync.ts"
@@ -38183,8 +39031,18 @@
         "sourcePath": "src/types/status.ts"
       },
       {
+        "fromSymbol": "ApmUpdateDeclaration",
+        "toType": "ApmDependencyKind",
+        "sourcePath": "src/types/update-repository.ts"
+      },
+      {
         "fromSymbol": "ApmUpdateEdit",
         "toType": "ApmDependencyKind",
+        "sourcePath": "src/types/update-repository.ts"
+      },
+      {
+        "fromSymbol": "ApmUpdateManifest",
+        "toType": "ApmUpdateDeclaration",
         "sourcePath": "src/types/update-repository.ts"
       },
       {
@@ -38706,6 +39564,31 @@
         "fromSymbol": "ApmPlanResult",
         "toType": "ApmStatusFinding",
         "sourcePath": "src/types/plan.ts"
+      },
+      {
+        "fromSymbol": "ApmReleasePackage",
+        "toType": "ApmUpdateDeclaration",
+        "sourcePath": "src/types/release-order.ts"
+      },
+      {
+        "fromSymbol": "ApmReleaseOrderInput",
+        "toType": "ApmReleasePackage",
+        "sourcePath": "src/types/release-order.ts"
+      },
+      {
+        "fromSymbol": "ApmReleaseOrderInput",
+        "toType": "Readonly",
+        "sourcePath": "src/types/release-order.ts"
+      },
+      {
+        "fromSymbol": "ApmReleaseOrder",
+        "toType": "ApmReleaseBlocker",
+        "sourcePath": "src/types/release-order.ts"
+      },
+      {
+        "fromSymbol": "ApmReleaseOrder",
+        "toType": "ApmReleaseStep",
+        "sourcePath": "src/types/release-order.ts"
       },
       {
         "fromSymbol": "ApmProjectStatusPort",

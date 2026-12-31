@@ -664,6 +664,26 @@ graph TD
   module_src_features_plan_domain_validateSavedPlanAsync_ts --> module_src_types_status_ts
   module_src_features_plan_utils_readOptionalTextAsync_ts["src/features/plan/utils/readOptionalTextAsync.ts"]
   package__ankhorage_apm -.-> module_src_features_plan_utils_readOptionalTextAsync_ts
+  module_src_features_release_order_domain_buildReleaseEdges_ts["src/features/release-order/domain/buildReleaseEdges.ts"]
+  package__ankhorage_apm -.-> module_src_features_release_order_domain_buildReleaseEdges_ts
+  module_src_features_release_order_domain_buildReleaseEdges_ts --> module_src_types_release_order_ts
+  module_src_features_release_order_domain_buildReleaseEdges_ts --> module_src_types_update_repository_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts["src/features/release-order/domain/collectAffectedRepositories.ts"]
+  package__ankhorage_apm -.-> module_src_features_release_order_domain_collectAffectedRepositories_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_features_update_domain_parseDependencyDeclaration_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_features_update_domain_rewriteDeclaredRange_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_types_release_order_ts
+  module_src_features_release_order_domain_collectAffectedRepositories_ts --> module_src_types_update_repository_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts["src/features/release-order/domain/planReleaseOrder.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_release_order_domain_planReleaseOrder_test_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts --> module_src_features_release_order_domain_planReleaseOrder_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts --> module_src_types_release_order_ts
+  module_src_features_release_order_domain_planReleaseOrder_test_ts --> module_src_types_update_repository_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts["src/features/release-order/domain/planReleaseOrder.ts"]
+  package__ankhorage_apm -.-> module_src_features_release_order_domain_planReleaseOrder_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts --> module_src_features_release_order_domain_buildReleaseEdges_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts --> module_src_features_release_order_domain_collectAffectedRepositories_ts
+  module_src_features_release_order_domain_planReleaseOrder_ts --> module_src_types_release_order_ts
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts["src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts"]
   package__ankhorage_apm -.-> module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts --> module_src_features_apply_composition_applyProjectAsync_ts
@@ -1138,6 +1158,9 @@ graph TD
   module_src_features_update_domain_listReleaseImpactedPackages_ts["src/features/update/domain/listReleaseImpactedPackages.ts"]
   package__ankhorage_apm -.-> module_src_features_update_domain_listReleaseImpactedPackages_ts
   module_src_features_update_domain_listReleaseImpactedPackages_ts --> module_src_types_update_repository_ts
+  module_src_features_update_domain_parseDependencyDeclaration_ts["src/features/update/domain/parseDependencyDeclaration.ts"]
+  package__ankhorage_apm -.-> module_src_features_update_domain_parseDependencyDeclaration_ts
+  module_src_features_update_domain_parseDependencyDeclaration_ts --> module_src_types_update_repository_ts
   module_src_features_update_domain_resolveAllowedVersions_ts["src/features/update/domain/resolveAllowedVersions.ts"]
   package__ankhorage_apm -.-> module_src_features_update_domain_resolveAllowedVersions_ts
   module_src_features_update_domain_rewriteDeclaredRange_ts["src/features/update/domain/rewriteDeclaredRange.ts"]
@@ -1150,6 +1173,7 @@ graph TD
   module_src_features_update_domain_selectUpdateCandidates_test_ts --> module_src_types_update_repository_ts
   module_src_features_update_domain_selectUpdateCandidates_ts["src/features/update/domain/selectUpdateCandidates.ts"]
   package__ankhorage_apm -.-> module_src_features_update_domain_selectUpdateCandidates_ts
+  module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_features_update_domain_parseDependencyDeclaration_ts
   module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_features_update_domain_resolveAllowedVersions_ts
   module_src_features_update_domain_selectUpdateCandidates_ts --> module_src_types_update_repository_ts
   module_src_features_verify_adapters_outbound_createNodeVerifyStepPort_ts["src/features/verify/adapters/outbound/createNodeVerifyStepPort.ts"]
@@ -1218,6 +1242,9 @@ graph TD
   package__ankhorage_apm -.-> module_src_types_public_ts
   module_src_types_registry_ts["src/types/registry.ts"]
   package__ankhorage_apm -.-> module_src_types_registry_ts
+  module_src_types_release_order_ts["src/types/release-order.ts"]
+  package__ankhorage_apm -.-> module_src_types_release_order_ts
+  module_src_types_release_order_ts --> module_src_types_update_repository_ts
   module_src_types_status_inventory_ts["src/types/status-inventory.ts"]
   package__ankhorage_apm -.-> module_src_types_status_inventory_ts
   module_src_types_status_inventory_ts --> module_src_types_status_ts

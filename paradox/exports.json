@@ -6386,6 +6386,51 @@
     "structuredRows": []
   },
   {
+    "name": "ApmReleaseBlocker",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/release-order.ts",
+    "sourceLocation": {
+      "filePath": "src/types/release-order.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "evidence",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "\"cycle\" | \"unavailable-version\" | \"upstream-blocked\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmReleaseEffect",
     "title": null,
     "description": null,
@@ -6406,6 +6451,155 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmReleaseOrder",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/release-order.ts",
+    "sourceLocation": {
+      "filePath": "src/types/release-order.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmReleaseBlocker",
+      "ApmReleaseStep"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "blocked",
+        "kind": "property",
+        "type": "readonly ApmReleaseBlocker[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "waves",
+        "kind": "property",
+        "type": "readonly (readonly ApmReleaseStep[])[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmReleaseOrderInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/release-order.ts",
+    "sourceLocation": {
+      "filePath": "src/types/release-order.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmReleasePackage"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "packages",
+        "kind": "property",
+        "type": "readonly ApmReleasePackage[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "publishedVersions",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "upstream",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmReleasePackage",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/release-order.ts",
+    "sourceLocation": {
+      "filePath": "src/types/release-order.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateDeclaration"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "declarations",
+        "kind": "property",
+        "type": "readonly ApmUpdateDeclaration[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "isPrivate",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifestPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -6483,6 +6677,58 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmReleaseStep",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/release-order.ts",
+    "sourceLocation": {
+      "filePath": "src/types/release-order.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dependencies",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "releases",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "waitsFor",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -7549,6 +7795,53 @@
     "structuredRows": []
   },
   {
+    "name": "ApmUpdateDeclaration",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 23,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmDependencyKind"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "ApmDependencyKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmUpdateDescriptor",
     "title": null,
     "description": null,
@@ -7926,6 +8219,60 @@
         "kind": "property",
         "type": "readonly ApmUnsupportedSourceHistory[]",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateManifest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateDeclaration"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "declarations",
+        "kind": "property",
+        "type": "readonly ApmUpdateDeclaration[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "isPrivate",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifestPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": false,
         "description": null
       }
     ],
@@ -9070,6 +9417,46 @@
           }
         ],
         "returnType": "Promise<ApmPlanResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "planReleaseOrder",
+    "title": null,
+    "description": "Plan consolidated bottom-up update waves from current manifests and published versions.\n\nEach affected repository appears once. Genuine cycles and unpublished internal dependencies are\nreported while unrelated branches still proceed.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/release-order/domain/planReleaseOrder.ts",
+    "sourceLocation": {
+      "filePath": "src/features/release-order/domain/planReleaseOrder.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmReleaseOrder",
+      "ApmReleaseOrderInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmReleaseOrderInput) => ApmReleaseOrder",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmReleaseOrderInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ApmReleaseOrder",
         "returnDescription": null
       }
     ],
