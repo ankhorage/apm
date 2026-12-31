@@ -23,5 +23,6 @@ export { createNpmRegistryAvailabilityPort } from './features/status/adapters/ou
 export { inspectDependencyInventoryAsync } from './features/status/adapters/outbound/inspectDependencyInventoryAsync.js';
 export { statusProjectAsync } from './features/status/composition/statusProjectAsync.js';
 export { resolveNpmExtensionArtifactIdentityAsync } from './features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.js';
+export { updateRepositoryProjectAsync } from './features/update/composition/updateRepositoryProjectAsync.js';
 export { verifyProjectAsync } from './features/verify/composition/verifyProjectAsync.js';
 export type * from './types/public.js';
