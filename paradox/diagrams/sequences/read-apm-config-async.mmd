@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant participant_apmConfigPath as apmConfigPath
+  participant participant_homedir as homedir
+  participant participant_isMissingPathError as isMissingPathError
+  participant participant_isRecord as isRecord
+  participant participant_parseApmConfig as parseApmConfig
+  participant participant_readApmConfigAsync as readApmConfigAsync
+  participant participant_readFile as readFile
+  participant_readApmConfigAsync->>participant_apmConfigPath: apmConfigPath()
+  participant_apmConfigPath->>participant_homedir: homedir()
+  participant_homedir-->>participant_apmConfigPath: return
+  participant_apmConfigPath-->>participant_readApmConfigAsync: return
+  participant_readApmConfigAsync->>participant_parseApmConfig: parseApmConfig()
+  participant_parseApmConfig->>participant_isRecord: isRecord()
+  participant_isRecord-->>participant_parseApmConfig: return
+  participant_parseApmConfig-->>participant_readApmConfigAsync: return
+  participant_readApmConfigAsync->>participant_readFile: readFile()
+  participant_readFile-->>participant_readApmConfigAsync: return
+  participant_readApmConfigAsync->>participant_isMissingPathError: isMissingPathError()
+  participant_isMissingPathError-->>participant_readApmConfigAsync: return

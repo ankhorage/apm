@@ -514,6 +514,18 @@ Source: `src/types/update-validation.ts:79:1`
 | checksum | property | `string` | yes |  |
 | id | property | `string` | yes |  |
 
+## ApmConfig
+
+Kind: `type`
+Module: `src/types/apm-config.ts`
+Source: `src/types/apm-config.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| repositories | property | `readonly string[]` | yes |  |
+
 ## ApmDependencyDeclaration
 
 Kind: `type`
@@ -2386,7 +2398,7 @@ Compose durable Node execution/recovery adapters behind the shared headless appl
 
 Kind: `function`
 Module: `src/cli/createCliProvider.ts`
-Source: `src/cli/createCliProvider.ts:13:1`
+Source: `src/cli/createCliProvider.ts:14:1`
 
 Create the thin Ankh command provider over the same standalone APM command adapter.
 
@@ -2463,6 +2475,20 @@ Inspect package declarations, lock instances, and installed state without runnin
   - input: `{ readonly inspection: ProjectInspection; }`
   - returns: `Promise<ApmDependencyInventory>`
 
+## parseApmConfig
+
+Kind: `function`
+Module: `src/features/config/domain/parseApmConfig.ts`
+Source: `src/features/config/domain/parseApmConfig.ts:8:1`
+
+Parse the shared APM configuration JSON and reject anything except repository identities.
+
+### Signatures
+
+- `(text: string) => ApmConfig`
+  - text: `string`
+  - returns: `ApmConfig`
+
 ## planAsync
 
 Kind: `function`
@@ -2492,6 +2518,20 @@ Compose project status and native Node planning adapters behind the shared headl
   - input: `ApmPlanProjectInput`
   - options: `ApmPlanProjectOptions` (optional)
   - returns: `Promise<ApmPlanResult>`
+
+## readApmConfigAsync
+
+Kind: `function`
+Module: `src/features/config/adapters/outbound/readApmConfigAsync.ts`
+Source: `src/features/config/adapters/outbound/readApmConfigAsync.ts:10:1`
+
+Read the persisted APM configuration; a missing file is an empty selection.
+
+### Signatures
+
+- `(filePath?: string) => Promise<ApmConfig>`
+  - filePath: `string` (optional)
+  - returns: `Promise<ApmConfig>`
 
 ## resolveMigrationPath
 
