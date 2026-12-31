@@ -9,6 +9,7 @@ export type {
   ApmRegistryFetch,
   ApmRegistryRequestOptions,
 } from './registry.js';
+export type * from './release-order.js';
 export type * from './status-project.js';
 export type {
   ApmAvailabilityEvidence,
@@ -51,7 +52,9 @@ export type {
 export type * from './update-extension.js';
 export type * from './update-protocol.js';
 export type {
+  ApmUpdateDeclaration,
   ApmUpdateEdit,
+  ApmUpdateManifest,
   ApmUpdateRepositoryInput,
   ApmUpdateRepositoryResult,
   ApmUpdateSelector,
