@@ -140,6 +140,21 @@
         },
         "label": "Verify project updates",
         "description": "Verify the applied dependency graph, migrations, projections, and required checks."
+      },
+      {
+        "id": "apm.config",
+        "owner": "@ankhorage/apm",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Configure managed repositories",
+        "description": "Select the GitHub repositories managed automatically by APM."
       }
     ]
   },
@@ -167,6 +182,7 @@
   "dependencies": {
     "@ankhorage/contracts": "^31.17.0",
     "@ankhorage/project-detector": "^0.3.7",
+    "@ankhorage/repository": "^0.15.42",
     "@ankhorage/utility": "^1.15.2",
     "jsonc-parser": "^3.3.1",
     "semver": "^7.8.6",
@@ -183,8 +199,8 @@
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.69",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/devtools": "^4.0.73",
-    "@ankhorage/paradox": "^0.1.26",
+    "@ankhorage/devtools": "^4.0.74",
+    "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/semver": "^7.8.0",

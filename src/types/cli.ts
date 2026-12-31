@@ -1,7 +1,8 @@
-type ApmOperation = 'apply' | 'plan' | 'status' | 'verify';
+type ApmOperation = 'apply' | 'config' | 'plan' | 'status' | 'verify';
 
 export interface ApmCliContext {
   readonly cwd: string;
+  readonly env?: Readonly<Record<string, string | undefined>>;
   readonly writeStderr: (text: string) => void;
   readonly writeStdout: (text: string) => void;
 }

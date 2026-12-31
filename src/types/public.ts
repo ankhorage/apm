@@ -1,3 +1,4 @@
+export type { ApmConfig } from './apm-config.js';
 export type * from './apply-project.js';
 export type * from './apply.js';
 export type * from './extension-artifact.js';
