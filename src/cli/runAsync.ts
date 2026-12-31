@@ -2,18 +2,21 @@
 import type { ApmCliContext } from '../types/cli.js';
 
 import { apply } from './commands/apply.js';
+import { config } from './commands/config.js';
 import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';
 import { verify } from './commands/verify.js';
 
 /***
- * Run standalone `apm status|plan|apply|verify` commands.
+ * Run standalone `apm status|plan|apply|verify|config` commands.
  *
  * Exit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for
  * blocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6
  * when explicit recovery is required. `--json` requests stable machine-readable command output.
  * Apply starts from `--plan <plan.json>` or resumes with `--resume <operationId> [directory]`;
  * verify selects a durable operation with `--operation <operationId> [directory]`.
+ * `apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and
+ * saves them to `~/.ankh/apm.config.json`.
  * @readme
  */
 export async function runAsync(argv: readonly string[], context: ApmCliContext): Promise<number> {
@@ -27,6 +30,7 @@ export async function runAsync(argv: readonly string[], context: ApmCliContext):
     if (command === 'plan') return plan.executeAsync(args, context);
     if (command === 'apply') return apply.executeAsync(args, context);
     if (command === 'verify') return verify.executeAsync(args, context);
+    if (command === 'config') return await config.executeAsync(args, context);
     throw new Error(`Unknown command: ${command}`);
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
@@ -39,6 +43,7 @@ const HELP_TEXT = `Usage:
   apm plan [directory] [--json] [--offline]
   apm apply (--plan <plan.json> | --resume <operationId> [directory]) [--json] [--allow-owner-code] [--allow-lifecycle-scripts] [--allow-external-effects]
   apm verify --operation <operationId> [directory] [--json]
+  apm config
 
 Exit codes:
   0 success

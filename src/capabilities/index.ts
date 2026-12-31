@@ -36,4 +36,12 @@ export const CAPABILITIES = [
     description:
       'Verify the applied dependency graph, migrations, projections, and required checks.',
   },
+  {
+    id: 'apm.config',
+    owner: '@ankhorage/apm',
+    access: ['invoke'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Configure managed repositories',
+    description: 'Select the GitHub repositories managed automatically by APM.',
+  },
 ] as const satisfies readonly Capability[];
