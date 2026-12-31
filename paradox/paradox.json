@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.128",
+      "value": "v0.8.129",
       "color": "cb3837"
     },
     {
@@ -261,12 +261,16 @@
         "ApmUpdateDescriptorSchemaVersion",
         "ApmUpdateDescriptorValidationInput",
         "ApmUpdateDescriptorValidationResult",
+        "ApmUpdateEdit",
         "ApmUpdateExtension",
         "ApmUpdateHistoryDescriptor",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolBlocker",
         "ApmUpdateProtocolBlockerCode",
         "ApmUpdateProtocolVersion",
+        "ApmUpdateRepositoryInput",
+        "ApmUpdateRepositoryResult",
+        "ApmUpdateSelector",
         "ApmVerifyCheckKind",
         "ApmVerifyCheckResult",
         "ApmVerifyCheckStatus",
@@ -2774,6 +2778,135 @@
       ]
     },
     {
+      "path": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "readUpdateManifestsAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/status.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "resolveUpdateTargetsAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/runPackageManagerCommandAsync.ts"
+      ],
+      "exports": [
+        "runUpdateCommandAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "writeUpdateEditsAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/application/updateRepositoryAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/application/updateRepositoryAsync.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/update/application/updateRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "src/features/update/domain/rewriteDeclaredRange.ts",
+        "src/features/update/domain/selectUpdateCandidates.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "updateRepositoryAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
+        "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+        "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "src/features/update/application/updateRepositoryAsync.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "updateRepositoryProjectAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/domain/listReleaseImpactedPackages.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "listReleaseImpactedPackages"
+      ]
+    },
+    {
+      "path": "src/features/update/domain/resolveAllowedVersions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveAllowedVersions"
+      ]
+    },
+    {
+      "path": "src/features/update/domain/rewriteDeclaredRange.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "rewriteDeclaredRange"
+      ]
+    },
+    {
+      "path": "src/features/update/domain/selectUpdateCandidates.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/domain/rewriteDeclaredRange.ts",
+        "src/features/update/domain/selectUpdateCandidates.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/update/domain/selectUpdateCandidates.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/domain/resolveAllowedVersions.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "selectUpdateCandidates"
+      ]
+    },
+    {
       "path": "src/features/verify/adapters/outbound/createNodeVerifyStepPort.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2983,12 +3116,16 @@
         "ApmUpdateDescriptorSchemaVersion",
         "ApmUpdateDescriptorValidationInput",
         "ApmUpdateDescriptorValidationResult",
+        "ApmUpdateEdit",
         "ApmUpdateExtension",
         "ApmUpdateHistoryDescriptor",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolBlocker",
         "ApmUpdateProtocolBlockerCode",
         "ApmUpdateProtocolVersion",
+        "ApmUpdateRepositoryInput",
+        "ApmUpdateRepositoryResult",
+        "ApmUpdateSelector",
         "ApmVerifyCheckKind",
         "ApmVerifyCheckResult",
         "ApmVerifyCheckStatus",
@@ -3014,6 +3151,7 @@
         "resolveNpmExtensionArtifactIdentityAsync",
         "statusAsync",
         "statusProjectAsync",
+        "updateRepositoryProjectAsync",
         "validatePackageUpdateMetadata",
         "validateSavedPlanAsync",
         "validateUpdateDescriptor",
@@ -3359,12 +3497,16 @@
         "ApmUpdateDescriptorSchemaVersion",
         "ApmUpdateDescriptorValidationInput",
         "ApmUpdateDescriptorValidationResult",
+        "ApmUpdateEdit",
         "ApmUpdateExtension",
         "ApmUpdateHistoryDescriptor",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolBlocker",
         "ApmUpdateProtocolBlockerCode",
         "ApmUpdateProtocolVersion",
+        "ApmUpdateRepositoryInput",
+        "ApmUpdateRepositoryResult",
+        "ApmUpdateSelector",
         "ApmVerifyCheckKind",
         "ApmVerifyCheckResult",
         "ApmVerifyCheckStatus",
@@ -3529,6 +3671,23 @@
         "ApmUpdateHistoryDescriptor",
         "ApmUpdateOwnerIdentity",
         "ApmUpdateProtocolVersion"
+      ]
+    },
+    {
+      "path": "src/types/update-repository.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/status.ts"
+      ],
+      "exports": [
+        "ApmUpdateCandidate",
+        "ApmUpdateDeclaration",
+        "ApmUpdateEdit",
+        "ApmUpdateManifest",
+        "ApmUpdateRepositoryInput",
+        "ApmUpdateRepositoryPorts",
+        "ApmUpdateRepositoryResult",
+        "ApmUpdateSelector"
       ]
     },
     {
@@ -11389,6 +11548,67 @@
       "structuredRows": []
     },
     {
+      "name": "ApmUpdateEdit",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/update-repository.ts",
+      "sourceLocation": {
+        "filePath": "src/types/update-repository.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmDependencyKind"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "ApmDependencyKind",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "manifestPath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "range",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targetRange",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApmUpdateExtension",
       "title": null,
       "description": null,
@@ -11625,6 +11845,130 @@
       "sourceLocation": {
         "filePath": "src/types/update-protocol.ts",
         "line": 1,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmUpdateRepositoryInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/update-repository.ts",
+      "sourceLocation": {
+        "filePath": "src/types/update-repository.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmUpdateSelector"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rootPath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selector",
+          "kind": "property",
+          "type": "ApmUpdateSelector",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmUpdateRepositoryResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/update-repository.ts",
+      "sourceLocation": {
+        "filePath": "src/types/update-repository.ts",
+        "line": 43,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmUpdateEdit"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "changedFiles",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "edits",
+          "kind": "property",
+          "type": "readonly ApmUpdateEdit[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ownerBoundaries",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "releasedPackages",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmUpdateSelector",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/update-repository.ts",
+      "sourceLocation": {
+        "filePath": "src/types/update-repository.ts",
+        "line": 3,
         "column": 1
       },
       "exportPaths": [
@@ -12723,6 +13067,45 @@
             }
           ],
           "returnType": "Promise<ApmStatusResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "updateRepositoryProjectAsync",
+      "title": null,
+      "description": "Update one Bun repository checkout with its own released toolchain.\n\nThe checkout must be clean, installed and disposable: a failure leaves a partial candidate that\nthe caller discards.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmUpdateRepositoryInput",
+        "ApmUpdateRepositoryResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ApmUpdateRepositoryInput) => Promise<ApmUpdateRepositoryResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ApmUpdateRepositoryInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<ApmUpdateRepositoryResult>",
           "returnDescription": null
         }
       ],
@@ -22152,6 +22535,259 @@
       }
     },
     {
+      "name": "readUpdateManifestsAsync",
+      "description": "Read the direct declarations of every package manifest detected in the repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "toManifestDeclarations",
+      "description": "Collect the declarations of every supported manifest section.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "toDeclarations",
+      "description": "Keep the string-valued declarations of one manifest section.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveUpdateTargetsAsync",
+      "description": "Resolve the newest stable published version each candidate may use.\n\nThe registry's latest tag wins; a policy cap below it selects the newest version inside the cap.\nMissing evidence fails the whole operation so it cannot be mistaken for being current.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "runUpdateCommandAsync",
+      "description": "Run one candidate command with lifecycle scripts disabled and fail with its diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeUpdateEditsAsync",
+      "description": "Rewrite only the selected ranges while preserving each manifest's formatting.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "input",
+      "description": "Describe one update request for the fixture repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "fakeRepository",
+      "description": "Keep one package manifest in memory and record the toolchain calls.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "manifest",
+      "description": "Project the recorded edits onto the fixture manifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateRepositoryAsync",
+      "description": "Build one candidate: manifests, lockfile, managed synchronization and the required Changeset.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/application/updateRepositoryAsync.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "listRootUpdateNames",
+      "description": "Name the dependencies the root package installs itself.\n\nNaming a peer-only or workspace-only package to `bun update` would add it to the root manifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/application/updateRepositoryAsync.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "findOwnerBoundaries",
+      "description": "Report the Bun literals only the Rules owner path may update, instead of editing them here.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/application/updateRepositoryAsync.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateRepositoryProjectAsync",
+      "description": "Update one Bun repository checkout with its own released toolchain.\n\nThe checkout must be clean, installed and disposable: a failure leaves a partial candidate that\nthe caller discards.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "bunAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "line": 25,
+        "column": 9
+      }
+    },
+    {
+      "name": "listReleaseImpactedPackages",
+      "description": "Name the publishable packages whose runtime, optional or peer declarations changed.\n\nDevelopment-only and lockfile-only changes, and private applications, do not require a release.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "publishedSurface",
+      "description": "Serialize the declarations consumers of a published package can observe.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAllowedVersions",
+      "description": "Apply the canonical Renovate ownership rules to one external package.\n\nReturns the semver range of allowed versions, or undefined when another owner updates it.\nAnkhorage packages are always unrestricted. The rules mirror the `default.json` preset of\n`ankhorage/renovate`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/resolveAllowedVersions.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStudioPlatformPackage",
+      "description": "Recognize the Expo platform packages which the Studio owner rollout updates itself.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/resolveAllowedVersions.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "rewriteDeclaredRange",
+      "description": "Move one declaration to the target version without downgrading it.\n\nCaret, tilde and exact declarations keep their form. Peer declarations are widened so previously\nsupported versions stay supported.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "nextVersionRange",
+      "description": "Compute the semver range which admits the target in the style of the current declaration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectUpdateCandidates",
+      "description": "Select existing direct registry declarations matched by the selector and allowed by policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseDeclaration",
+      "description": "Separate an npm alias into its registry package and version range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesSelector",
+      "description": "Decide whether one declaration belongs to the requested update.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
       "name": "createNodeVerifyStepPort",
       "description": "Create Node verification adapters for local postconditions plus an optional trusted owner verifier.",
       "see": [],
@@ -22621,6 +23257,14 @@
     },
     {
       "kind": "export",
+      "name": "updateRepositoryProjectAsync",
+      "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+      "symbolName": "updateRepositoryProjectAsync",
+      "description": "Update one Bun repository checkout with its own released toolchain.\n\nThe checkout must be clean, installed and disposable: a failure leaves a partial candidate that\nthe caller discards.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "validatePackageUpdateMetadata",
       "sourcePath": "src/features/update-protocol/domain/validatePackageUpdateMetadata.ts",
       "symbolName": "validatePackageUpdateMetadata",
@@ -22806,6 +23450,11 @@
       {
         "fromPath": "src/nodeApm.ts",
         "toPath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.ts",
+        "sourcePath": "src/nodeApm.ts"
+      },
+      {
+        "fromPath": "src/nodeApm.ts",
+        "toPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
         "sourcePath": "src/nodeApm.ts"
       },
       {
@@ -23055,6 +23704,11 @@
       },
       {
         "fromPath": "src/types/public.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/types/public.ts"
+      },
+      {
+        "fromPath": "src/types/public.ts",
         "toPath": "src/types/update-validation.ts",
         "sourcePath": "src/types/public.ts"
       },
@@ -23087,6 +23741,11 @@
         "fromPath": "src/types/update-extension.ts",
         "toPath": "src/types/update-validation.ts",
         "sourcePath": "src/types/update-extension.ts"
+      },
+      {
+        "fromPath": "src/types/update-repository.ts",
+        "toPath": "src/types/status.ts",
+        "sourcePath": "src/types/update-repository.ts"
       },
       {
         "fromPath": "src/types/update-validation.ts",
@@ -24672,6 +25331,106 @@
         "fromPath": "src/features/status/utils/readInstalledPackageVersionAsync.ts",
         "toPath": "src/types/status.ts",
         "sourcePath": "src/features/status/utils/readInstalledPackageVersionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toPath": "src/features/update/application/updateRepositoryAsync.ts",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/update/application/updateRepositoryAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/application/updateRepositoryAsync.ts",
+        "toPath": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/application/updateRepositoryAsync.ts",
+        "toPath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/application/updateRepositoryAsync.ts",
+        "toPath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "toPath": "src/features/update/application/updateRepositoryAsync.ts",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/listReleaseImpactedPackages.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/rewriteDeclaredRange.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toPath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toPath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toPath": "src/features/update/domain/resolveAllowedVersions.ts",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
       },
       {
         "fromPath": "src/features/update-protocol/application/executeMigrationExtensionAsync.ts",
@@ -26347,6 +27106,36 @@
         "fromPath": "src/features/status/adapters/outbound/resolveBunRequiredPackageIds.ts",
         "toPath": "src/features/status/utils/declarationResolutionKey.ts",
         "sourcePath": "src/features/status/adapters/outbound/resolveBunRequiredPackageIds.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toPath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "toPath": "src/types/status.ts",
+        "sourcePath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+        "toPath": "src/utils/runPackageManagerCommandAsync.ts",
+        "sourcePath": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
       },
       {
         "fromPath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.test.ts",
@@ -31427,6 +32216,288 @@
         "sourcePath": "src/features/status/utils/readStringEntries.ts"
       },
       {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toSymbol": "fakeRepository",
+        "callExpression": "fakeRepository",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toSymbol": "updateRepositoryAsync",
+        "callExpression": "updateRepositoryAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toSymbol": "input",
+        "callExpression": "input",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readManifestsAsync",
+        "toSymbol": "manifest",
+        "callExpression": "manifest",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "listChangedFilesAsync",
+        "callExpression": "ports.listChangedFilesAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "readManifestsAsync",
+        "callExpression": "ports.readManifestsAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "findOwnerBoundaries",
+        "callExpression": "findOwnerBoundaries",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "selectUpdateCandidates",
+        "callExpression": "selectUpdateCandidates",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "resolveTargetsAsync",
+        "callExpression": "ports.resolveTargetsAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/application/updateRepositoryAsync.ts",
+        "toSymbol": "rewriteDeclaredRange",
+        "callExpression": "rewriteDeclaredRange",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "writeEditsAsync",
+        "callExpression": "ports.writeEditsAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "updateLockfileAsync",
+        "callExpression": "ports.updateLockfileAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "listRootUpdateNames",
+        "callExpression": "listRootUpdateNames",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "synchronizeAsync",
+        "callExpression": "ports.synchronizeAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "listReleaseImpactedPackages",
+        "callExpression": "listReleaseImpactedPackages",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "createChangesetAsync",
+        "callExpression": "ports.createChangesetAsync",
+        "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryProjectAsync",
+        "toSymbol": "createNpmRegistryAvailabilityPort",
+        "callExpression": "createNpmRegistryAvailabilityPort",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "bunAsync",
+        "toSymbol": "runUpdateCommandAsync",
+        "callExpression": "runUpdateCommandAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryProjectAsync",
+        "toSymbol": "updateRepositoryAsync",
+        "callExpression": "updateRepositoryAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "listChangedFilesAsync",
+        "toSymbol": "runUpdateCommandAsync",
+        "callExpression": "runUpdateCommandAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readManifestsAsync",
+        "toSymbol": "readUpdateManifestsAsync",
+        "callExpression": "readUpdateManifestsAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveTargetsAsync",
+        "toSymbol": "resolveUpdateTargetsAsync",
+        "callExpression": "resolveUpdateTargetsAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "writeEditsAsync",
+        "toSymbol": "writeUpdateEditsAsync",
+        "callExpression": "writeUpdateEditsAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "updateLockfileAsync",
+        "toSymbol": "bunAsync",
+        "callExpression": "bunAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "synchronizeAsync",
+        "toSymbol": "bunAsync",
+        "callExpression": "bunAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "createChangesetAsync",
+        "toSymbol": "bunAsync",
+        "callExpression": "bunAsync",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "toSymbol": "publishedSurface",
+        "callExpression": "publishedSurface",
+        "sourcePath": "src/features/update/domain/listReleaseImpactedPackages.ts"
+      },
+      {
+        "fromSymbol": "resolveAllowedVersions",
+        "toSymbol": "isStudioPlatformPackage",
+        "callExpression": "isStudioPlatformPackage",
+        "sourcePath": "src/features/update/domain/resolveAllowedVersions.ts"
+      },
+      {
+        "fromSymbol": "resolveAllowedVersions",
+        "toSymbol": "minVersion",
+        "callExpression": "minVersion",
+        "sourcePath": "src/features/update/domain/resolveAllowedVersions.ts"
+      },
+      {
+        "fromSymbol": "resolveAllowedVersions",
+        "toSymbol": "major",
+        "callExpression": "major",
+        "sourcePath": "src/features/update/domain/resolveAllowedVersions.ts"
+      },
+      {
+        "fromSymbol": "resolveAllowedVersions",
+        "toSymbol": "minor",
+        "callExpression": "minor",
+        "sourcePath": "src/features/update/domain/resolveAllowedVersions.ts"
+      },
+      {
+        "fromSymbol": "rewriteDeclaredRange",
+        "toSymbol": "minVersion",
+        "callExpression": "minVersion",
+        "sourcePath": "src/features/update/domain/rewriteDeclaredRange.ts"
+      },
+      {
+        "fromSymbol": "rewriteDeclaredRange",
+        "toSymbol": "lt",
+        "callExpression": "lt",
+        "sourcePath": "src/features/update/domain/rewriteDeclaredRange.ts"
+      },
+      {
+        "fromSymbol": "rewriteDeclaredRange",
+        "toSymbol": "nextVersionRange",
+        "callExpression": "nextVersionRange",
+        "sourcePath": "src/features/update/domain/rewriteDeclaredRange.ts"
+      },
+      {
+        "fromSymbol": "nextVersionRange",
+        "toSymbol": "satisfies",
+        "callExpression": "satisfies",
+        "sourcePath": "src/features/update/domain/rewriteDeclaredRange.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toSymbol": "selectUpdateCandidates",
+        "callExpression": "selectUpdateCandidates",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.test.ts",
+        "toSymbol": "rewriteDeclaredRange",
+        "callExpression": "rewriteDeclaredRange",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toSymbol": "parseDeclaration",
+        "callExpression": "parseDeclaration",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toSymbol": "validRange",
+        "callExpression": "validRange",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toSymbol": "matchesSelector",
+        "callExpression": "matchesSelector",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/selectUpdateCandidates.ts",
+        "toSymbol": "resolveAllowedVersions",
+        "callExpression": "resolveAllowedVersions",
+        "sourcePath": "src/features/update/domain/selectUpdateCandidates.ts"
+      },
+      {
         "fromSymbol": "executeMigrationExtensionAsync",
         "toSymbol": "validateMigrationPlanResult",
         "callExpression": "validateMigrationPlanResult",
@@ -36425,6 +37496,96 @@
         "sourcePath": "src/features/status/adapters/outbound/resolveBunRequiredPackageIds.ts"
       },
       {
+        "fromSymbol": "readUpdateManifestsAsync",
+        "toSymbol": "inspectApmProjectAsync",
+        "callExpression": "inspectApmProjectAsync",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toSymbol": "toManifestDeclarations",
+        "callExpression": "toManifestDeclarations",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toSymbol": "toDeclarations",
+        "callExpression": "toDeclarations",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "toDeclarations",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveUpdateTargetsAsync",
+        "toSymbol": "queryAvailabilityAsync",
+        "callExpression": "registry.queryAvailabilityAsync",
+        "sourcePath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "toSymbol": "satisfies",
+        "callExpression": "satisfies",
+        "sourcePath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"
+      },
+      {
+        "fromSymbol": "runUpdateCommandAsync",
+        "toSymbol": "runPackageManagerCommandAsync",
+        "callExpression": "runPackageManagerCommandAsync",
+        "sourcePath": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "writeUpdateEditsAsync",
+        "toSymbol": "groupBy",
+        "callExpression": "groupBy",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "toSymbol": "resolvePathWithinRoot",
+        "callExpression": "resolvePathWithinRoot",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "toSymbol": "applyEdits",
+        "callExpression": "applyEdits",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "toSymbol": "modify",
+        "callExpression": "modify",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"
+      },
+      {
         "fromSymbol": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -37020,6 +38181,21 @@
         "fromSymbol": "ApmStatusResult",
         "toType": "ApmStatusProjectSummary",
         "sourcePath": "src/types/status.ts"
+      },
+      {
+        "fromSymbol": "ApmUpdateEdit",
+        "toType": "ApmDependencyKind",
+        "sourcePath": "src/types/update-repository.ts"
+      },
+      {
+        "fromSymbol": "ApmUpdateRepositoryInput",
+        "toType": "ApmUpdateSelector",
+        "sourcePath": "src/types/update-repository.ts"
+      },
+      {
+        "fromSymbol": "ApmUpdateRepositoryResult",
+        "toType": "ApmUpdateEdit",
+        "sourcePath": "src/types/update-repository.ts"
       },
       {
         "fromSymbol": "ApmApplyProjectOptions",
@@ -38120,6 +39296,16 @@
         "fromSymbol": "resolveNpmExtensionArtifactIdentityAsync",
         "toType": "ApmRegistryRequestOptions",
         "sourcePath": "src/features/update-protocol/adapters/outbound/resolveNpmExtensionArtifactIdentityAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryProjectAsync",
+        "toType": "ApmUpdateRepositoryInput",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "updateRepositoryProjectAsync",
+        "toType": "ApmUpdateRepositoryResult",
+        "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
       },
       {
         "fromSymbol": "verifyProjectAsync",

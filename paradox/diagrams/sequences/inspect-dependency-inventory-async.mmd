@@ -1,9 +1,21 @@
 sequenceDiagram
   participant participant_discoverInstallRootsAsync as discoverInstallRootsAsync
+  participant participant_inspectApmProjectAsync as inspectApmProjectAsync
   participant participant_inspectDependencyInventoryAsync as inspectDependencyInventoryAsync
+  participant participant_inspectProjectAsync as inspectProjectAsync
+  participant participant_manifest as manifest
   participant participant_noJavaScriptInventory as noJavaScriptInventory
   participant participant_readManifestsAsync as readManifestsAsync
+  participant participant_readUpdateManifestsAsync as readUpdateManifestsAsync
   participant_inspectDependencyInventoryAsync->>participant_readManifestsAsync: readManifestsAsync()
+  participant_readManifestsAsync->>participant_manifest: manifest()
+  participant_manifest-->>participant_readManifestsAsync: return
+  participant_readManifestsAsync->>participant_readUpdateManifestsAsync: readUpdateManifestsAsync()
+  participant_readUpdateManifestsAsync->>participant_inspectApmProjectAsync: inspectApmProjectAsync()
+  participant_inspectApmProjectAsync->>participant_inspectProjectAsync: inspectProjectAsync()
+  participant_inspectProjectAsync-->>participant_inspectApmProjectAsync: return
+  participant_inspectApmProjectAsync-->>participant_readUpdateManifestsAsync: return
+  participant_readUpdateManifestsAsync-->>participant_readManifestsAsync: return
   participant_readManifestsAsync-->>participant_inspectDependencyInventoryAsync: return
   participant_inspectDependencyInventoryAsync->>participant_noJavaScriptInventory: noJavaScriptInventory()
   participant_noJavaScriptInventory-->>participant_inspectDependencyInventoryAsync: return

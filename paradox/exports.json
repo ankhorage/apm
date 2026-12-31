@@ -7768,6 +7768,67 @@
     "structuredRows": []
   },
   {
+    "name": "ApmUpdateEdit",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmDependencyKind"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "ApmDependencyKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifestPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetRange",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmUpdateExtension",
     "title": null,
     "description": null,
@@ -8004,6 +8065,130 @@
     "sourceLocation": {
       "filePath": "src/types/update-protocol.ts",
       "line": 1,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateRepositoryInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateSelector"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rootPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selector",
+        "kind": "property",
+        "type": "ApmUpdateSelector",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateRepositoryResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateEdit"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "changedFiles",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "edits",
+        "kind": "property",
+        "type": "readonly ApmUpdateEdit[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ownerBoundaries",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "releasedPackages",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmUpdateSelector",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/update-repository.ts",
+    "sourceLocation": {
+      "filePath": "src/types/update-repository.ts",
+      "line": 3,
       "column": 1
     },
     "exportPaths": [
@@ -9102,6 +9287,45 @@
           }
         ],
         "returnType": "Promise<ApmStatusResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "updateRepositoryProjectAsync",
+    "title": null,
+    "description": "Update one Bun repository checkout with its own released toolchain.\n\nThe checkout must be clean, installed and disposable: a failure leaves a partial candidate that\nthe caller discards.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateRepositoryInput",
+      "ApmUpdateRepositoryResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmUpdateRepositoryInput) => Promise<ApmUpdateRepositoryResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmUpdateRepositoryInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmUpdateRepositoryResult>",
         "returnDescription": null
       }
     ],
