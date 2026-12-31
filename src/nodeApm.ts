@@ -4,6 +4,7 @@ export {
   applyAsync,
   parseApmConfig,
   planAsync,
+  planReleaseOrder,
   resolveMigrationPath,
   statusAsync,
   validatePackageUpdateMetadata,
