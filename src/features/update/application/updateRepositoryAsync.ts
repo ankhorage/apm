@@ -1,4 +1,5 @@
 import type {
+  ApmUpdateCandidate,
   ApmUpdateEdit,
   ApmUpdateManifest,
   ApmUpdateRepositoryInput,
@@ -35,7 +36,7 @@ export async function updateRepositoryAsync(
   });
 
   await ports.writeEditsAsync(edits);
-  await ports.updateLockfileAsync([...new Set(candidates.map(({ name }) => name))].sort());
+  await ports.updateLockfileAsync(listRootUpdateNames(candidates));
   await ports.synchronizeAsync({
     toolchainChanged: edits.some(({ name }) => name === '@ankhorage/devtools'),
   });
@@ -51,6 +52,21 @@ export async function updateRepositoryAsync(
     ownerBoundaries,
     releasedPackages,
   };
+}
+
+/***
+ * Name the dependencies the root package installs itself.
+ *
+ * Naming a peer-only or workspace-only package to `bun update` would add it to the root manifest.
+ */
+function listRootUpdateNames(candidates: readonly ApmUpdateCandidate[]): readonly string[] {
+  const names = candidates
+    .filter(
+      ({ kind, manifestPath }) =>
+        manifestPath === 'package.json' && kind !== 'peer' && kind !== 'peer-optional',
+    )
+    .map(({ name }) => name);
+  return [...new Set(names)].sort();
 }
 
 /*** Report the Bun literals only the Rules owner path may update, instead of editing them here. */

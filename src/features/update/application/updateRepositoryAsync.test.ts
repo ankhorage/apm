@@ -50,6 +50,14 @@ describe('updateRepositoryAsync', () => {
     expect(run.calls).toEqual(['lockfile semver', 'sync false']);
   });
 
+  test('does not name peer-only dependencies to the lockfile update', async () => {
+    const run = fakeRepository([{ kind: 'peer', name: 'semver', range: '^7.0.0' }]);
+
+    await updateRepositoryAsync(input({ kind: 'external' }), run.ports);
+
+    expect(run.calls.at(0)).toBe('lockfile ');
+  });
+
   test('never adds an unrelated package', async () => {
     const run = fakeRepository([{ kind: 'dependency', name: 'semver', range: '^7.0.0' }]);
 

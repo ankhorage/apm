@@ -40,7 +40,12 @@ export function updateRepositoryProjectAsync(
     resolveTargetsAsync: (candidates) => resolveUpdateTargetsAsync(rootPath, registry, candidates),
     writeEditsAsync: (edits) => writeUpdateEditsAsync(rootPath, edits),
     updateLockfileAsync: async (names) => {
-      await bunAsync(['update', '--ignore-scripts', ...names]);
+      // An unnamed `bun update` would bypass the policy exclusions, so reconcile with install.
+      await bunAsync(
+        names.length === 0
+          ? ['install', '--ignore-scripts']
+          : ['update', '--ignore-scripts', ...names],
+      );
     },
     synchronizeAsync: async ({ toolchainChanged }) => {
       const sync =
