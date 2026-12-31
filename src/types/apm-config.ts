@@ -27,6 +27,6 @@ export interface ApmConfigPorts {
 }
 
 export type ApmConfigureResult =
-  | { readonly status: 'cancelled' }
+  | { readonly config: ApmConfig; readonly owner: string; readonly status: 'saved' }
   | { readonly owner: string; readonly status: 'empty' }
-  | { readonly config: ApmConfig; readonly owner: string; readonly status: 'saved' };
+  | { readonly status: 'cancelled' };
