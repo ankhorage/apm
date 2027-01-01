@@ -1,6 +1,7 @@
 export type { ApmConfig } from './apm-config.js';
 export type * from './apply-project.js';
 export type * from './apply.js';
+export type * from './coordinate-updates.js';
 export type * from './extension-artifact.js';
 export type * from './plan-execution.js';
 export type * from './plan.js';

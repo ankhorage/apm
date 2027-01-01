@@ -10,6 +10,8 @@ export async function runUpdateCommandAsync(
 ): Promise<string> {
   const result = await runPackageManagerCommandAsync({ executable, args }, cwd, {
     lifecycleScripts: false,
+    // Candidate tooling never receives the repository access token.
+    env: { GH_TOKEN: undefined, GITHUB_TOKEN: undefined },
     timeoutMs: COMMAND_TIMEOUT_MS,
   });
   if (result.exitCode !== 0) {

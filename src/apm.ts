@@ -1,5 +1,6 @@
 export { applyAsync } from './features/apply/application/applyAsync.js';
 export { parseApmConfig } from './features/config/domain/parseApmConfig.js';
+export { coordinateUpdatesAsync } from './features/coordinate/application/coordinateUpdatesAsync.js';
 export { planAsync } from './features/plan/application/planAsync.js';
 export { APM_PLAN_SUPPORT } from './features/plan/constants/support.js';
 export { validateSavedPlanAsync } from './features/plan/domain/validateSavedPlanAsync.js';

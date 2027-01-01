@@ -22,7 +22,7 @@ export async function runPackageManagerCommandAsync(
   try {
     const result = await execFileAsync(command.executable, [...command.args], {
       cwd,
-      env: commandEnvironment(options.lifecycleScripts),
+      env: { ...commandEnvironment(options.lifecycleScripts), ...options.env },
       encoding: 'utf8',
       maxBuffer: MAX_BUFFER_BYTES,
       timeout: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,

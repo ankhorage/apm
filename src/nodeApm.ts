@@ -2,6 +2,7 @@ export {
   APM_PLAN_SUPPORT,
   APM_STATUS_SUPPORT,
   applyAsync,
+  coordinateUpdatesAsync,
   parseApmConfig,
   planAsync,
   planReleaseOrder,
@@ -17,6 +18,7 @@ export {
 export { createNodeApplyLockPort } from './features/apply/adapters/outbound/createNodeApplyLockPort.js';
 export { applyProjectAsync } from './features/apply/composition/applyProjectAsync.js';
 export { readApmConfigAsync } from './features/config/adapters/outbound/readApmConfigAsync.js';
+export { coordinateUpdatesProjectAsync } from './features/coordinate/composition/coordinateUpdatesProjectAsync.js';
 export { createNativePlanResolutionPort } from './features/plan/adapters/outbound/createNativePlanResolutionPort.js';
 export { createSha256PlanDigestPort } from './features/plan/adapters/outbound/createSha256PlanDigestPort.js';
 export { planProjectAsync } from './features/plan/composition/planProjectAsync.js';

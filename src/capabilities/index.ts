@@ -44,4 +44,12 @@ export const CAPABILITIES = [
     label: 'Configure managed repositories',
     description: 'Select the GitHub repositories managed automatically by APM.',
   },
+  {
+    id: 'apm.update',
+    owner: '@ankhorage/apm',
+    access: ['invoke'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Update managed repositories',
+    description: 'Update dependencies across the managed repositories and verify their releases.',
+  },
 ] as const satisfies readonly Capability[];
