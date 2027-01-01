@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.130",
+      "value": "v0.8.131",
       "color": "cb3837"
     },
     {
@@ -138,9 +138,16 @@
         "ApmApplyStepState",
         "ApmAvailabilityEvidence",
         "ApmAvailabilityRequest",
+        "ApmCandidatePull",
         "ApmCompatibilityConstraint",
         "ApmCompletedMigrationEvidence",
         "ApmConfig",
+        "ApmCoordinatedRepository",
+        "ApmCoordinateUpdatesInput",
+        "ApmCoordinateUpdatesPorts",
+        "ApmCoordinateUpdatesResult",
+        "ApmCoordinationBlocker",
+        "ApmCoordinationRound",
         "ApmDependencyDeclaration",
         "ApmDependencyInventory",
         "ApmDependencyKind",
@@ -161,6 +168,7 @@
         "ApmLockedDependencyEdge",
         "ApmLockedPackageEvidence",
         "ApmLockfileEvidence",
+        "ApmMergeDecision",
         "ApmMigrationArtifactRole",
         "ApmMigrationDescriptor",
         "ApmMigrationExecutionInput",
@@ -230,10 +238,13 @@
         "ApmProjectMutation",
         "ApmProjectScope",
         "ApmProjectStatusPort",
+        "ApmPullCheck",
+        "ApmPullState",
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions",
         "ApmReleaseBlocker",
+        "ApmReleaseChange",
         "ApmReleaseEffect",
         "ApmReleaseOrder",
         "ApmReleaseOrderInput",
@@ -289,6 +300,7 @@
         "ApmVerifyStatusPort",
         "ApmVerifyStepPort",
         "applyAsync",
+        "coordinateUpdatesAsync",
         "parseApmConfig",
         "planAsync",
         "planReleaseOrder",
@@ -335,6 +347,7 @@
       "path": "src/cli/commands/config.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/cli/utils/readGitHubToken.ts",
         "src/features/config/composition/configureProjectAsync.ts",
         "src/features/config/utils/apmConfigPath.ts",
         "src/types/cli.ts"
@@ -370,6 +383,18 @@
       ]
     },
     {
+      "path": "src/cli/commands/update.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/readGitHubToken.ts",
+        "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "src/types/cli.ts"
+      ],
+      "exports": [
+        "update"
+      ]
+    },
+    {
       "path": "src/cli/commands/verify.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -399,6 +424,7 @@
         "src/cli/commands/config.ts",
         "src/cli/commands/plan.ts",
         "src/cli/commands/status.ts",
+        "src/cli/commands/update.ts",
         "src/cli/commands/verify.ts",
         "src/cli/runAsync.ts"
       ],
@@ -433,6 +459,7 @@
         "src/cli/commands/config.ts",
         "src/cli/commands/plan.ts",
         "src/cli/commands/status.ts",
+        "src/cli/commands/update.ts",
         "src/cli/commands/verify.ts",
         "src/types/cli.ts"
       ],
@@ -456,6 +483,16 @@
       ],
       "exports": [
         "parseProjectCommandArguments"
+      ]
+    },
+    {
+      "path": "src/cli/utils/readGitHubToken.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cli.ts"
+      ],
+      "exports": [
+        "readGitHubToken"
       ]
     },
     {
@@ -1162,6 +1199,194 @@
       "dependencies": [],
       "exports": [
         "apmConfigPath"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+        "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+        "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "src/types/coordinate-updates.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "publishCandidateAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "src/features/update/domain/buildUpdateEdits.ts",
+        "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "src/features/update/domain/selectUpdateCandidates.ts",
+        "src/types/coordinate-updates.ts",
+        "src/types/status.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "readCheckoutStateAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": [
+        "readGitHubPullStateAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/status.ts"
+      ],
+      "exports": [
+        "readPublishedVersionsAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "requestGitHubAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/runPackageManagerCommandAsync.ts"
+      ],
+      "exports": [
+        "runGitAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/adapters/outbound/runGitAsync.ts"
+      ],
+      "exports": [
+        "withCheckoutAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/application/completeRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "src/types/coordinate-updates.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "completeRepositoryAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "src/features/coordinate/domain/planCoordinationRound.ts",
+        "src/features/update/domain/parseDependencyDeclaration.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": [
+        "coordinateUpdatesAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts",
+        "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+        "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": [
+        "coordinateUpdatesProjectAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+        "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "src/types/coordinate-updates.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "updateConfiguredRepositoriesAsync"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/coordinate/domain/evaluateMergeGate.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": [
+        "evaluateMergeGate"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/domain/planCoordinationRound.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/coordinate/domain/planCoordinationRound.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/release-order/domain/planReleaseOrder.ts",
+        "src/types/coordinate-updates.ts",
+        "src/types/release-order.ts"
+      ],
+      "exports": [
+        "planCoordinationRound"
       ]
     },
     {
@@ -2886,8 +3111,8 @@
       "path": "src/features/update/application/updateRepositoryAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/update/domain/buildUpdateEdits.ts",
         "src/features/update/domain/listReleaseImpactedPackages.ts",
-        "src/features/update/domain/rewriteDeclaredRange.ts",
         "src/features/update/domain/selectUpdateCandidates.ts",
         "src/types/update-repository.ts"
       ],
@@ -2909,6 +3134,17 @@
       ],
       "exports": [
         "updateRepositoryProjectAsync"
+      ]
+    },
+    {
+      "path": "src/features/update/domain/buildUpdateEdits.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/domain/rewriteDeclaredRange.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "buildUpdateEdits"
       ]
     },
     {
@@ -3058,9 +3294,16 @@
         "ApmApplyStepState",
         "ApmAvailabilityEvidence",
         "ApmAvailabilityRequest",
+        "ApmCandidatePull",
         "ApmCompatibilityConstraint",
         "ApmCompletedMigrationEvidence",
         "ApmConfig",
+        "ApmCoordinatedRepository",
+        "ApmCoordinateUpdatesInput",
+        "ApmCoordinateUpdatesPorts",
+        "ApmCoordinateUpdatesResult",
+        "ApmCoordinationBlocker",
+        "ApmCoordinationRound",
         "ApmDependencyDeclaration",
         "ApmDependencyInventory",
         "ApmDependencyKind",
@@ -3081,6 +3324,7 @@
         "ApmLockedDependencyEdge",
         "ApmLockedPackageEvidence",
         "ApmLockfileEvidence",
+        "ApmMergeDecision",
         "ApmMigrationArtifactRole",
         "ApmMigrationDescriptor",
         "ApmMigrationExecutionInput",
@@ -3150,10 +3394,13 @@
         "ApmProjectMutation",
         "ApmProjectScope",
         "ApmProjectStatusPort",
+        "ApmPullCheck",
+        "ApmPullState",
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions",
         "ApmReleaseBlocker",
+        "ApmReleaseChange",
         "ApmReleaseEffect",
         "ApmReleaseOrder",
         "ApmReleaseOrderInput",
@@ -3210,6 +3457,8 @@
         "ApmVerifyStepPort",
         "applyAsync",
         "applyProjectAsync",
+        "coordinateUpdatesAsync",
+        "coordinateUpdatesProjectAsync",
         "createNativePlanResolutionPort",
         "createNodeApplyLockPort",
         "createNpmRegistryAvailabilityPort",
@@ -3322,6 +3571,26 @@
       "exports": [
         "ApmCliCommand",
         "ApmCliContext"
+      ]
+    },
+    {
+      "path": "src/types/coordinate-updates.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/release-order.ts",
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "ApmCandidatePull",
+        "ApmCoordinatedRepository",
+        "ApmCoordinateUpdatesInput",
+        "ApmCoordinateUpdatesPorts",
+        "ApmCoordinateUpdatesResult",
+        "ApmCoordinationBlocker",
+        "ApmCoordinationRound",
+        "ApmMergeDecision",
+        "ApmPullCheck",
+        "ApmPullState"
       ]
     },
     {
@@ -3447,9 +3716,16 @@
         "ApmApplyStepState",
         "ApmAvailabilityEvidence",
         "ApmAvailabilityRequest",
+        "ApmCandidatePull",
         "ApmCompatibilityConstraint",
         "ApmCompletedMigrationEvidence",
         "ApmConfig",
+        "ApmCoordinatedRepository",
+        "ApmCoordinateUpdatesInput",
+        "ApmCoordinateUpdatesPorts",
+        "ApmCoordinateUpdatesResult",
+        "ApmCoordinationBlocker",
+        "ApmCoordinationRound",
         "ApmDependencyDeclaration",
         "ApmDependencyInventory",
         "ApmDependencyKind",
@@ -3470,6 +3746,7 @@
         "ApmLockedDependencyEdge",
         "ApmLockedPackageEvidence",
         "ApmLockfileEvidence",
+        "ApmMergeDecision",
         "ApmMigrationArtifactRole",
         "ApmMigrationDescriptor",
         "ApmMigrationExecutionInput",
@@ -3539,10 +3816,13 @@
         "ApmProjectMutation",
         "ApmProjectScope",
         "ApmProjectStatusPort",
+        "ApmPullCheck",
+        "ApmPullState",
         "ApmRegistryAvailabilityOptions",
         "ApmRegistryFetch",
         "ApmRegistryRequestOptions",
         "ApmReleaseBlocker",
+        "ApmReleaseChange",
         "ApmReleaseEffect",
         "ApmReleaseOrder",
         "ApmReleaseOrderInput",
@@ -3617,6 +3897,7 @@
       ],
       "exports": [
         "ApmReleaseBlocker",
+        "ApmReleaseChange",
         "ApmReleaseOrder",
         "ApmReleaseOrderInput",
         "ApmReleasePackage",
@@ -5351,6 +5632,51 @@
       "structuredRows": []
     },
     {
+      "name": "ApmCandidatePull",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "headSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "number",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApmCompatibilityConstraint",
       "title": null,
       "description": null,
@@ -5465,6 +5791,305 @@
           "name": "repositories",
           "kind": "property",
           "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmCoordinatedRepository",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmReleasePackage",
+        "ApmUpdateEdit"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "edits",
+          "kind": "property",
+          "type": "readonly ApmUpdateEdit[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packages",
+          "kind": "property",
+          "type": "readonly ApmReleasePackage[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "releases",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "revision",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unreleased",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmCoordinateUpdatesInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmUpdateSelector"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "repositories",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selector",
+          "kind": "property",
+          "type": "ApmUpdateSelector",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmCoordinateUpdatesPorts",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 77,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmCandidatePull",
+        "ApmCoordinatedRepository",
+        "ApmPullState",
+        "ApmUpdateSelector"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "mergePullAsync",
+          "kind": "property",
+          "type": "(pull: ApmCandidatePull) => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "publishCandidateAsync",
+          "kind": "property",
+          "type": "(repository: ApmCoordinatedRepository, selector: ApmUpdateSelector, propagated: readonly string[]) => Promise<ApmCandidatePull>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "readPublishedVersionsAsync",
+          "kind": "property",
+          "type": "(packageNames: readonly string[]) => Promise<Readonly<Record<string, string>>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "readPullAsync",
+          "kind": "property",
+          "type": "(pull: ApmCandidatePull) => Promise<ApmPullState>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "readRepositoryAsync",
+          "kind": "property",
+          "type": "(repository: string, selector: ApmUpdateSelector, propagated: readonly string[]) => Promise<ApmCoordinatedRepository>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "waitAsync",
+          "kind": "property",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmCoordinateUpdatesResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 67,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmCoordinationBlocker"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "blocked",
+          "kind": "property",
+          "type": "readonly ApmCoordinationBlocker[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "completed",
+          "kind": "property",
+          "type": "readonly { readonly releases: readonly string[]; readonly repository: string; readonly pullRequest?: number; }[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmCoordinationBlocker",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 56,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "reason",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmCoordinationRound",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmCoordinatedRepository",
+        "ApmCoordinationBlocker"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "blocked",
+          "kind": "property",
+          "type": "readonly ApmCoordinationBlocker[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ready",
+          "kind": "property",
+          "type": "readonly ApmCoordinatedRepository[]",
           "required": true,
           "description": null
         }
@@ -6479,6 +7104,29 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmMergeDecision",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 53,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -10115,6 +10763,161 @@
       "structuredRows": []
     },
     {
+      "name": "ApmPullCheck",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 30,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "app",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "conclusion",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmPullState",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/coordinate-updates.ts",
+      "sourceLocation": {
+        "filePath": "src/types/coordinate-updates.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmPullCheck"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "changesRequested",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "checks",
+          "kind": "property",
+          "type": "readonly ApmPullCheck[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "draft",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "headSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mergeable",
+          "kind": "property",
+          "type": "boolean",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "merged",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "open",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sameRepository",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "statuses",
+          "kind": "property",
+          "type": "readonly { readonly context: string; readonly state: string; }[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unresolvedThreads",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ApmRegistryAvailabilityOptions",
       "title": null,
       "description": null,
@@ -10270,7 +11073,7 @@
       "modulePath": "src/types/release-order.ts",
       "sourceLocation": {
         "filePath": "src/types/release-order.ts",
-        "line": 26,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -10291,6 +11094,44 @@
           "name": "reason",
           "kind": "property",
           "type": "\"cycle\" | \"unavailable-version\" | \"upstream-blocked\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ApmReleaseChange",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/release-order.ts",
+      "sourceLocation": {
+        "filePath": "src/types/release-order.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "releases",
+          "kind": "property",
+          "type": "readonly string[]",
           "required": true,
           "description": null
         },
@@ -10338,7 +11179,7 @@
       "modulePath": "src/types/release-order.ts",
       "sourceLocation": {
         "filePath": "src/types/release-order.ts",
-        "line": 32,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -10387,10 +11228,18 @@
         "src/nodeApm.ts"
       ],
       "relatedSymbols": [
+        "ApmReleaseChange",
         "ApmReleasePackage"
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "changes",
+          "kind": "property",
+          "type": "readonly ApmReleaseChange[]",
+          "required": false,
+          "description": null
+        },
         {
           "name": "packages",
           "kind": "property",
@@ -10471,6 +11320,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "version",
+          "kind": "property",
+          "type": "string",
+          "required": false,
           "description": null
         }
       ],
@@ -10564,7 +11420,7 @@
       "modulePath": "src/types/release-order.ts",
       "sourceLocation": {
         "filePath": "src/types/release-order.ts",
-        "line": 16,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -11679,7 +12535,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 23,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -11945,7 +12801,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 38,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -12109,7 +12965,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 16,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -12144,6 +13000,13 @@
         },
         {
           "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "version",
           "kind": "property",
           "type": "string",
           "required": false,
@@ -12321,6 +13184,13 @@
       "signatures": [],
       "members": [
         {
+          "name": "propagated",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "repository",
           "kind": "property",
           "type": "string",
@@ -12355,7 +13225,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 43,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -12960,6 +13830,92 @@
       "structuredRows": []
     },
     {
+      "name": "coordinateUpdatesAsync",
+      "title": null,
+      "description": "Reconcile the selected repositories until they are current.\n\nEvery round re-reads the default branches and the registry, runs the independent ready\nrepositories in parallel and re-plans. A failure blocks only the repositories which consume the\nfailed one.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/apm.ts",
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmCoordinateUpdatesInput",
+        "ApmCoordinateUpdatesPorts",
+        "ApmCoordinateUpdatesResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ApmCoordinateUpdatesInput, ports: ApmCoordinateUpdatesPorts) => Promise<ApmCoordinateUpdatesResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ApmCoordinateUpdatesInput",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "ports",
+              "type": "ApmCoordinateUpdatesPorts",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<ApmCoordinateUpdatesResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "coordinateUpdatesProjectAsync",
+      "title": null,
+      "description": "Run the coordinator against GitHub and the npm registry.\n\nThe manual commands and unattended automation use this same runner. It never publishes packages\nand never changes repository protections.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/nodeApm.ts"
+      ],
+      "relatedSymbols": [
+        "ApmCoordinateUpdatesInput",
+        "ApmCoordinateUpdatesResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: ApmCoordinateUpdatesInput & { readonly accessToken: string; }) => Promise<ApmCoordinateUpdatesResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "ApmCoordinateUpdatesInput & { readonly accessToken: string; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<ApmCoordinateUpdatesResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "createCliProvider",
       "title": null,
       "description": "Create the thin Ankh command provider over the same standalone APM command adapter.",
@@ -12970,7 +13926,7 @@
       "modulePath": "src/cli/createCliProvider.ts",
       "sourceLocation": {
         "filePath": "src/cli/createCliProvider.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -14046,18 +15002,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/createCliProvider.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
     {
       "name": "runAsync",
-      "description": "Run standalone `apm status|plan|apply|verify|config` commands.\n\nExit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for\nblocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6\nwhen explicit recovery is required. `--json` requests stable machine-readable command output.\nApply starts from `--plan <plan.json>` or resumes with `--resume <operationId> [directory]`;\nverify selects a durable operation with `--operation <operationId> [directory]`.\n`apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and\nsaves them to `~/.ankh/apm.config.json`.",
+      "description": "Run standalone `apm status|plan|apply|verify|config|update` commands.\n\nExit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for\nblocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6\nwhen explicit recovery is required. `--json` requests stable machine-readable command output.\nApply starts from `--plan <plan.json>` or resumes with `--resume <operationId> [directory]`;\nverify selects a durable operation with `--operation <operationId> [directory]`.\n`apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and\nsaves them to `~/.ankh/apm.config.json`.\n`apm update 'ankhorage/*'` updates every existing Ankhorage dependency of those repositories and\n`apm update <pkg_name>` one existing dependency: one grouped pull request per repository is merged\nwhen green, conflict-free and without review findings, and releases are verified before consumers\nproceed. Exit code 2 reports blocked repositories.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runAsync.ts",
-        "line": 22,
+        "line": 27,
         "column": 1
       }
     },
@@ -14069,6 +15025,17 @@
       "sourceLocation": {
         "filePath": "src/cli/utils/parseProjectCommandArguments.ts",
         "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitHubToken",
+      "description": "Read the existing authenticated GitHub context from the command environment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/readGitHubToken.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -16303,6 +17270,512 @@
         "filePath": "src/features/config/utils/apmConfigPath.ts",
         "line": 5,
         "column": 1
+      }
+    },
+    {
+      "name": "publishCandidateAsync",
+      "description": "Keep exactly one grouped dependency pull request per repository.\n\nAn unchanged candidate is reused, an outdated one is replaced, and a branch holding commits APM\ndid not create is never overwritten.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBranchTipAsync",
+      "description": "Read the head commit of the candidate branch when it exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "pushCandidateAsync",
+      "description": "Build the candidate in a fresh installed checkout and push it over the expected branch head.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "gitAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "line": 79,
+        "column": 11
+      }
+    },
+    {
+      "name": "readViewerAsync",
+      "description": "Name the authenticated actor which authors the candidate commit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "ensurePullAsync",
+      "description": "Reuse the open pull request of the candidate branch or open it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "line": 133,
+        "column": 1
+      }
+    },
+    {
+      "name": "readCheckoutStateAsync",
+      "description": "Observe pending updates and releases of one default-branch checkout without changing it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "listUnreleasedAsync",
+      "description": "Name the public packages whose release is still in flight.\n\nPending Changesets mean the release workflow has not versioned yet; a manifest version missing\nfrom the registry means it has not published yet.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasPendingChangesetsAsync",
+      "description": "Detect Changesets which the release workflow has not consumed yet.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitHubPullStateAsync",
+      "description": "Observe the pull request, its exact-head CI and its review findings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "getAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "line": 31,
+        "column": 9
+      }
+    },
+    {
+      "name": "readChecksAsync",
+      "description": "Read every page of the latest check runs of one commit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "readReviewAsync",
+      "description": "Read the review decision and whether any review thread is still unresolved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "readPublishedVersionsAsync",
+      "description": "Read the latest published version of each internal package; unpublished names are omitted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "requestGitHubAsync",
+      "description": "Call one GitHub API endpoint; a missing resource is undefined, every other refusal throws.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "runGitAsync",
+      "description": "Run git against a candidate checkout without letting the checkout execute code.\n\nThe access token reaches git only through this process environment and only for github.com; it is\nnever written to the checkout.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "withCheckoutAsync",
+      "description": "Lend one isolated shallow checkout of a repository's default branch and remove it afterwards.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "completeRepositoryAsync",
+      "description": "Take one ready repository to its verified end state.\n\nA pending release is only awaited. Otherwise the grouped candidate is published, merged under the\ntrusted automerge rules and, when it releases packages, verified in the registry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "mergeWhenGreenAsync",
+      "description": "Observe the exact candidate head until it is merged or definitely cannot be.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "tryMergeAsync",
+      "description": "Merge, returning a refusal such as a moved base so the gate is evaluated again.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "awaitReleaseAsync",
+      "description": "Wait until the default branch has no unpublished release left.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "input",
+      "description": "Select every fixture repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "fakeWorld",
+      "description": "Simulate repositories, CI and the registry; every package name equals its repository name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorld",
+      "description": "Start with `base` already released once, unless that release is still in flight.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPorts",
+      "description": "Serve the coordinator ports from the simulated world.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "readFixture",
+      "description": "Describe the current default branch of one fixture repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 193,
+        "column": 1
+      }
+    },
+    {
+      "name": "short",
+      "description": "Drop the fixture owner from one repository identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "pullState",
+      "description": "Describe a mergeable head whose validation either passed or failed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "line": 234,
+        "column": 1
+      }
+    },
+    {
+      "name": "coordinateUpdatesAsync",
+      "description": "Reconcile the selected repositories until they are current.\n\nEvery round re-reads the default branches and the registry, runs the independent ready\nrepositories in parallel and re-plans. A failure blocks only the repositories which consume the\nfailed one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileAsync",
+      "description": "Run one round and continue while any repository can still make progress.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRepositoriesAsync",
+      "description": "Read every selected repository; one unreadable repository does not stop the others.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "runRepositoryAsync",
+      "description": "Complete one ready repository and turn its failure into a reported blocker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 118,
+        "column": 1
+      }
+    },
+    {
+      "name": "listInternalPackages",
+      "description": "Name the packages whose published version decides the order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "toBlockers",
+      "description": "Report recorded failures in the shared blocker shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 154,
+        "column": 1
+      }
+    },
+    {
+      "name": "toReason",
+      "description": "Keep the diagnostic of an unknown thrown value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "coordinateUpdatesProjectAsync",
+      "description": "Run the coordinator against GitHub and the npm registry.\n\nThe manual commands and unattended automation use this same runner. It never publishes packages\nand never changes repository protections.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateConfiguredRepositoriesAsync",
+      "description": "Run the shared coordinator for the repositories selected in the local APM configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "evaluateMergeGate",
+      "description": "Apply the canonical trusted automerge rules to one observation of the exact candidate head.\n\nMerging requires a successful `validate` check from GitHub Actions, no failing or pending check\nor status, no conflicts and no open review finding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "findPullFinding",
+      "description": "Name the pull request condition which rules out merging, independently of CI.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "latestChecks",
+      "description": "Keep only the newest run of every check.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "latestStatuses",
+      "description": "Keep only the newest state of every commit status context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "repository",
+      "description": "Describe one repository with a pending external update which requires its own release.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "planCoordinationRound",
+      "description": "Choose the repositories which may proceed now from current repository and registry evidence.\n\nA repository with an unpublished release only waits for it. Every other pending repository waits\nuntil nothing it directly or transitively consumes is still pending or failed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "toWaits",
+      "description": "Read the direct prerequisites of every planned or stuck repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectProviders",
+      "description": "Collect every repository which one repository directly or transitively consumes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "visit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "line": 78,
+        "column": 9
       }
     },
     {
@@ -19084,7 +20557,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/release-order/domain/collectAffectedRepositories.ts",
-        "line": 62,
+        "line": 66,
         "column": 1
       }
     },
@@ -23165,7 +24638,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
-        "line": 42,
+        "line": 43,
         "column": 1
       }
     },
@@ -23176,7 +24649,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -23253,7 +24726,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/application/updateRepositoryAsync.ts",
-        "line": 16,
+        "line": 15,
         "column": 1
       }
     },
@@ -23264,7 +24737,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/application/updateRepositoryAsync.ts",
-        "line": 62,
+        "line": 60,
         "column": 1
       }
     },
@@ -23275,7 +24748,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/application/updateRepositoryAsync.ts",
-        "line": 73,
+        "line": 71,
         "column": 1
       }
     },
@@ -23297,8 +24770,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
-        "line": 25,
+        "line": 28,
         "column": 9
+      }
+    },
+    {
+      "name": "buildUpdateEdits",
+      "description": "Keep only the declarations whose range moves to reach its resolved target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/buildUpdateEdits.ts",
+        "line": 6,
+        "column": 1
       }
     },
     {
@@ -23396,7 +24880,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/domain/selectUpdateCandidates.ts",
-        "line": 33,
+        "line": 37,
         "column": 1
       }
     },
@@ -23737,7 +25221,7 @@
       "name": "apm",
       "sourcePath": "src/cli/runAsync.ts",
       "symbolName": "runAsync",
-      "description": "Run standalone `apm status|plan|apply|verify|config` commands.\n\nExit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for\nblocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6\nwhen explicit recovery is required. `--json` requests stable machine-readable command output.\nApply starts from `--plan <plan.json>` or resumes with `--resume <operationId> [directory]`;\nverify selects a durable operation with `--operation <operationId> [directory]`.\n`apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and\nsaves them to `~/.ankh/apm.config.json`.",
+      "description": "Run standalone `apm status|plan|apply|verify|config|update` commands.\n\nExit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for\nblocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6\nwhen explicit recovery is required. `--json` requests stable machine-readable command output.\nApply starts from `--plan <plan.json>` or resumes with `--resume <operationId> [directory]`;\nverify selects a durable operation with `--operation <operationId> [directory]`.\n`apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and\nsaves them to `~/.ankh/apm.config.json`.\n`apm update 'ankhorage/*'` updates every existing Ankhorage dependency of those repositories and\n`apm update <pkg_name>` one existing dependency: one grouped pull request per repository is merged\nwhen green, conflict-free and without review findings, and releases are verified before consumers\nproceed. Exit code 2 reports blocked repositories.",
       "isReadme": true
     },
     {
@@ -23754,6 +25238,22 @@
       "sourcePath": "src/features/apply/composition/applyProjectAsync.ts",
       "symbolName": "applyProjectAsync",
       "description": "Compose durable Node execution/recovery adapters behind the shared headless apply use case.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "coordinateUpdatesAsync",
+      "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+      "symbolName": "coordinateUpdatesAsync",
+      "description": "Reconcile the selected repositories until they are current.\n\nEvery round re-reads the default branches and the registry, runs the independent ready\nrepositories in parallel and re-plans. A failure blocks only the repositories which consume the\nfailed one.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "coordinateUpdatesProjectAsync",
+      "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+      "symbolName": "coordinateUpdatesProjectAsync",
+      "description": "Run the coordinator against GitHub and the npm registry.\n\nThe manual commands and unattended automation use this same runner. It never publishes packages\nand never changes repository protections.",
       "isReadme": false
     },
     {
@@ -23955,6 +25455,11 @@
       },
       {
         "fromPath": "src/apm.ts",
+        "toPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "sourcePath": "src/apm.ts"
+      },
+      {
+        "fromPath": "src/apm.ts",
         "toPath": "src/features/plan/application/planAsync.ts",
         "sourcePath": "src/apm.ts"
       },
@@ -24041,6 +25546,11 @@
       {
         "fromPath": "src/nodeApm.ts",
         "toPath": "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+        "sourcePath": "src/nodeApm.ts"
+      },
+      {
+        "fromPath": "src/nodeApm.ts",
+        "toPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
         "sourcePath": "src/nodeApm.ts"
       },
       {
@@ -24145,6 +25655,11 @@
       },
       {
         "fromPath": "src/cli/createCliProvider.ts",
+        "toPath": "src/cli/commands/update.ts",
+        "sourcePath": "src/cli/createCliProvider.ts"
+      },
+      {
+        "fromPath": "src/cli/createCliProvider.ts",
         "toPath": "src/cli/commands/verify.ts",
         "sourcePath": "src/cli/createCliProvider.ts"
       },
@@ -24195,6 +25710,11 @@
       },
       {
         "fromPath": "src/cli/runAsync.ts",
+        "toPath": "src/cli/commands/update.ts",
+        "sourcePath": "src/cli/runAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runAsync.ts",
         "toPath": "src/cli/commands/verify.ts",
         "sourcePath": "src/cli/runAsync.ts"
       },
@@ -24227,6 +25747,16 @@
         "fromPath": "src/types/apply.ts",
         "toPath": "src/types/status.ts",
         "sourcePath": "src/types/apply.ts"
+      },
+      {
+        "fromPath": "src/types/coordinate-updates.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromPath": "src/types/coordinate-updates.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/types/coordinate-updates.ts"
       },
       {
         "fromPath": "src/types/extension-artifact.ts",
@@ -24286,6 +25816,11 @@
       {
         "fromPath": "src/types/public.ts",
         "toPath": "src/types/apply.ts",
+        "sourcePath": "src/types/public.ts"
+      },
+      {
+        "fromPath": "src/types/public.ts",
+        "toPath": "src/types/coordinate-updates.ts",
         "sourcePath": "src/types/public.ts"
       },
       {
@@ -24469,6 +26004,11 @@
         "sourcePath": "src/cli/commands/config.ts"
       },
       {
+        "fromPath": "src/cli/commands/config.ts",
+        "toPath": "src/cli/utils/readGitHubToken.ts",
+        "sourcePath": "src/cli/commands/config.ts"
+      },
+      {
         "fromPath": "src/cli/commands/plan.ts",
         "toPath": "src/features/plan/composition/planProjectAsync.ts",
         "sourcePath": "src/cli/commands/plan.ts"
@@ -24509,6 +26049,21 @@
         "sourcePath": "src/cli/commands/status.ts"
       },
       {
+        "fromPath": "src/cli/commands/update.ts",
+        "toPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "sourcePath": "src/cli/commands/update.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/update.ts",
+        "toPath": "src/types/cli.ts",
+        "sourcePath": "src/cli/commands/update.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/update.ts",
+        "toPath": "src/cli/utils/readGitHubToken.ts",
+        "sourcePath": "src/cli/commands/update.ts"
+      },
+      {
         "fromPath": "src/cli/commands/verify.ts",
         "toPath": "src/features/verify/composition/verifyProjectAsync.ts",
         "sourcePath": "src/cli/commands/verify.ts"
@@ -24532,6 +26087,11 @@
         "fromPath": "src/cli/utils/parseProjectCommandArguments.ts",
         "toPath": "src/types/status.ts",
         "sourcePath": "src/cli/utils/parseProjectCommandArguments.ts"
+      },
+      {
+        "fromPath": "src/cli/utils/readGitHubToken.ts",
+        "toPath": "src/types/cli.ts",
+        "sourcePath": "src/cli/utils/readGitHubToken.ts"
       },
       {
         "fromPath": "src/features/apply/application/applyAsync.test.ts",
@@ -25247,6 +26807,156 @@
         "fromPath": "src/features/config/domain/replaceOwnerSelection.ts",
         "toPath": "src/types/apm-config.ts",
         "sourcePath": "src/features/config/domain/replaceOwnerSelection.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "toPath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toPath": "src/features/update/domain/parseDependencyDeclaration.ts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toPath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toPath": "src/features/coordinate/application/completeRepositoryAsync.ts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/status/adapters/outbound/createNpmRegistryAvailabilityPort.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toPath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "toPath": "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "toPath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "sourcePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+        "toPath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/evaluateMergeGate.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toPath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "toPath": "src/types/release-order.ts",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "toPath": "src/features/release-order/domain/planReleaseOrder.ts",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
       },
       {
         "fromPath": "src/features/plan/application/planAsync.test.ts",
@@ -26045,12 +27755,12 @@
       },
       {
         "fromPath": "src/features/update/application/updateRepositoryAsync.ts",
-        "toPath": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "toPath": "src/features/update/domain/buildUpdateEdits.ts",
         "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
       },
       {
         "fromPath": "src/features/update/application/updateRepositoryAsync.ts",
-        "toPath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "toPath": "src/features/update/domain/listReleaseImpactedPackages.ts",
         "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
       },
       {
@@ -26092,6 +27802,16 @@
         "fromPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
         "toPath": "src/features/update/application/updateRepositoryAsync.ts",
         "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/buildUpdateEdits.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/update/domain/buildUpdateEdits.ts"
+      },
+      {
+        "fromPath": "src/features/update/domain/buildUpdateEdits.ts",
+        "toPath": "src/features/update/domain/rewriteDeclaredRange.ts",
+        "sourcePath": "src/features/update/domain/buildUpdateEdits.ts"
       },
       {
         "fromPath": "src/features/update/domain/listReleaseImpactedPackages.ts",
@@ -27072,6 +28792,111 @@
         "fromPath": "src/features/config/adapters/outbound/writeApmConfigAsync.ts",
         "toPath": "src/types/apm-config.ts",
         "sourcePath": "src/features/config/adapters/outbound/writeApmConfigAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/runUpdateCommandAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/types/status.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/features/update/domain/buildUpdateEdits.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/features/update/domain/listReleaseImpactedPackages.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/features/update/domain/selectUpdateCandidates.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts",
+        "toPath": "src/types/status.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "toPath": "src/utils/runPackageManagerCommandAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/runGitAsync.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts",
+        "toPath": "src/features/coordinate/adapters/outbound/runGitAsync.ts",
+        "sourcePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts"
       },
       {
         "fromPath": "src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts",
@@ -28141,6 +29966,12 @@
       },
       {
         "fromSymbol": "runAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "update.executeAsync",
+        "sourcePath": "src/cli/runAsync.ts"
+      },
+      {
+        "fromSymbol": "runAsync",
         "toSymbol": "writeStderr",
         "callExpression": "context.writeStderr",
         "sourcePath": "src/cli/runAsync.ts"
@@ -28321,6 +30152,12 @@
       },
       {
         "fromSymbol": "executeAsync",
+        "toSymbol": "readGitHubToken",
+        "callExpression": "readGitHubToken",
+        "sourcePath": "src/cli/commands/config.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
         "toSymbol": "apmConfigPath",
         "callExpression": "apmConfigPath",
         "sourcePath": "src/cli/commands/config.ts"
@@ -28372,6 +30209,24 @@
         "toSymbol": "writeProjectCommandResult",
         "callExpression": "writeProjectCommandResult",
         "sourcePath": "src/cli/commands/status.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "readGitHubToken",
+        "callExpression": "readGitHubToken",
+        "sourcePath": "src/cli/commands/update.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "updateConfiguredRepositoriesAsync",
+        "callExpression": "updateConfiguredRepositoriesAsync",
+        "sourcePath": "src/cli/commands/update.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/commands/update.ts"
       },
       {
         "fromSymbol": "executeAsync",
@@ -30478,6 +32333,414 @@
         "toSymbol": "homedir",
         "callExpression": "homedir",
         "sourcePath": "src/features/config/utils/apmConfigPath.ts"
+      },
+      {
+        "fromSymbol": "completeRepositoryAsync",
+        "toSymbol": "awaitReleaseAsync",
+        "callExpression": "awaitReleaseAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "completeRepositoryAsync",
+        "toSymbol": "publishCandidateAsync",
+        "callExpression": "ports.publishCandidateAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "completeRepositoryAsync",
+        "toSymbol": "mergeWhenGreenAsync",
+        "callExpression": "mergeWhenGreenAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "mergeWhenGreenAsync",
+        "toSymbol": "readPullAsync",
+        "callExpression": "ports.readPullAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "mergeWhenGreenAsync",
+        "toSymbol": "evaluateMergeGate",
+        "callExpression": "evaluateMergeGate",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "mergeWhenGreenAsync",
+        "toSymbol": "tryMergeAsync",
+        "callExpression": "tryMergeAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "mergeWhenGreenAsync",
+        "toSymbol": "waitAsync",
+        "callExpression": "ports.waitAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "mergeWhenGreenAsync",
+        "toSymbol": "mergeWhenGreenAsync",
+        "callExpression": "mergeWhenGreenAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "tryMergeAsync",
+        "toSymbol": "mergePullAsync",
+        "callExpression": "ports.mergePullAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "awaitReleaseAsync",
+        "toSymbol": "readRepositoryAsync",
+        "callExpression": "ports.readRepositoryAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "awaitReleaseAsync",
+        "toSymbol": "waitAsync",
+        "callExpression": "ports.waitAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "awaitReleaseAsync",
+        "toSymbol": "awaitReleaseAsync",
+        "callExpression": "awaitReleaseAsync",
+        "sourcePath": "src/features/coordinate/application/completeRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toSymbol": "fakeWorld",
+        "callExpression": "fakeWorld",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toSymbol": "coordinateUpdatesAsync",
+        "callExpression": "coordinateUpdatesAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toSymbol": "input",
+        "callExpression": "input",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "fakeWorld",
+        "toSymbol": "createWorld",
+        "callExpression": "createWorld",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "fakeWorld",
+        "toSymbol": "createPorts",
+        "callExpression": "createPorts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readRepositoryAsync",
+        "toSymbol": "short",
+        "callExpression": "short",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readRepositoryAsync",
+        "toSymbol": "readFixture",
+        "callExpression": "readFixture",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "publishCandidateAsync",
+        "toSymbol": "short",
+        "callExpression": "short",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readPullAsync",
+        "toSymbol": "pullState",
+        "callExpression": "pullState",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readPullAsync",
+        "toSymbol": "short",
+        "callExpression": "short",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "mergePullAsync",
+        "toSymbol": "short",
+        "callExpression": "short",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readFixture",
+        "toSymbol": "short",
+        "callExpression": "short",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.test.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "reconcileAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "readRepositoriesAsync",
+        "callExpression": "readRepositoriesAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "readPublishedVersionsAsync",
+        "callExpression": "ports.readPublishedVersionsAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "listInternalPackages",
+        "callExpression": "listInternalPackages",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "planCoordinationRound",
+        "callExpression": "planCoordinationRound",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "toBlockers",
+        "callExpression": "toBlockers",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toSymbol": "runRepositoryAsync",
+        "callExpression": "runRepositoryAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "reconcileAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toSymbol": "readRepositoryAsync",
+        "callExpression": "ports.readRepositoryAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toSymbol": "toReason",
+        "callExpression": "toReason",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryAsync",
+        "toSymbol": "completeRepositoryAsync",
+        "callExpression": "completeRepositoryAsync",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryAsync",
+        "toSymbol": "toReason",
+        "callExpression": "toReason",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+        "toSymbol": "parseDependencyDeclaration",
+        "callExpression": "parseDependencyDeclaration",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesProjectAsync",
+        "toSymbol": "createNpmRegistryAvailabilityPort",
+        "callExpression": "createNpmRegistryAvailabilityPort",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesProjectAsync",
+        "toSymbol": "coordinateUpdatesAsync",
+        "callExpression": "coordinateUpdatesAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readRepositoryAsync",
+        "toSymbol": "withCheckoutAsync",
+        "callExpression": "withCheckoutAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+        "toSymbol": "readCheckoutStateAsync",
+        "callExpression": "readCheckoutStateAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readPublishedVersionsAsync",
+        "toSymbol": "readPublishedVersionsAsync",
+        "callExpression": "readPublishedVersionsAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "publishCandidateAsync",
+        "toSymbol": "publishCandidateAsync",
+        "callExpression": "publishCandidateAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "readPullAsync",
+        "toSymbol": "readGitHubPullStateAsync",
+        "callExpression": "readGitHubPullStateAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "mergePullAsync",
+        "toSymbol": "requestGitHubAsync",
+        "callExpression": "requestGitHubAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "waitAsync",
+        "toSymbol": "delayAsync",
+        "callExpression": "delayAsync",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "updateConfiguredRepositoriesAsync",
+        "toSymbol": "readApmConfigAsync",
+        "callExpression": "readApmConfigAsync",
+        "sourcePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      },
+      {
+        "fromSymbol": "updateConfiguredRepositoriesAsync",
+        "toSymbol": "coordinateUpdatesProjectAsync",
+        "callExpression": "coordinateUpdatesProjectAsync",
+        "sourcePath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/evaluateMergeGate.test.ts",
+        "toSymbol": "evaluateMergeGate",
+        "callExpression": "evaluateMergeGate",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.test.ts"
+      },
+      {
+        "fromSymbol": "evaluateMergeGate",
+        "toSymbol": "findPullFinding",
+        "callExpression": "findPullFinding",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.ts"
+      },
+      {
+        "fromSymbol": "evaluateMergeGate",
+        "toSymbol": "latestChecks",
+        "callExpression": "latestChecks",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.ts"
+      },
+      {
+        "fromSymbol": "evaluateMergeGate",
+        "toSymbol": "latestStatuses",
+        "callExpression": "latestStatuses",
+        "sourcePath": "src/features/coordinate/domain/evaluateMergeGate.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toSymbol": "planCoordinationRound",
+        "callExpression": "planCoordinationRound",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toSymbol": "repository",
+        "callExpression": "repository",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.test.ts"
+      },
+      {
+        "fromSymbol": "planCoordinationRound",
+        "toSymbol": "planReleaseOrder",
+        "callExpression": "planReleaseOrder",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromSymbol": "planCoordinationRound",
+        "toSymbol": "toWaits",
+        "callExpression": "toWaits",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "toSymbol": "collectProviders",
+        "callExpression": "collectProviders",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/planCoordinationRound.ts",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromSymbol": "collectProviders",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
       },
       {
         "fromSymbol": "digestAsync",
@@ -33126,9 +35389,9 @@
         "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
       },
       {
-        "fromSymbol": "src/features/update/application/updateRepositoryAsync.ts",
-        "toSymbol": "rewriteDeclaredRange",
-        "callExpression": "rewriteDeclaredRange",
+        "fromSymbol": "updateRepositoryAsync",
+        "toSymbol": "buildUpdateEdits",
+        "callExpression": "buildUpdateEdits",
         "sourcePath": "src/features/update/application/updateRepositoryAsync.ts"
       },
       {
@@ -33226,6 +35489,12 @@
         "toSymbol": "bunAsync",
         "callExpression": "bunAsync",
         "sourcePath": "src/features/update/composition/updateRepositoryProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/domain/buildUpdateEdits.ts",
+        "toSymbol": "rewriteDeclaredRange",
+        "callExpression": "rewriteDeclaredRange",
+        "sourcePath": "src/features/update/domain/buildUpdateEdits.ts"
       },
       {
         "fromSymbol": "src/features/update/domain/listReleaseImpactedPackages.ts",
@@ -35872,6 +38141,288 @@
         "toSymbol": "rename",
         "callExpression": "rename",
         "sourcePath": "src/features/config/adapters/outbound/writeApmConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "publishCandidateAsync",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "publishCandidateAsync",
+        "toSymbol": "readBranchTipAsync",
+        "callExpression": "readBranchTipAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "publishCandidateAsync",
+        "toSymbol": "pushCandidateAsync",
+        "callExpression": "pushCandidateAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "publishCandidateAsync",
+        "toSymbol": "ensurePullAsync",
+        "callExpression": "ensurePullAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "readBranchTipAsync",
+        "toSymbol": "requestGitHubAsync",
+        "callExpression": "requestGitHubAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "readBranchTipAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "pushCandidateAsync",
+        "toSymbol": "withCheckoutAsync",
+        "callExpression": "withCheckoutAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "gitAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toSymbol": "gitAsync",
+        "callExpression": "gitAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toSymbol": "runUpdateCommandAsync",
+        "callExpression": "runUpdateCommandAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toSymbol": "updateRepositoryProjectAsync",
+        "callExpression": "updateRepositoryProjectAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts",
+        "toSymbol": "readViewerAsync",
+        "callExpression": "readViewerAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "readViewerAsync",
+        "toSymbol": "requestGitHubAsync",
+        "callExpression": "requestGitHubAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "readViewerAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "ensurePullAsync",
+        "toSymbol": "requestGitHubAsync",
+        "callExpression": "requestGitHubAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "ensurePullAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/publishCandidateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "readUpdateManifestsAsync",
+        "callExpression": "readUpdateManifestsAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "selectUpdateCandidates",
+        "callExpression": "selectUpdateCandidates",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "resolveUpdateTargetsAsync",
+        "callExpression": "resolveUpdateTargetsAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "buildUpdateEdits",
+        "callExpression": "buildUpdateEdits",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "listReleaseImpactedPackages",
+        "callExpression": "listReleaseImpactedPackages",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readCheckoutStateAsync",
+        "toSymbol": "listUnreleasedAsync",
+        "callExpression": "listUnreleasedAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "listUnreleasedAsync",
+        "toSymbol": "hasPendingChangesetsAsync",
+        "callExpression": "hasPendingChangesetsAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "listUnreleasedAsync",
+        "toSymbol": "queryAvailabilityAsync",
+        "callExpression": "registry.queryAvailabilityAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "hasPendingChangesetsAsync",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "hasPendingChangesetsAsync",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readCheckoutStateAsync.ts"
+      },
+      {
+        "fromSymbol": "getAsync",
+        "toSymbol": "requestGitHubAsync",
+        "callExpression": "requestGitHubAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubPullStateAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "getAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubPullStateAsync",
+        "toSymbol": "readChecksAsync",
+        "callExpression": "readChecksAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubPullStateAsync",
+        "toSymbol": "readReviewAsync",
+        "callExpression": "readReviewAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubPullStateAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readChecksAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "getAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readChecksAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readChecksAsync",
+        "toSymbol": "readChecksAsync",
+        "callExpression": "readChecksAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readReviewAsync",
+        "toSymbol": "requestGitHubAsync",
+        "callExpression": "requestGitHubAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readReviewAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readReviewAsync",
+        "toSymbol": "readReviewAsync",
+        "callExpression": "readReviewAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readGitHubPullStateAsync.ts"
+      },
+      {
+        "fromSymbol": "readPublishedVersionsAsync",
+        "toSymbol": "queryAvailabilityAsync",
+        "callExpression": "registry.queryAvailabilityAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/readPublishedVersionsAsync.ts"
+      },
+      {
+        "fromSymbol": "requestGitHubAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/coordinate/adapters/outbound/requestGitHubAsync.ts"
+      },
+      {
+        "fromSymbol": "runGitAsync",
+        "toSymbol": "runPackageManagerCommandAsync",
+        "callExpression": "runPackageManagerCommandAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/runGitAsync.ts"
+      },
+      {
+        "fromSymbol": "withCheckoutAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts"
+      },
+      {
+        "fromSymbol": "withCheckoutAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts"
+      },
+      {
+        "fromSymbol": "withCheckoutAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts"
+      },
+      {
+        "fromSymbol": "withCheckoutAsync",
+        "toSymbol": "useAsync",
+        "callExpression": "useAsync",
+        "sourcePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts"
+      },
+      {
+        "fromSymbol": "withCheckoutAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/coordinate/adapters/outbound/withCheckoutAsync.ts"
       },
       {
         "fromSymbol": "applyStagedPlanTargetsAsync",
@@ -38626,6 +41177,21 @@
         "sourcePath": "src/features/config/domain/parseApmConfig.ts"
       },
       {
+        "fromSymbol": "coordinateUpdatesAsync",
+        "toType": "ApmCoordinateUpdatesInput",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesAsync",
+        "toType": "ApmCoordinateUpdatesPorts",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesAsync",
+        "toType": "ApmCoordinateUpdatesResult",
+        "sourcePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts"
+      },
+      {
         "fromSymbol": "planAsync",
         "toType": "ApmPlanInput",
         "sourcePath": "src/features/plan/application/planAsync.ts"
@@ -39266,6 +41832,66 @@
         "sourcePath": "src/types/apply.ts"
       },
       {
+        "fromSymbol": "ApmCoordinateUpdatesInput",
+        "toType": "ApmUpdateSelector",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinatedRepository",
+        "toType": "ApmReleasePackage",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinatedRepository",
+        "toType": "ApmUpdateEdit",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmPullState",
+        "toType": "ApmPullCheck",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinationRound",
+        "toType": "ApmCoordinatedRepository",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinationRound",
+        "toType": "ApmCoordinationBlocker",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinateUpdatesResult",
+        "toType": "ApmCoordinationBlocker",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinateUpdatesPorts",
+        "toType": "ApmCandidatePull",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinateUpdatesPorts",
+        "toType": "ApmCoordinatedRepository",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinateUpdatesPorts",
+        "toType": "ApmPullState",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinateUpdatesPorts",
+        "toType": "ApmUpdateSelector",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
+        "fromSymbol": "ApmCoordinateUpdatesPorts",
+        "toType": "Readonly",
+        "sourcePath": "src/types/coordinate-updates.ts"
+      },
+      {
         "fromSymbol": "ApmExtensionArtifactIdentityRequest",
         "toType": "ApmMigrationArtifactRole",
         "sourcePath": "src/types/extension-artifact.ts"
@@ -39568,6 +42194,11 @@
       {
         "fromSymbol": "ApmReleasePackage",
         "toType": "ApmUpdateDeclaration",
+        "sourcePath": "src/types/release-order.ts"
+      },
+      {
+        "fromSymbol": "ApmReleaseOrderInput",
+        "toType": "ApmReleaseChange",
         "sourcePath": "src/types/release-order.ts"
       },
       {
@@ -40104,6 +42735,16 @@
         "fromSymbol": "readApmConfigAsync",
         "toType": "ApmConfig",
         "sourcePath": "src/features/config/adapters/outbound/readApmConfigAsync.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesProjectAsync",
+        "toType": "ApmCoordinateUpdatesInput",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "coordinateUpdatesProjectAsync",
+        "toType": "ApmCoordinateUpdatesResult",
+        "sourcePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts"
       },
       {
         "fromSymbol": "createNativePlanResolutionPort",

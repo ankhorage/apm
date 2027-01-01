@@ -1,5 +1,13 @@
 # @ankhorage/apm
 
+## 0.8.131
+
+### Patch Changes
+
+- 55b9b06: Add `apm update 'ankhorage/*'` and `apm update <pkg_name>`: one coordinator updates the configured
+  repositories bottom-up, merges one grouped dependency pull request per repository under the trusted
+  automerge rules and verifies each npm release before its consumers proceed.
+
 ## 0.8.130
 
 ### Patch Changes

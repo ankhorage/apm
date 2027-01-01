@@ -486,6 +486,20 @@ Source: `src/types/status.ts:162:1`
 | role | property | `"application" \| "host"` | yes |  |
 | source | property | `"file" \| "git" \| "registry" \| "unknown" \| "workspace"` | no |  |
 
+## ApmCandidatePull
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| headSha | property | `string` | yes |  |
+| number | property | `number` | yes |  |
+| repository | property | `string` | yes |  |
+
 ## ApmCompatibilityConstraint
 
 Kind: `type`
@@ -525,6 +539,92 @@ Source: `src/types/apm-config.ts:2:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | repositories | property | `readonly string[]` | yes |  |
+
+## ApmCoordinatedRepository
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:11:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| edits | property | `readonly ApmUpdateEdit[]` | yes |  |
+| packages | property | `readonly ApmReleasePackage[]` | yes |  |
+| releases | property | `readonly string[]` | yes |  |
+| repository | property | `string` | yes |  |
+| revision | property | `string` | yes |  |
+| unreleased | property | `readonly string[]` | yes |  |
+
+## ApmCoordinateUpdatesInput
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:4:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| repositories | property | `readonly string[]` | yes |  |
+| selector | property | `ApmUpdateSelector` | yes |  |
+
+## ApmCoordinateUpdatesPorts
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:77:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| mergePullAsync | property | `(pull: ApmCandidatePull) => Promise<void>` | yes |  |
+| publishCandidateAsync | property | `(repository: ApmCoordinatedRepository, selector: ApmUpdateSelector, propagated: readonly string[]) => Promise<ApmCandidatePull>` | yes |  |
+| readPublishedVersionsAsync | property | `(packageNames: readonly string[]) => Promise<Readonly<Record<string, string>>>` | yes |  |
+| readPullAsync | property | `(pull: ApmCandidatePull) => Promise<ApmPullState>` | yes |  |
+| readRepositoryAsync | property | `(repository: string, selector: ApmUpdateSelector, propagated: readonly string[]) => Promise<ApmCoordinatedRepository>` | yes |  |
+| waitAsync | property | `() => Promise<void>` | yes |  |
+
+## ApmCoordinateUpdatesResult
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:67:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| blocked | property | `readonly ApmCoordinationBlocker[]` | yes |  |
+| completed | property | `readonly { readonly releases: readonly string[]; readonly repository: string; readonly pullRequest?: number; }[]` | yes |  |
+
+## ApmCoordinationBlocker
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:56:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| reason | property | `string` | yes |  |
+| repository | property | `string` | yes |  |
+
+## ApmCoordinationRound
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:61:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| blocked | property | `readonly ApmCoordinationBlocker[]` | yes |  |
+| ready | property | `readonly ApmCoordinatedRepository[]` | yes |  |
 
 ## ApmDependencyDeclaration
 
@@ -792,6 +892,12 @@ Source: `src/types/status.ts:128:1`
 | path | property | `string` | no |  |
 | state | property | `"conflict" \| "missing" \| "supported" \| "unsupported"` | yes |  |
 | version | property | `string` | no |  |
+
+## ApmMergeDecision
+
+Kind: `unknown`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:53:1`
 
 ## ApmMigrationArtifactRole
 
@@ -1756,6 +1862,43 @@ Reusable project-status boundary shared by planning, apply validation, and verif
 | --- | --- | --- | --- | --- |
 | inspectStatusAsync | property | `(input: ApmStatusInput) => Promise<ApmStatusResult>` | yes |  |
 
+## ApmPullCheck
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:30:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| app | property | `string` | no |  |
+| conclusion | property | `string` | no |  |
+| id | property | `number` | yes |  |
+| name | property | `string` | yes |  |
+| status | property | `string` | yes |  |
+
+## ApmPullState
+
+Kind: `type`
+Module: `src/types/coordinate-updates.ts`
+Source: `src/types/coordinate-updates.ts:38:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| changesRequested | property | `boolean` | yes |  |
+| checks | property | `readonly ApmPullCheck[]` | yes |  |
+| draft | property | `boolean` | yes |  |
+| headSha | property | `string` | yes |  |
+| mergeable | property | `boolean` | no |  |
+| merged | property | `boolean` | yes |  |
+| open | property | `boolean` | yes |  |
+| sameRepository | property | `boolean` | yes |  |
+| statuses | property | `readonly { readonly context: string; readonly state: string; }[]` | yes |  |
+| unresolvedThreads | property | `boolean` | yes |  |
+
 ## ApmRegistryAvailabilityOptions
 
 Kind: `type`
@@ -1798,7 +1941,7 @@ Source: `src/types/registry.ts:6:1`
 
 Kind: `type`
 Module: `src/types/release-order.ts`
-Source: `src/types/release-order.ts:26:1`
+Source: `src/types/release-order.ts:33:1`
 
 ### Members
 
@@ -1806,6 +1949,19 @@ Source: `src/types/release-order.ts:26:1`
 | --- | --- | --- | --- | --- |
 | evidence | property | `readonly string[]` | yes |  |
 | reason | property | `"cycle" \| "unavailable-version" \| "upstream-blocked"` | yes |  |
+| repository | property | `string` | yes |  |
+
+## ApmReleaseChange
+
+Kind: `type`
+Module: `src/types/release-order.ts`
+Source: `src/types/release-order.ts:18:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| releases | property | `readonly string[]` | yes |  |
 | repository | property | `string` | yes |  |
 
 ## ApmReleaseEffect
@@ -1818,7 +1974,7 @@ Source: `src/types/update-protocol.ts:139:1`
 
 Kind: `type`
 Module: `src/types/release-order.ts`
-Source: `src/types/release-order.ts:32:1`
+Source: `src/types/release-order.ts:39:1`
 
 ### Members
 
@@ -1837,6 +1993,7 @@ Source: `src/types/release-order.ts:8:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| changes | property | `readonly ApmReleaseChange[]` | no |  |
 | packages | property | `readonly ApmReleasePackage[]` | yes |  |
 | publishedVersions | property | `Readonly<Record<string, string>>` | yes |  |
 | upstream | property | `readonly string[]` | no |  |
@@ -1856,6 +2013,7 @@ Source: `src/types/release-order.ts:3:1`
 | manifestPath | property | `string` | yes |  |
 | name | property | `string` | no |  |
 | repository | property | `string` | yes |  |
+| version | property | `string` | no |  |
 
 ## ApmReleaseRequirementEffect
 
@@ -1882,7 +2040,7 @@ Source: `src/types/update-protocol.ts:122:1`
 
 Kind: `type`
 Module: `src/types/release-order.ts`
-Source: `src/types/release-order.ts:16:1`
+Source: `src/types/release-order.ts:23:1`
 
 ### Members
 
@@ -2189,7 +2347,7 @@ Source: `src/types/update-protocol.ts:29:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:23:1`
+Source: `src/types/update-repository.ts:26:1`
 
 ### Members
 
@@ -2258,7 +2416,7 @@ Source: `src/types/update-validation.ts:73:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:38:1`
+Source: `src/types/update-repository.ts:41:1`
 
 ### Members
 
@@ -2303,7 +2461,7 @@ Source: `src/types/update-protocol.ts:35:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:16:1`
+Source: `src/types/update-repository.ts:18:1`
 
 ### Members
 
@@ -2313,6 +2471,7 @@ Source: `src/types/update-repository.ts:16:1`
 | isPrivate | property | `boolean` | yes |  |
 | manifestPath | property | `string` | yes |  |
 | name | property | `string` | no |  |
+| version | property | `string` | no |  |
 
 ## ApmUpdateOwnerIdentity
 
@@ -2365,6 +2524,7 @@ Source: `src/types/update-repository.ts:8:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| propagated | property | `readonly string[]` | no |  |
 | repository | property | `string` | yes |  |
 | rootPath | property | `string` | yes |  |
 | selector | property | `ApmUpdateSelector` | yes |  |
@@ -2373,7 +2533,7 @@ Source: `src/types/update-repository.ts:8:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:43:1`
+Source: `src/types/update-repository.ts:46:1`
 
 ### Members
 
@@ -2546,11 +2706,47 @@ Compose durable Node execution/recovery adapters behind the shared headless appl
   - options: `ApmApplyProjectOptions` (optional)
   - returns: `Promise<ApmApplyResult>`
 
+## coordinateUpdatesAsync
+
+Kind: `function`
+Module: `src/features/coordinate/application/coordinateUpdatesAsync.ts`
+Source: `src/features/coordinate/application/coordinateUpdatesAsync.ts:38:1`
+
+Reconcile the selected repositories until they are current.
+
+Every round re-reads the default branches and the registry, runs the independent ready
+repositories in parallel and re-plans. A failure blocks only the repositories which consume the
+failed one.
+
+### Signatures
+
+- `(input: ApmCoordinateUpdatesInput, ports: ApmCoordinateUpdatesPorts) => Promise<ApmCoordinateUpdatesResult>`
+  - input: `ApmCoordinateUpdatesInput`
+  - ports: `ApmCoordinateUpdatesPorts`
+  - returns: `Promise<ApmCoordinateUpdatesResult>`
+
+## coordinateUpdatesProjectAsync
+
+Kind: `function`
+Module: `src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts`
+Source: `src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts:24:1`
+
+Run the coordinator against GitHub and the npm registry.
+
+The manual commands and unattended automation use this same runner. It never publishes packages
+and never changes repository protections.
+
+### Signatures
+
+- `(input: ApmCoordinateUpdatesInput & { readonly accessToken: string; }) => Promise<ApmCoordinateUpdatesResult>`
+  - input: `ApmCoordinateUpdatesInput & { readonly accessToken: string; }`
+  - returns: `Promise<ApmCoordinateUpdatesResult>`
+
 ## createCliProvider
 
 Kind: `function`
 Module: `src/cli/createCliProvider.ts`
-Source: `src/cli/createCliProvider.ts:14:1`
+Source: `src/cli/createCliProvider.ts:15:1`
 
 Create the thin Ankh command provider over the same standalone APM command adapter.
 

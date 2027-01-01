@@ -1477,6 +1477,51 @@
     "structuredRows": []
   },
   {
+    "name": "ApmCandidatePull",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "headSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "number",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmCompatibilityConstraint",
     "title": null,
     "description": null,
@@ -1591,6 +1636,305 @@
         "name": "repositories",
         "kind": "property",
         "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmCoordinatedRepository",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmReleasePackage",
+      "ApmUpdateEdit"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "edits",
+        "kind": "property",
+        "type": "readonly ApmUpdateEdit[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "packages",
+        "kind": "property",
+        "type": "readonly ApmReleasePackage[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "releases",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unreleased",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmCoordinateUpdatesInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmUpdateSelector"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "repositories",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selector",
+        "kind": "property",
+        "type": "ApmUpdateSelector",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmCoordinateUpdatesPorts",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 77,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmCandidatePull",
+      "ApmCoordinatedRepository",
+      "ApmPullState",
+      "ApmUpdateSelector"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "mergePullAsync",
+        "kind": "property",
+        "type": "(pull: ApmCandidatePull) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "publishCandidateAsync",
+        "kind": "property",
+        "type": "(repository: ApmCoordinatedRepository, selector: ApmUpdateSelector, propagated: readonly string[]) => Promise<ApmCandidatePull>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readPublishedVersionsAsync",
+        "kind": "property",
+        "type": "(packageNames: readonly string[]) => Promise<Readonly<Record<string, string>>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readPullAsync",
+        "kind": "property",
+        "type": "(pull: ApmCandidatePull) => Promise<ApmPullState>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readRepositoryAsync",
+        "kind": "property",
+        "type": "(repository: string, selector: ApmUpdateSelector, propagated: readonly string[]) => Promise<ApmCoordinatedRepository>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "waitAsync",
+        "kind": "property",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmCoordinateUpdatesResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 67,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmCoordinationBlocker"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "blocked",
+        "kind": "property",
+        "type": "readonly ApmCoordinationBlocker[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "completed",
+        "kind": "property",
+        "type": "readonly { readonly releases: readonly string[]; readonly repository: string; readonly pullRequest?: number; }[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmCoordinationBlocker",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 56,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmCoordinationRound",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmCoordinatedRepository",
+      "ApmCoordinationBlocker"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "blocked",
+        "kind": "property",
+        "type": "readonly ApmCoordinationBlocker[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ready",
+        "kind": "property",
+        "type": "readonly ApmCoordinatedRepository[]",
         "required": true,
         "description": null
       }
@@ -2605,6 +2949,29 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmMergeDecision",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 53,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -6241,6 +6608,161 @@
     "structuredRows": []
   },
   {
+    "name": "ApmPullCheck",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 30,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "app",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "conclusion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmPullState",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/coordinate-updates.ts",
+    "sourceLocation": {
+      "filePath": "src/types/coordinate-updates.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmPullCheck"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "changesRequested",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "checks",
+        "kind": "property",
+        "type": "readonly ApmPullCheck[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "draft",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "headSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mergeable",
+        "kind": "property",
+        "type": "boolean",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "merged",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "open",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sameRepository",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "statuses",
+        "kind": "property",
+        "type": "readonly { readonly context: string; readonly state: string; }[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unresolvedThreads",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmRegistryAvailabilityOptions",
     "title": null,
     "description": null,
@@ -6396,7 +6918,7 @@
     "modulePath": "src/types/release-order.ts",
     "sourceLocation": {
       "filePath": "src/types/release-order.ts",
-      "line": 26,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -6417,6 +6939,44 @@
         "name": "reason",
         "kind": "property",
         "type": "\"cycle\" | \"unavailable-version\" | \"upstream-blocked\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmReleaseChange",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/release-order.ts",
+    "sourceLocation": {
+      "filePath": "src/types/release-order.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "releases",
+        "kind": "property",
+        "type": "readonly string[]",
         "required": true,
         "description": null
       },
@@ -6464,7 +7024,7 @@
     "modulePath": "src/types/release-order.ts",
     "sourceLocation": {
       "filePath": "src/types/release-order.ts",
-      "line": 32,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -6513,10 +7073,18 @@
       "src/nodeApm.ts"
     ],
     "relatedSymbols": [
+      "ApmReleaseChange",
       "ApmReleasePackage"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "changes",
+        "kind": "property",
+        "type": "readonly ApmReleaseChange[]",
+        "required": false,
+        "description": null
+      },
       {
         "name": "packages",
         "kind": "property",
@@ -6597,6 +7165,13 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "string",
+        "required": false,
         "description": null
       }
     ],
@@ -6690,7 +7265,7 @@
     "modulePath": "src/types/release-order.ts",
     "sourceLocation": {
       "filePath": "src/types/release-order.ts",
-      "line": 16,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -7805,7 +8380,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 23,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -8071,7 +8646,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 38,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -8235,7 +8810,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 16,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -8270,6 +8845,13 @@
       },
       {
         "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "version",
         "kind": "property",
         "type": "string",
         "required": false,
@@ -8447,6 +9029,13 @@
     "signatures": [],
     "members": [
       {
+        "name": "propagated",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "repository",
         "kind": "property",
         "type": "string",
@@ -8481,7 +9070,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 43,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -9086,6 +9675,92 @@
     "structuredRows": []
   },
   {
+    "name": "coordinateUpdatesAsync",
+    "title": null,
+    "description": "Reconcile the selected repositories until they are current.\n\nEvery round re-reads the default branches and the registry, runs the independent ready\nrepositories in parallel and re-plans. A failure blocks only the repositories which consume the\nfailed one.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/coordinate/application/coordinateUpdatesAsync.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmCoordinateUpdatesInput",
+      "ApmCoordinateUpdatesPorts",
+      "ApmCoordinateUpdatesResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmCoordinateUpdatesInput, ports: ApmCoordinateUpdatesPorts) => Promise<ApmCoordinateUpdatesResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmCoordinateUpdatesInput",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "ports",
+            "type": "ApmCoordinateUpdatesPorts",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmCoordinateUpdatesResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "coordinateUpdatesProjectAsync",
+    "title": null,
+    "description": "Run the coordinator against GitHub and the npm registry.\n\nThe manual commands and unattended automation use this same runner. It never publishes packages\nand never changes repository protections.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/coordinate/composition/coordinateUpdatesProjectAsync.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmCoordinateUpdatesInput",
+      "ApmCoordinateUpdatesResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmCoordinateUpdatesInput & { readonly accessToken: string; }) => Promise<ApmCoordinateUpdatesResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmCoordinateUpdatesInput & { readonly accessToken: string; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmCoordinateUpdatesResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createCliProvider",
     "title": null,
     "description": "Create the thin Ankh command provider over the same standalone APM command adapter.",
@@ -9096,7 +9771,7 @@
     "modulePath": "src/cli/createCliProvider.ts",
     "sourceLocation": {
       "filePath": "src/cli/createCliProvider.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
