@@ -1,6 +1,7 @@
 import { updateConfiguredRepositoriesAsync } from '../../features/coordinate/composition/updateConfiguredRepositoriesAsync.js';
 import type { ApmCliCommand } from '../../types/cli.js';
 import { readGitHubToken } from '../utils/readGitHubToken.js';
+import { writeUpdateResult } from '../utils/writeUpdateResult.js';
 
 const USAGE = "Usage: apm update ('ankhorage/*' | <pkg_name>)";
 
@@ -19,19 +20,6 @@ export const update = {
         target === 'ankhorage/*' ? { kind: 'ankhorage' } : { kind: 'package', name: target },
     });
 
-    for (const { repository, pullRequest, releases } of result.completed) {
-      const pull = pullRequest === undefined ? '' : ` merged #${pullRequest}`;
-      const released = releases.length === 0 ? '' : ` published ${releases.join(', ')}`;
-      context.writeStdout(`${repository}:${pull}${released}\n`);
-    }
-    for (const { repository, reason } of result.blocked) {
-      context.writeStdout(`${repository}: blocked, ${reason}\n`);
-    }
-    context.writeStdout(
-      result.blocked.length === 0
-        ? 'APM update: all selected repositories are current.\n'
-        : `APM update: ${result.blocked.length} repositories are blocked.\n`,
-    );
-    return result.blocked.length === 0 ? 0 : 2;
+    return writeUpdateResult(result, context);
   },
 } satisfies ApmCliCommand;

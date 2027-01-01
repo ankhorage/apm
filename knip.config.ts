@@ -8,6 +8,7 @@ export default createKnipConfig({
     'src/cli/createCliProvider.ts',
     'src/cli/provider.ts',
     'src/cli/runAsync.ts',
+    'src/cli/runUnattendedAsync.ts',
     'examples/**/*.ts',
     'paradox.config.ts',
     'eslint.config.mjs',
