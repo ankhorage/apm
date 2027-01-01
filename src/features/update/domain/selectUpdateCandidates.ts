@@ -14,13 +14,17 @@ export function selectUpdateCandidates(
   repository: string,
   manifests: readonly ApmUpdateManifest[],
   selector: ApmUpdateSelector,
+  propagated: readonly string[] = [],
 ): readonly ApmUpdateCandidate[] {
   const workspaceNames = new Set(manifests.map((manifest) => manifest.name));
   return manifests.flatMap(({ declarations, manifestPath }) =>
     declarations.flatMap((declaration) => {
       const { packageName, versionRange } = parseDependencyDeclaration(declaration);
       if (workspaceNames.has(packageName) || validRange(versionRange) === null) return [];
-      if (!matchesSelector(selector, declaration.name, packageName)) return [];
+      const isSelected =
+        propagated.includes(packageName) ||
+        matchesSelector(selector, declaration.name, packageName);
+      if (!isSelected) return [];
       const allowed = resolveAllowedVersions(repository, packageName, versionRange);
       return allowed === undefined
         ? []

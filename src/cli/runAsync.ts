@@ -5,10 +5,11 @@ import { apply } from './commands/apply.js';
 import { config } from './commands/config.js';
 import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';
+import { update } from './commands/update.js';
 import { verify } from './commands/verify.js';
 
 /***
- * Run standalone `apm status|plan|apply|verify|config` commands.
+ * Run standalone `apm status|plan|apply|verify|config|update` commands.
  *
  * Exit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for
  * blocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6
@@ -17,6 +18,10 @@ import { verify } from './commands/verify.js';
  * verify selects a durable operation with `--operation <operationId> [directory]`.
  * `apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and
  * saves them to `~/.ankh/apm.config.json`.
+ * `apm update 'ankhorage/*'` updates every existing Ankhorage dependency of those repositories and
+ * `apm update <pkg_name>` one existing dependency: one grouped pull request per repository is merged
+ * when green, conflict-free and without review findings, and releases are verified before consumers
+ * proceed. Exit code 2 reports blocked repositories.
  * @readme
  */
 export async function runAsync(argv: readonly string[], context: ApmCliContext): Promise<number> {
@@ -31,6 +36,7 @@ export async function runAsync(argv: readonly string[], context: ApmCliContext):
     if (command === 'apply') return apply.executeAsync(args, context);
     if (command === 'verify') return verify.executeAsync(args, context);
     if (command === 'config') return await config.executeAsync(args, context);
+    if (command === 'update') return await update.executeAsync(args, context);
     throw new Error(`Unknown command: ${command}`);
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
@@ -44,6 +50,7 @@ const HELP_TEXT = `Usage:
   apm apply (--plan <plan.json> | --resume <operationId> [directory]) [--json] [--allow-owner-code] [--allow-lifecycle-scripts] [--allow-external-effects]
   apm verify --operation <operationId> [directory] [--json]
   apm config
+  apm update ('ankhorage/*' | <pkg_name>)
 
 Exit codes:
   0 success

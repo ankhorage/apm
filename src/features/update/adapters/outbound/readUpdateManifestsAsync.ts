@@ -32,6 +32,7 @@ export async function readUpdateManifestsAsync(
         manifestPath: relativePath,
         isPrivate: manifest.private === true,
         ...(typeof manifest.name === 'string' ? { name: manifest.name } : {}),
+        ...(typeof manifest.version === 'string' ? { version: manifest.version } : {}),
         declarations: toManifestDeclarations(new Map(Object.entries(manifest))),
       };
     }),

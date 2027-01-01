@@ -24,26 +24,30 @@ export function collectAffectedRepositories(
   readonly affected: ReadonlyMap<string, readonly AffectedDeclaration[]>;
   readonly releasing: ReadonlySet<string>;
 } {
+  const changes = input.changes ?? [];
+  const known = new Set([...releasing, ...changes.flatMap(({ releases }) => releases)]);
   const pending = input.packages.flatMap((manifest) =>
     manifest.declarations.flatMap((declaration) =>
-      toPendingDeclaration(input, manifest, declaration, releasing),
+      toPendingDeclaration(input, manifest, declaration, known),
     ),
   );
   const seeds = input.upstream === undefined ? undefined : new Set(input.upstream);
-  const selected = new Set(
-    pending
+  const selected = new Set([
+    ...changes.map(({ repository }) => repository),
+    ...pending
       .filter(
         ({ packageName }) =>
-          seeds === undefined || seeds.has(packageName) || releasing.has(packageName),
+          seeds === undefined || seeds.has(packageName) || known.has(packageName),
       )
       .map(({ from }) => from.repository),
-  );
+  ]);
   const affected = pending.filter(({ from }) => selected.has(from.repository));
-  const next = new Set(
-    affected.flatMap(({ kind, from }) =>
+  const next = new Set([
+    ...known,
+    ...affected.flatMap(({ kind, from }) =>
       kind !== 'development' && !from.isPrivate && from.name !== undefined ? [from.name] : [],
     ),
-  );
+  ]);
   if (next.size > releasing.size) return collectAffectedRepositories(input, next);
   return {
     affected: new Map(

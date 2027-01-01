@@ -7,12 +7,13 @@ import { apply } from './commands/apply.js';
 import { config } from './commands/config.js';
 import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';
+import { update } from './commands/update.js';
 import { verify } from './commands/verify.js';
 import { runAsync } from './runAsync.js';
 
 /*** Create the thin Ankh command provider over the same standalone APM command adapter. */
 export function createCliProvider(version: string): AnkhRuntimeCommandProvider {
-  const commands = [status, plan, apply, verify, config] as const;
+  const commands = [status, plan, apply, verify, config, update] as const;
 
   return {
     id: '@ankhorage/apm',

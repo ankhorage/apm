@@ -17,7 +17,8 @@ describe('createCliProvider', () => {
       'apply',
       'verify',
       'config',
+      'update',
     ]);
-    expect(provider.handlers).toHaveLength(5);
+    expect(provider.handlers).toHaveLength(6);
   });
 });

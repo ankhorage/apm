@@ -9,8 +9,15 @@ export interface ApmReleaseOrderInput {
   readonly packages: readonly ApmReleasePackage[];
   /** Latest verified published version by registry package name. */
   readonly publishedVersions: Readonly<Record<string, string>>;
+  /** Repositories which already need a candidate or release, with the packages they publish. */
+  readonly changes?: readonly ApmReleaseChange[];
   /** Released package names which started this run; omit to evaluate every stale declaration. */
   readonly upstream?: readonly string[];
+}
+
+export interface ApmReleaseChange {
+  readonly releases: readonly string[];
+  readonly repository: string;
 }
 
 export interface ApmReleaseStep {

@@ -11,6 +11,8 @@ export interface ApmUpdateRepositoryInput {
   /** Root of a clean, disposable checkout which receives the candidate. */
   readonly rootPath: string;
   readonly selector: ApmUpdateSelector;
+  /** Internal packages released earlier in the same run, updated together with the selection. */
+  readonly propagated?: readonly string[];
 }
 
 export interface ApmUpdateManifest {
@@ -18,6 +20,7 @@ export interface ApmUpdateManifest {
   readonly isPrivate: boolean;
   readonly manifestPath: string;
   readonly name?: string;
+  readonly version?: string;
 }
 
 export interface ApmUpdateDeclaration {

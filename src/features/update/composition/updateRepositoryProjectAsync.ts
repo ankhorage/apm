@@ -21,7 +21,10 @@ export function updateRepositoryProjectAsync(
   input: ApmUpdateRepositoryInput,
 ): Promise<ApmUpdateRepositoryResult> {
   const { rootPath } = input;
-  const registry = createNpmRegistryAvailabilityPort();
+  // A repository's own .npmrc must not be able to interpolate the repository access token.
+  const registry = createNpmRegistryAvailabilityPort({
+    env: { ...process.env, GH_TOKEN: undefined, GITHUB_TOKEN: undefined },
+  });
   const bunAsync = (args: readonly string[]) => runUpdateCommandAsync('bun', args, rootPath);
 
   return updateRepositoryAsync(input, {

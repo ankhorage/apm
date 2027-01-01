@@ -1,13 +1,12 @@
 import type {
   ApmUpdateCandidate,
-  ApmUpdateEdit,
   ApmUpdateManifest,
   ApmUpdateRepositoryInput,
   ApmUpdateRepositoryPorts,
   ApmUpdateRepositoryResult,
 } from '../../../types/update-repository.js';
+import { buildUpdateEdits } from '../domain/buildUpdateEdits.js';
 import { listReleaseImpactedPackages } from '../domain/listReleaseImpactedPackages.js';
-import { rewriteDeclaredRange } from '../domain/rewriteDeclaredRange.js';
 import { selectUpdateCandidates } from '../domain/selectUpdateCandidates.js';
 
 const RULES_REPOSITORY = 'ankhorage/rules-repository';
@@ -22,18 +21,17 @@ export async function updateRepositoryAsync(
   }
   const before = await ports.readManifestsAsync();
   const ownerBoundaries = findOwnerBoundaries(input, before);
-  const candidates = selectUpdateCandidates(input.repository, before, input.selector);
+  const candidates = selectUpdateCandidates(
+    input.repository,
+    before,
+    input.selector,
+    input.propagated,
+  );
   if (candidates.length === 0) {
     return { changedFiles: [], edits: [], ownerBoundaries, releasedPackages: [] };
   }
   const targets = await ports.resolveTargetsAsync(candidates);
-  const edits = candidates.flatMap((candidate, index): readonly ApmUpdateEdit[] => {
-    const target = targets.at(index);
-    if (target === undefined) return [];
-    const targetRange = rewriteDeclaredRange(candidate, target);
-    const { kind, manifestPath, name, range } = candidate;
-    return targetRange === range ? [] : [{ kind, manifestPath, name, range, targetRange }];
-  });
+  const edits = buildUpdateEdits(candidates, targets);
 
   await ports.writeEditsAsync(edits);
   await ports.updateLockfileAsync(listRootUpdateNames(candidates));

@@ -1,6 +1,7 @@
 import { configureProjectAsync } from '../../features/config/composition/configureProjectAsync.js';
 import { apmConfigPath } from '../../features/config/utils/apmConfigPath.js';
 import type { ApmCliCommand } from '../../types/cli.js';
+import { readGitHubToken } from '../utils/readGitHubToken.js';
 
 /*** Interactively choose the automatically managed GitHub repositories. */
 export const config = {
@@ -9,15 +10,7 @@ export const config = {
   summary: 'Select the GitHub repositories managed automatically by APM.',
   executeAsync: async (argv, context) => {
     if (argv.length > 0) throw new Error('Usage: apm config');
-    const env = context.env ?? process.env;
-    const accessToken = [env.GH_TOKEN, env.GITHUB_TOKEN]
-      .map((token) => token?.trim())
-      .find(Boolean);
-    if (accessToken === undefined) {
-      throw new Error(
-        'apm config needs an authenticated GitHub token in GH_TOKEN or GITHUB_TOKEN.',
-      );
-    }
+    const accessToken = readGitHubToken('config', context);
     if (!process.stdin.isTTY) throw new Error('apm config needs an interactive terminal.');
 
     const configPath = apmConfigPath();
