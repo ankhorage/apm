@@ -2,6 +2,7 @@ import { updateConfiguredRepositoriesAsync } from '../features/coordinate/compos
 import { selectTriggerUpdates } from '../features/coordinate/domain/selectTriggerUpdates.js';
 import type { ApmCliContext } from '../types/cli.js';
 
+import { createProcessContext } from './utils/createProcessContext.js';
 import { readGitHubToken } from './utils/readGitHubToken.js';
 import { writeUpdateResult } from './utils/writeUpdateResult.js';
 
@@ -36,13 +37,5 @@ export async function runUnattendedAsync(
 }
 
 if (import.meta.main) {
-  process.exitCode = await runUnattendedAsync(process.argv.slice(2), {
-    cwd: process.cwd(),
-    writeStdout: (text) => {
-      process.stdout.write(text);
-    },
-    writeStderr: (text) => {
-      process.stderr.write(text);
-    },
-  });
+  process.exitCode = await runUnattendedAsync(process.argv.slice(2), createProcessContext());
 }

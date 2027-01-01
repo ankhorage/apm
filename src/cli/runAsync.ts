@@ -7,6 +7,7 @@ import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';
 import { update } from './commands/update.js';
 import { verify } from './commands/verify.js';
+import { createProcessContext } from './utils/createProcessContext.js';
 
 /***
  * Run standalone `apm status|plan|apply|verify|config|update` commands.
@@ -62,13 +63,5 @@ Exit codes:
 `;
 
 if (import.meta.main) {
-  process.exitCode = await runAsync(process.argv.slice(2), {
-    cwd: process.cwd(),
-    writeStdout: (text) => {
-      process.stdout.write(text);
-    },
-    writeStderr: (text) => {
-      process.stderr.write(text);
-    },
-  });
+  process.exitCode = await runAsync(process.argv.slice(2), createProcessContext());
 }
