@@ -47,6 +47,7 @@ graph TD
   module_src_cli_commands_update_ts["src/cli/commands/update.ts"]
   package__ankhorage_apm -.-> module_src_cli_commands_update_ts
   module_src_cli_commands_update_ts --> module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_commands_update_ts --> module_src_cli_utils_writeUpdateResult_ts
   module_src_cli_commands_update_ts --> module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
   module_src_cli_commands_update_ts --> module_src_types_cli_ts
   module_src_cli_commands_verify_ts["src/cli/commands/verify.ts"]
@@ -82,7 +83,24 @@ graph TD
   module_src_cli_runAsync_ts --> module_src_cli_commands_status_ts
   module_src_cli_runAsync_ts --> module_src_cli_commands_update_ts
   module_src_cli_runAsync_ts --> module_src_cli_commands_verify_ts
+  module_src_cli_runAsync_ts --> module_src_cli_utils_createProcessContext_ts
   module_src_cli_runAsync_ts --> module_src_types_cli_ts
+  module_src_cli_runUnattendedAsync_test_ts["src/cli/runUnattendedAsync.test.ts"]
+  package__ankhorage_apm -.-> module_src_cli_runUnattendedAsync_test_ts
+  module_src_cli_runUnattendedAsync_test_ts --> module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --> module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --> module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts["src/cli/runUnattendedAsync.ts"]
+  package__ankhorage_apm -.-> module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_ts --> module_src_cli_utils_createProcessContext_ts
+  module_src_cli_runUnattendedAsync_ts --> module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_runUnattendedAsync_ts --> module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_runUnattendedAsync_ts --> module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --> module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_cli_runUnattendedAsync_ts --> module_src_types_cli_ts
+  module_src_cli_utils_createProcessContext_ts["src/cli/utils/createProcessContext.ts"]
+  package__ankhorage_apm -.-> module_src_cli_utils_createProcessContext_ts
+  module_src_cli_utils_createProcessContext_ts --> module_src_types_cli_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts["src/cli/utils/parseProjectCommandArguments.test.ts"]
   package__ankhorage_apm -.-> module_src_cli_utils_parseProjectCommandArguments_test_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts --> module_src_cli_utils_parseProjectCommandArguments_ts
@@ -94,6 +112,10 @@ graph TD
   module_src_cli_utils_readGitHubToken_ts --> module_src_types_cli_ts
   module_src_cli_utils_writeProjectCommandResult_ts["src/cli/utils/writeProjectCommandResult.ts"]
   package__ankhorage_apm -.-> module_src_cli_utils_writeProjectCommandResult_ts
+  module_src_cli_utils_writeUpdateResult_ts["src/cli/utils/writeUpdateResult.ts"]
+  package__ankhorage_apm -.-> module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_utils_writeUpdateResult_ts --> module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --> module_src_types_coordinate_updates_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts["src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts"]
   package__ankhorage_apm -.-> module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --> module_src_types_package_manager_command_ts
@@ -501,6 +523,12 @@ graph TD
   module_src_features_coordinate_domain_planCoordinationRound_ts --> module_src_features_release_order_domain_planReleaseOrder_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --> module_src_types_coordinate_updates_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --> module_src_types_release_order_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts["src/features/coordinate/domain/selectTriggerUpdates.test.ts"]
+  package__ankhorage_apm -.-> module_src_features_coordinate_domain_selectTriggerUpdates_test_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts --> module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts["src/features/coordinate/domain/selectTriggerUpdates.ts"]
+  package__ankhorage_apm -.-> module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts --> module_src_types_update_repository_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts["src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts"]
   package__ankhorage_apm -.-> module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --> module_src_types_plan_staging_ts

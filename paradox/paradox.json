@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.132",
+      "value": "v0.8.133",
       "color": "cb3837"
     },
     {
@@ -387,6 +387,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/cli/utils/readGitHubToken.ts",
+        "src/cli/utils/writeUpdateResult.ts",
         "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
         "src/types/cli.ts"
       ],
@@ -461,10 +462,46 @@
         "src/cli/commands/status.ts",
         "src/cli/commands/update.ts",
         "src/cli/commands/verify.ts",
+        "src/cli/utils/createProcessContext.ts",
         "src/types/cli.ts"
       ],
       "exports": [
         "runAsync"
+      ]
+    },
+    {
+      "path": "src/cli/runUnattendedAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/runUnattendedAsync.ts",
+        "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+        "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/cli/runUnattendedAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/createProcessContext.ts",
+        "src/cli/utils/readGitHubToken.ts",
+        "src/cli/utils/writeUpdateResult.ts",
+        "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "src/features/coordinate/domain/selectTriggerUpdates.ts",
+        "src/types/cli.ts"
+      ],
+      "exports": [
+        "runUnattendedAsync"
+      ]
+    },
+    {
+      "path": "src/cli/utils/createProcessContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cli.ts"
+      ],
+      "exports": [
+        "createProcessContext"
       ]
     },
     {
@@ -501,6 +538,17 @@
       "dependencies": [],
       "exports": [
         "writeProjectCommandResult"
+      ]
+    },
+    {
+      "path": "src/cli/utils/writeUpdateResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/cli.ts",
+        "src/types/coordinate-updates.ts"
+      ],
+      "exports": [
+        "writeUpdateResult"
       ]
     },
     {
@@ -1387,6 +1435,24 @@
       ],
       "exports": [
         "planCoordinationRound"
+      ]
+    },
+    {
+      "path": "src/features/coordinate/domain/selectTriggerUpdates.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/coordinate/domain/selectTriggerUpdates.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/coordinate/domain/selectTriggerUpdates.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/update-repository.ts"
+      ],
+      "exports": [
+        "selectTriggerUpdates"
       ]
     },
     {
@@ -15013,7 +15079,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runAsync.ts",
-        "line": 27,
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "context",
+      "description": "Capture the output of one triggered run with a fixed token.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runUnattendedAsync.test.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "runUnattendedAsync",
+      "description": "Run the coordinator for the GitHub Actions trigger of the current job.\n\nThis is the hosted counterpart of `apm update`: same coordinator, same report, with the\nversion-controlled configuration file given as its only argument.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/runUnattendedAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProcessContext",
+      "description": "Bind a CLI entrypoint to the current process directory and output streams.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/createProcessContext.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -15047,6 +15146,17 @@
       "sourceLocation": {
         "filePath": "src/cli/utils/writeProjectCommandResult.ts",
         "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeUpdateResult",
+      "description": "Report one coordinator run; exit code 2 reports blocked repositories.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/writeUpdateResult.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -17670,7 +17780,7 @@
     },
     {
       "name": "updateConfiguredRepositoriesAsync",
-      "description": "Run the shared coordinator for the repositories selected in the local APM configuration.",
+      "description": "Run the shared coordinator for the repositories selected in one APM configuration file.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -17776,6 +17886,17 @@
         "filePath": "src/features/coordinate/domain/planCoordinationRound.ts",
         "line": 78,
         "column": 9
+      }
+    },
+    {
+      "name": "selectTriggerUpdates",
+      "description": "Map a GitHub Actions trigger to the coordinator runs it owes, in order.\n\nA `repository_dispatch` release only wakes the coordinator: every internal dependency is\nreconciled against the registry, so a lost or superseded event needs no replay. The schedule\nadditionally installs external updates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/coordinate/domain/selectTriggerUpdates.ts",
+        "line": 10,
+        "column": 1
       }
     },
     {
@@ -25719,6 +25840,56 @@
         "sourcePath": "src/cli/runAsync.ts"
       },
       {
+        "fromPath": "src/cli/runAsync.ts",
+        "toPath": "src/cli/utils/createProcessContext.ts",
+        "sourcePath": "src/cli/runAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.test.ts",
+        "toPath": "src/features/config/adapters/outbound/readApmConfigAsync.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.test.ts",
+        "toPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.test.ts",
+        "toPath": "src/cli/runUnattendedAsync.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.ts",
+        "toPath": "src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.ts",
+        "toPath": "src/features/coordinate/domain/selectTriggerUpdates.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.ts",
+        "toPath": "src/types/cli.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.ts",
+        "toPath": "src/cli/utils/createProcessContext.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.ts",
+        "toPath": "src/cli/utils/readGitHubToken.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/runUnattendedAsync.ts",
+        "toPath": "src/cli/utils/writeUpdateResult.ts",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
         "fromPath": "src/types/apply-project.ts",
         "toPath": "src/types/apply.ts",
         "sourcePath": "src/types/apply-project.ts"
@@ -26064,6 +26235,11 @@
         "sourcePath": "src/cli/commands/update.ts"
       },
       {
+        "fromPath": "src/cli/commands/update.ts",
+        "toPath": "src/cli/utils/writeUpdateResult.ts",
+        "sourcePath": "src/cli/commands/update.ts"
+      },
+      {
         "fromPath": "src/cli/commands/verify.ts",
         "toPath": "src/features/verify/composition/verifyProjectAsync.ts",
         "sourcePath": "src/cli/commands/verify.ts"
@@ -26079,6 +26255,11 @@
         "sourcePath": "src/cli/commands/verify.ts"
       },
       {
+        "fromPath": "src/cli/utils/createProcessContext.ts",
+        "toPath": "src/types/cli.ts",
+        "sourcePath": "src/cli/utils/createProcessContext.ts"
+      },
+      {
         "fromPath": "src/cli/utils/parseProjectCommandArguments.test.ts",
         "toPath": "src/cli/utils/parseProjectCommandArguments.ts",
         "sourcePath": "src/cli/utils/parseProjectCommandArguments.test.ts"
@@ -26092,6 +26273,16 @@
         "fromPath": "src/cli/utils/readGitHubToken.ts",
         "toPath": "src/types/cli.ts",
         "sourcePath": "src/cli/utils/readGitHubToken.ts"
+      },
+      {
+        "fromPath": "src/cli/utils/writeUpdateResult.ts",
+        "toPath": "src/types/cli.ts",
+        "sourcePath": "src/cli/utils/writeUpdateResult.ts"
+      },
+      {
+        "fromPath": "src/cli/utils/writeUpdateResult.ts",
+        "toPath": "src/types/coordinate-updates.ts",
+        "sourcePath": "src/cli/utils/writeUpdateResult.ts"
       },
       {
         "fromPath": "src/features/apply/application/applyAsync.test.ts",
@@ -26957,6 +27148,16 @@
         "fromPath": "src/features/coordinate/domain/planCoordinationRound.ts",
         "toPath": "src/features/release-order/domain/planReleaseOrder.ts",
         "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/selectTriggerUpdates.test.ts",
+        "toPath": "src/features/coordinate/domain/selectTriggerUpdates.ts",
+        "sourcePath": "src/features/coordinate/domain/selectTriggerUpdates.test.ts"
+      },
+      {
+        "fromPath": "src/features/coordinate/domain/selectTriggerUpdates.ts",
+        "toPath": "src/types/update-repository.ts",
+        "sourcePath": "src/features/coordinate/domain/selectTriggerUpdates.ts"
       },
       {
         "fromPath": "src/features/plan/application/planAsync.test.ts",
@@ -29983,6 +30184,90 @@
         "sourcePath": "src/cli/runAsync.ts"
       },
       {
+        "fromSymbol": "src/cli/runAsync.ts",
+        "toSymbol": "createProcessContext",
+        "callExpression": "createProcessContext",
+        "sourcePath": "src/cli/runAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.test.ts",
+        "toSymbol": "runUnattendedAsync",
+        "callExpression": "runUnattendedAsync",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.test.ts",
+        "toSymbol": "context",
+        "callExpression": "context",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.test.ts",
+        "toSymbol": "readApmConfigAsync",
+        "callExpression": "readApmConfigAsync",
+        "sourcePath": "src/cli/runUnattendedAsync.test.ts"
+      },
+      {
+        "fromSymbol": "runUnattendedAsync",
+        "toSymbol": "selectTriggerUpdates",
+        "callExpression": "selectTriggerUpdates",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromSymbol": "runUnattendedAsync",
+        "toSymbol": "readGitHubToken",
+        "callExpression": "readGitHubToken",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.ts",
+        "toSymbol": "updateAsync",
+        "callExpression": "updateAsync",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.ts",
+        "toSymbol": "writeUpdateResult",
+        "callExpression": "writeUpdateResult",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromSymbol": "runUnattendedAsync",
+        "toSymbol": "writeStderr",
+        "callExpression": "context.writeStderr",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.ts",
+        "toSymbol": "runUnattendedAsync",
+        "callExpression": "runUnattendedAsync",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
+        "fromSymbol": "src/cli/runUnattendedAsync.ts",
+        "toSymbol": "createProcessContext",
+        "callExpression": "createProcessContext",
+        "sourcePath": "src/cli/runUnattendedAsync.ts"
+      },
+      {
         "fromSymbol": "createRegistryPackageRequest",
         "toSymbol": "ensureTrailingSlash",
         "callExpression": "ensureTrailingSlash",
@@ -30224,8 +30509,8 @@
       },
       {
         "fromSymbol": "executeAsync",
-        "toSymbol": "writeStdout",
-        "callExpression": "context.writeStdout",
+        "toSymbol": "writeUpdateResult",
+        "callExpression": "writeUpdateResult",
         "sourcePath": "src/cli/commands/update.ts"
       },
       {
@@ -30287,6 +30572,12 @@
         "toSymbol": "writeStdout",
         "callExpression": "writeStdout",
         "sourcePath": "src/cli/utils/writeProjectCommandResult.ts"
+      },
+      {
+        "fromSymbol": "writeUpdateResult",
+        "toSymbol": "writeStdout",
+        "callExpression": "context.writeStdout",
+        "sourcePath": "src/cli/utils/writeUpdateResult.ts"
       },
       {
         "fromSymbol": "src/features/apply/application/applyAsync.test.ts",
@@ -32741,6 +33032,30 @@
         "toSymbol": "visit",
         "callExpression": "visit",
         "sourcePath": "src/features/coordinate/domain/planCoordinationRound.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/selectTriggerUpdates.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/coordinate/domain/selectTriggerUpdates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/selectTriggerUpdates.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/coordinate/domain/selectTriggerUpdates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/selectTriggerUpdates.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/coordinate/domain/selectTriggerUpdates.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/coordinate/domain/selectTriggerUpdates.test.ts",
+        "toSymbol": "selectTriggerUpdates",
+        "callExpression": "selectTriggerUpdates",
+        "sourcePath": "src/features/coordinate/domain/selectTriggerUpdates.test.ts"
       },
       {
         "fromSymbol": "digestAsync",

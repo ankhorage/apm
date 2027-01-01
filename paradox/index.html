@@ -148,6 +148,21 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/runUnattendedAsync.test.ts">
+      src/cli/runUnattendedAsync.test.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/runUnattendedAsync.ts">
+      src/cli/runUnattendedAsync.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/utils/createProcessContext.ts">
+      src/cli/utils/createProcessContext.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/cli/utils/parseProjectCommandArguments.ts">
       src/cli/utils/parseProjectCommandArguments.ts
       <small>1 function</small>
@@ -160,6 +175,11 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/cli/utils/writeProjectCommandResult.ts">
       src/cli/utils/writeProjectCommandResult.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/cli/utils/writeUpdateResult.ts">
+      src/cli/utils/writeUpdateResult.ts
       <small>1 function</small>
     </button>
   </li><li>
@@ -501,6 +521,11 @@
     <button class="nav-button" type="button" data-target="src/features/coordinate/domain/planCoordinationRound.ts">
       src/features/coordinate/domain/planCoordinationRound.ts
       <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/coordinate/domain/selectTriggerUpdates.ts">
+      src/features/coordinate/domain/selectTriggerUpdates.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts">
@@ -1304,7 +1329,7 @@
       <div class="summary">
         <div><strong>220</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>289</strong><span class="muted">modules</span></div>
+        <div><strong>295</strong><span class="muted">modules</span></div>
         <div><strong>3</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1374,10 +1399,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/utils/parseProjectCommandArguments.ts</code>, <code>src/cli/utils/writeProjectCommandResult.ts</code>, <code>src/features/status/composition/statusProjectAsync.ts</code>, <code>src/types/cli.ts</code></p>
     <p><strong>Exports:</strong> <code>status</code></p>
-  </article><article class="item" data-search="src/cli/commands/update.ts src/cli/utils/readGitHubToken.ts src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts src/types/cli.ts update">
+  </article><article class="item" data-search="src/cli/commands/update.ts src/cli/utils/readGitHubToken.ts src/cli/utils/writeUpdateResult.ts src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts src/types/cli.ts update">
     <h3>src/cli/commands/update.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/utils/readGitHubToken.ts</code>, <code>src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts</code>, <code>src/types/cli.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/utils/readGitHubToken.ts</code>, <code>src/cli/utils/writeUpdateResult.ts</code>, <code>src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts</code>, <code>src/types/cli.ts</code></p>
     <p><strong>Exports:</strong> <code>update</code></p>
   </article><article class="item" data-search="src/cli/commands/verify.ts src/features/verify/composition/verifyProjectAsync.ts src/types/cli.ts src/types/verify.ts verify">
     <h3>src/cli/commands/verify.ts</h3>
@@ -1404,11 +1429,26 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/cli/runAsync.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/cli/runAsync.ts src/cli/commands/apply.ts src/cli/commands/config.ts src/cli/commands/plan.ts src/cli/commands/status.ts src/cli/commands/update.ts src/cli/commands/verify.ts src/types/cli.ts runAsync">
+  </article><article class="item" data-search="src/cli/runAsync.ts src/cli/commands/apply.ts src/cli/commands/config.ts src/cli/commands/plan.ts src/cli/commands/status.ts src/cli/commands/update.ts src/cli/commands/verify.ts src/cli/utils/createProcessContext.ts src/types/cli.ts runAsync">
     <h3>src/cli/runAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/cli/commands/apply.ts</code>, <code>src/cli/commands/config.ts</code>, <code>src/cli/commands/plan.ts</code>, <code>src/cli/commands/status.ts</code>, <code>src/cli/commands/update.ts</code>, <code>src/cli/commands/verify.ts</code>, <code>src/types/cli.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/cli/commands/apply.ts</code>, <code>src/cli/commands/config.ts</code>, <code>src/cli/commands/plan.ts</code>, <code>src/cli/commands/status.ts</code>, <code>src/cli/commands/update.ts</code>, <code>src/cli/commands/verify.ts</code>, <code>src/cli/utils/createProcessContext.ts</code>, <code>src/types/cli.ts</code></p>
     <p><strong>Exports:</strong> <code>runAsync</code></p>
+  </article><article class="item" data-search="src/cli/runUnattendedAsync.test.ts src/cli/runUnattendedAsync.ts src/features/config/adapters/outbound/readApmConfigAsync.ts src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts">
+    <h3>src/cli/runUnattendedAsync.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/cli/runUnattendedAsync.ts</code>, <code>src/features/config/adapters/outbound/readApmConfigAsync.ts</code>, <code>src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/cli/runUnattendedAsync.ts src/cli/utils/createProcessContext.ts src/cli/utils/readGitHubToken.ts src/cli/utils/writeUpdateResult.ts src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts src/features/coordinate/domain/selectTriggerUpdates.ts src/types/cli.ts runUnattendedAsync">
+    <h3>src/cli/runUnattendedAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/cli/utils/createProcessContext.ts</code>, <code>src/cli/utils/readGitHubToken.ts</code>, <code>src/cli/utils/writeUpdateResult.ts</code>, <code>src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts</code>, <code>src/features/coordinate/domain/selectTriggerUpdates.ts</code>, <code>src/types/cli.ts</code></p>
+    <p><strong>Exports:</strong> <code>runUnattendedAsync</code></p>
+  </article><article class="item" data-search="src/cli/utils/createProcessContext.ts src/types/cli.ts createProcessContext">
+    <h3>src/cli/utils/createProcessContext.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/cli.ts</code></p>
+    <p><strong>Exports:</strong> <code>createProcessContext</code></p>
   </article><article class="item" data-search="src/cli/utils/parseProjectCommandArguments.test.ts src/cli/utils/parseProjectCommandArguments.ts">
     <h3>src/cli/utils/parseProjectCommandArguments.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1429,6 +1469,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>writeProjectCommandResult</code></p>
+  </article><article class="item" data-search="src/cli/utils/writeUpdateResult.ts src/types/cli.ts src/types/coordinate-updates.ts writeUpdateResult">
+    <h3>src/cli/utils/writeUpdateResult.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/cli.ts</code>, <code>src/types/coordinate-updates.ts</code></p>
+    <p><strong>Exports:</strong> <code>writeUpdateResult</code></p>
   </article><article class="item" data-search="src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts src/types/package-manager-command.ts src/types/plan-execution.ts buildPackageManagerInstallCommand">
     <h3>src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1794,6 +1839,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/release-order/domain/planReleaseOrder.ts</code>, <code>src/types/coordinate-updates.ts</code>, <code>src/types/release-order.ts</code></p>
     <p><strong>Exports:</strong> <code>planCoordinationRound</code></p>
+  </article><article class="item" data-search="src/features/coordinate/domain/selectTriggerUpdates.test.ts src/features/coordinate/domain/selectTriggerUpdates.ts">
+    <h3>src/features/coordinate/domain/selectTriggerUpdates.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/coordinate/domain/selectTriggerUpdates.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/features/coordinate/domain/selectTriggerUpdates.ts src/types/update-repository.ts selectTriggerUpdates">
+    <h3>src/features/coordinate/domain/selectTriggerUpdates.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/update-repository.ts</code></p>
+    <p><strong>Exports:</strong> <code>selectTriggerUpdates</code></p>
   </article><article class="item" data-search="src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts src/types/plan-staging.ts src/types/plan.ts applyStagedPlanTargetsAsync">
     <h3>src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -10495,6 +10550,7 @@ the caller discards.</p>
   module_src_cli_commands_update_ts[&quot;src/cli/commands/update.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_cli_commands_update_ts
   module_src_cli_commands_update_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_commands_update_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
   module_src_cli_commands_update_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
   module_src_cli_commands_update_ts --&gt; module_src_types_cli_ts
   module_src_cli_commands_verify_ts[&quot;src/cli/commands/verify.ts&quot;]
@@ -10530,7 +10586,24 @@ the caller discards.</p>
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_status_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_update_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_verify_ts
+  module_src_cli_runAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
   module_src_cli_runAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_runUnattendedAsync_test_ts[&quot;src/cli/runUnattendedAsync.test.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_runUnattendedAsync_test_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts[&quot;src/cli/runUnattendedAsync.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_createProcessContext_ts[&quot;src/cli/utils/createProcessContext.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_utils_createProcessContext_ts
+  module_src_cli_utils_createProcessContext_ts --&gt; module_src_types_cli_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts[&quot;src/cli/utils/parseProjectCommandArguments.test.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_cli_utils_parseProjectCommandArguments_test_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts --&gt; module_src_cli_utils_parseProjectCommandArguments_ts
@@ -10542,6 +10615,10 @@ the caller discards.</p>
   module_src_cli_utils_readGitHubToken_ts --&gt; module_src_types_cli_ts
   module_src_cli_utils_writeProjectCommandResult_ts[&quot;src/cli/utils/writeProjectCommandResult.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_cli_utils_writeProjectCommandResult_ts
+  module_src_cli_utils_writeUpdateResult_ts[&quot;src/cli/utils/writeUpdateResult.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts[&quot;src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --&gt; module_src_types_package_manager_command_ts
@@ -10949,6 +11026,12 @@ the caller discards.</p>
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_features_release_order_domain_planReleaseOrder_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_release_order_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.test.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_features_coordinate_domain_selectTriggerUpdates_test_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts --&gt; module_src_types_update_repository_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts[&quot;src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --&gt; module_src_types_plan_staging_ts
@@ -11890,6 +11973,7 @@ the caller discards.</p>
   module_src_cli_commands_update_ts[&quot;src/cli/commands/update.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_cli_commands_update_ts
   module_src_cli_commands_update_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_commands_update_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
   module_src_cli_commands_update_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
   module_src_cli_commands_update_ts --&gt; module_src_types_cli_ts
   module_src_cli_commands_verify_ts[&quot;src/cli/commands/verify.ts&quot;]
@@ -11925,7 +12009,24 @@ the caller discards.</p>
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_status_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_update_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_verify_ts
+  module_src_cli_runAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
   module_src_cli_runAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_runUnattendedAsync_test_ts[&quot;src/cli/runUnattendedAsync.test.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_runUnattendedAsync_test_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts[&quot;src/cli/runUnattendedAsync.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_createProcessContext_ts[&quot;src/cli/utils/createProcessContext.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_utils_createProcessContext_ts
+  module_src_cli_utils_createProcessContext_ts --&gt; module_src_types_cli_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts[&quot;src/cli/utils/parseProjectCommandArguments.test.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_cli_utils_parseProjectCommandArguments_test_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts --&gt; module_src_cli_utils_parseProjectCommandArguments_ts
@@ -11937,6 +12038,10 @@ the caller discards.</p>
   module_src_cli_utils_readGitHubToken_ts --&gt; module_src_types_cli_ts
   module_src_cli_utils_writeProjectCommandResult_ts[&quot;src/cli/utils/writeProjectCommandResult.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_cli_utils_writeProjectCommandResult_ts
+  module_src_cli_utils_writeUpdateResult_ts[&quot;src/cli/utils/writeUpdateResult.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts[&quot;src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --&gt; module_src_types_package_manager_command_ts
@@ -12344,6 +12449,12 @@ the caller discards.</p>
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_features_release_order_domain_planReleaseOrder_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_release_order_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.test.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_features_coordinate_domain_selectTriggerUpdates_test_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.ts&quot;]
+  package__ankhorage_apm -.-&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts --&gt; module_src_types_update_repository_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts[&quot;src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts&quot;]
   package__ankhorage_apm -.-&gt; module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --&gt; module_src_types_plan_staging_ts
@@ -13256,10 +13367,14 @@ the caller discards.</p>
   module_src_cli_provider_ts[&quot;src/cli/provider.ts&quot;]
   module_src_cli_runAsync_test_ts[&quot;src/cli/runAsync.test.ts&quot;]
   module_src_cli_runAsync_ts[&quot;src/cli/runAsync.ts&quot;]
+  module_src_cli_runUnattendedAsync_test_ts[&quot;src/cli/runUnattendedAsync.test.ts&quot;]
+  module_src_cli_runUnattendedAsync_ts[&quot;src/cli/runUnattendedAsync.ts&quot;]
+  module_src_cli_utils_createProcessContext_ts[&quot;src/cli/utils/createProcessContext.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_test_ts[&quot;src/cli/utils/parseProjectCommandArguments.test.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_ts[&quot;src/cli/utils/parseProjectCommandArguments.ts&quot;]
   module_src_cli_utils_readGitHubToken_ts[&quot;src/cli/utils/readGitHubToken.ts&quot;]
   module_src_cli_utils_writeProjectCommandResult_ts[&quot;src/cli/utils/writeProjectCommandResult.ts&quot;]
+  module_src_cli_utils_writeUpdateResult_ts[&quot;src/cli/utils/writeUpdateResult.ts&quot;]
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts[&quot;src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyJournalPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyJournalPort.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyLockPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyLockPort.ts&quot;]
@@ -13333,6 +13448,8 @@ the caller discards.</p>
   module_src_features_coordinate_domain_evaluateMergeGate_ts[&quot;src/features/coordinate/domain/evaluateMergeGate.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_test_ts[&quot;src/features/coordinate/domain/planCoordinationRound.test.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_ts[&quot;src/features/coordinate/domain/planCoordinationRound.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.test.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.ts&quot;]
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts[&quot;src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.test.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.ts&quot;]
@@ -13548,6 +13665,7 @@ the caller discards.</p>
   module_src_cli_commands_status_ts --&gt; module_src_features_status_composition_statusProjectAsync_ts
   module_src_cli_commands_status_ts --&gt; module_src_types_cli_ts
   module_src_cli_commands_update_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_commands_update_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
   module_src_cli_commands_update_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
   module_src_cli_commands_update_ts --&gt; module_src_types_cli_ts
   module_src_cli_commands_verify_ts --&gt; module_src_features_verify_composition_verifyProjectAsync_ts
@@ -13572,10 +13690,23 @@ the caller discards.</p>
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_status_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_update_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_verify_ts
+  module_src_cli_runAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
   module_src_cli_runAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_createProcessContext_ts --&gt; module_src_types_cli_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts --&gt; module_src_cli_utils_parseProjectCommandArguments_ts
   module_src_cli_utils_parseProjectCommandArguments_ts --&gt; module_src_types_status_ts
   module_src_cli_utils_readGitHubToken_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --&gt; module_src_types_package_manager_command_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --&gt; module_src_types_plan_execution_ts
   module_src_features_apply_adapters_outbound_createNodeApplyJournalPort_ts --&gt; module_src_features_apply_domain_parseApplyJournal_ts
@@ -13837,6 +13968,8 @@ the caller discards.</p>
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_features_release_order_domain_planReleaseOrder_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_release_order_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts --&gt; module_src_types_update_repository_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --&gt; module_src_types_plan_staging_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --&gt; module_src_types_plan_ts
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts --&gt; module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts
@@ -14358,10 +14491,14 @@ the caller discards.</p>
   module_src_cli_provider_ts[&quot;src/cli/provider.ts&quot;]
   module_src_cli_runAsync_test_ts[&quot;src/cli/runAsync.test.ts&quot;]
   module_src_cli_runAsync_ts[&quot;src/cli/runAsync.ts&quot;]
+  module_src_cli_runUnattendedAsync_test_ts[&quot;src/cli/runUnattendedAsync.test.ts&quot;]
+  module_src_cli_runUnattendedAsync_ts[&quot;src/cli/runUnattendedAsync.ts&quot;]
+  module_src_cli_utils_createProcessContext_ts[&quot;src/cli/utils/createProcessContext.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_test_ts[&quot;src/cli/utils/parseProjectCommandArguments.test.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_ts[&quot;src/cli/utils/parseProjectCommandArguments.ts&quot;]
   module_src_cli_utils_readGitHubToken_ts[&quot;src/cli/utils/readGitHubToken.ts&quot;]
   module_src_cli_utils_writeProjectCommandResult_ts[&quot;src/cli/utils/writeProjectCommandResult.ts&quot;]
+  module_src_cli_utils_writeUpdateResult_ts[&quot;src/cli/utils/writeUpdateResult.ts&quot;]
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts[&quot;src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyJournalPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyJournalPort.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyLockPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyLockPort.ts&quot;]
@@ -14435,6 +14572,8 @@ the caller discards.</p>
   module_src_features_coordinate_domain_evaluateMergeGate_ts[&quot;src/features/coordinate/domain/evaluateMergeGate.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_test_ts[&quot;src/features/coordinate/domain/planCoordinationRound.test.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_ts[&quot;src/features/coordinate/domain/planCoordinationRound.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.test.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.ts&quot;]
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts[&quot;src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.test.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.ts&quot;]
@@ -14650,6 +14789,7 @@ the caller discards.</p>
   module_src_cli_commands_status_ts --&gt; module_src_features_status_composition_statusProjectAsync_ts
   module_src_cli_commands_status_ts --&gt; module_src_types_cli_ts
   module_src_cli_commands_update_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_commands_update_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
   module_src_cli_commands_update_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
   module_src_cli_commands_update_ts --&gt; module_src_types_cli_ts
   module_src_cli_commands_verify_ts --&gt; module_src_features_verify_composition_verifyProjectAsync_ts
@@ -14674,10 +14814,23 @@ the caller discards.</p>
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_status_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_update_ts
   module_src_cli_runAsync_ts --&gt; module_src_cli_commands_verify_ts
+  module_src_cli_runAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
   module_src_cli_runAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_cli_runUnattendedAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_config_adapters_outbound_readApmConfigAsync_ts
+  module_src_cli_runUnattendedAsync_test_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_createProcessContext_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_readGitHubToken_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_cli_utils_writeUpdateResult_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_composition_updateConfiguredRepositoriesAsync_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_cli_runUnattendedAsync_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_createProcessContext_ts --&gt; module_src_types_cli_ts
   module_src_cli_utils_parseProjectCommandArguments_test_ts --&gt; module_src_cli_utils_parseProjectCommandArguments_ts
   module_src_cli_utils_parseProjectCommandArguments_ts --&gt; module_src_types_status_ts
   module_src_cli_utils_readGitHubToken_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_cli_ts
+  module_src_cli_utils_writeUpdateResult_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --&gt; module_src_types_package_manager_command_ts
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts --&gt; module_src_types_plan_execution_ts
   module_src_features_apply_adapters_outbound_createNodeApplyJournalPort_ts --&gt; module_src_features_apply_domain_parseApplyJournal_ts
@@ -14939,6 +15092,8 @@ the caller discards.</p>
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_features_release_order_domain_planReleaseOrder_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_coordinate_updates_ts
   module_src_features_coordinate_domain_planCoordinationRound_ts --&gt; module_src_types_release_order_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts --&gt; module_src_features_coordinate_domain_selectTriggerUpdates_ts
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts --&gt; module_src_types_update_repository_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --&gt; module_src_types_plan_staging_ts
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts --&gt; module_src_types_plan_ts
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts --&gt; module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts
@@ -15462,10 +15617,14 @@ the caller discards.</p>
   module_src_cli_provider_ts[&quot;src/cli/provider.ts&quot;]
   module_src_cli_runAsync_test_ts[&quot;src/cli/runAsync.test.ts&quot;]
   module_src_cli_runAsync_ts[&quot;src/cli/runAsync.ts&quot;]
+  module_src_cli_runUnattendedAsync_test_ts[&quot;src/cli/runUnattendedAsync.test.ts&quot;]
+  module_src_cli_runUnattendedAsync_ts[&quot;src/cli/runUnattendedAsync.ts&quot;]
+  module_src_cli_utils_createProcessContext_ts[&quot;src/cli/utils/createProcessContext.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_test_ts[&quot;src/cli/utils/parseProjectCommandArguments.test.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_ts[&quot;src/cli/utils/parseProjectCommandArguments.ts&quot;]
   module_src_cli_utils_readGitHubToken_ts[&quot;src/cli/utils/readGitHubToken.ts&quot;]
   module_src_cli_utils_writeProjectCommandResult_ts[&quot;src/cli/utils/writeProjectCommandResult.ts&quot;]
+  module_src_cli_utils_writeUpdateResult_ts[&quot;src/cli/utils/writeUpdateResult.ts&quot;]
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts[&quot;src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyJournalPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyJournalPort.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyLockPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyLockPort.ts&quot;]
@@ -15539,6 +15698,8 @@ the caller discards.</p>
   module_src_features_coordinate_domain_evaluateMergeGate_ts[&quot;src/features/coordinate/domain/evaluateMergeGate.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_test_ts[&quot;src/features/coordinate/domain/planCoordinationRound.test.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_ts[&quot;src/features/coordinate/domain/planCoordinationRound.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.test.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.ts&quot;]
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts[&quot;src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.test.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.ts&quot;]
@@ -16526,10 +16687,14 @@ the caller discards.</p>
   module_src_cli_provider_ts[&quot;src/cli/provider.ts&quot;]
   module_src_cli_runAsync_test_ts[&quot;src/cli/runAsync.test.ts&quot;]
   module_src_cli_runAsync_ts[&quot;src/cli/runAsync.ts&quot;]
+  module_src_cli_runUnattendedAsync_test_ts[&quot;src/cli/runUnattendedAsync.test.ts&quot;]
+  module_src_cli_runUnattendedAsync_ts[&quot;src/cli/runUnattendedAsync.ts&quot;]
+  module_src_cli_utils_createProcessContext_ts[&quot;src/cli/utils/createProcessContext.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_test_ts[&quot;src/cli/utils/parseProjectCommandArguments.test.ts&quot;]
   module_src_cli_utils_parseProjectCommandArguments_ts[&quot;src/cli/utils/parseProjectCommandArguments.ts&quot;]
   module_src_cli_utils_readGitHubToken_ts[&quot;src/cli/utils/readGitHubToken.ts&quot;]
   module_src_cli_utils_writeProjectCommandResult_ts[&quot;src/cli/utils/writeProjectCommandResult.ts&quot;]
+  module_src_cli_utils_writeUpdateResult_ts[&quot;src/cli/utils/writeUpdateResult.ts&quot;]
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts[&quot;src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyJournalPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyJournalPort.ts&quot;]
   module_src_features_apply_adapters_outbound_createNodeApplyLockPort_ts[&quot;src/features/apply/adapters/outbound/createNodeApplyLockPort.ts&quot;]
@@ -16603,6 +16768,8 @@ the caller discards.</p>
   module_src_features_coordinate_domain_evaluateMergeGate_ts[&quot;src/features/coordinate/domain/evaluateMergeGate.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_test_ts[&quot;src/features/coordinate/domain/planCoordinationRound.test.ts&quot;]
   module_src_features_coordinate_domain_planCoordinationRound_ts[&quot;src/features/coordinate/domain/planCoordinationRound.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_test_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.test.ts&quot;]
+  module_src_features_coordinate_domain_selectTriggerUpdates_ts[&quot;src/features/coordinate/domain/selectTriggerUpdates.ts&quot;]
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts[&quot;src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.test.ts&quot;]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts[&quot;src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.ts&quot;]
@@ -17939,7 +18106,7 @@ the caller discards.</p>
       <h2>src/cli/runAsync.ts</h2>
       <article class="item" data-search="runAsync src/cli/runAsync.ts Run standalone `apm status|plan|apply|verify|config|update` commands.&#10;&#10;Exit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for&#10;blocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6&#10;when explicit recovery is required. `--json` requests stable machine-readable command output.&#10;Apply starts from `--plan &lt;plan.json&gt;` or resumes with `--resume &lt;operationId&gt; [directory]`;&#10;verify selects a durable operation with `--operation &lt;operationId&gt; [directory]`.&#10;`apm config` interactively selects the managed GitHub repositories (GH_TOKEN or GITHUB_TOKEN) and&#10;saves them to `~/.ankh/apm.config.json`.&#10;`apm update &#39;ankhorage/*&#39;` updates every existing Ankhorage dependency of those repositories and&#10;`apm update &lt;pkg_name&gt;` one existing dependency: one grouped pull request per repository is merged&#10;when green, conflict-free and without review findings, and releases are verified before consumers&#10;proceed. Exit code 2 reports blocked repositories.">
     <h3>runAsync</h3>
-    <p class="muted"><code>src/cli/runAsync.ts:27:1</code></p>
+    <p class="muted"><code>src/cli/runAsync.ts:28:1</code></p>
     <p>Run standalone `apm status|plan|apply|verify|config|update` commands.
 
 Exit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for
@@ -17953,6 +18120,36 @@ saves them to `~/.ankh/apm.config.json`.
 `apm update &lt;pkg_name&gt;` one existing dependency: one grouped pull request per repository is merged
 when green, conflict-free and without review findings, and releases are verified before consumers
 proceed. Exit code 2 reports blocked repositories.</p>
+</article>
+    </section>
+  </section><section id="view-src-cli-rununattendedasync-test-ts" class="view" data-view="src/cli/runUnattendedAsync.test.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/runUnattendedAsync.test.ts</h2>
+      <article class="item" data-search="context src/cli/runUnattendedAsync.test.ts Capture the output of one triggered run with a fixed token.">
+    <h3>context</h3>
+    <p class="muted"><code>src/cli/runUnattendedAsync.test.ts:46:1</code></p>
+    <p>Capture the output of one triggered run with a fixed token.</p>
+</article>
+    </section>
+  </section><section id="view-src-cli-rununattendedasync-ts" class="view" data-view="src/cli/runUnattendedAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/runUnattendedAsync.ts</h2>
+      <article class="item" data-search="runUnattendedAsync src/cli/runUnattendedAsync.ts Run the coordinator for the GitHub Actions trigger of the current job.&#10;&#10;This is the hosted counterpart of `apm update`: same coordinator, same report, with the&#10;version-controlled configuration file given as its only argument.">
+    <h3>runUnattendedAsync</h3>
+    <p class="muted"><code>src/cli/runUnattendedAsync.ts:15:1</code></p>
+    <p>Run the coordinator for the GitHub Actions trigger of the current job.
+
+This is the hosted counterpart of `apm update`: same coordinator, same report, with the
+version-controlled configuration file given as its only argument.</p>
+</article>
+    </section>
+  </section><section id="view-src-cli-utils-createprocesscontext-ts" class="view" data-view="src/cli/utils/createProcessContext.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/utils/createProcessContext.ts</h2>
+      <article class="item" data-search="createProcessContext src/cli/utils/createProcessContext.ts Bind a CLI entrypoint to the current process directory and output streams.">
+    <h3>createProcessContext</h3>
+    <p class="muted"><code>src/cli/utils/createProcessContext.ts:4:1</code></p>
+    <p>Bind a CLI entrypoint to the current process directory and output streams.</p>
 </article>
     </section>
   </section><section id="view-src-cli-utils-parseprojectcommandarguments-ts" class="view" data-view="src/cli/utils/parseProjectCommandArguments.ts" hidden>
@@ -17980,6 +18177,15 @@ proceed. Exit code 2 reports blocked repositories.</p>
     <h3>writeProjectCommandResult</h3>
     <p class="muted"><code>src/cli/utils/writeProjectCommandResult.ts:2:1</code></p>
     <p>Render one command result as stable JSON or as a newline-terminated terminal summary.</p>
+</article>
+    </section>
+  </section><section id="view-src-cli-utils-writeupdateresult-ts" class="view" data-view="src/cli/utils/writeUpdateResult.ts" hidden>
+    <section class="panel">
+      <h2>src/cli/utils/writeUpdateResult.ts</h2>
+      <article class="item" data-search="writeUpdateResult src/cli/utils/writeUpdateResult.ts Report one coordinator run; exit code 2 reports blocked repositories.">
+    <h3>writeUpdateResult</h3>
+    <p class="muted"><code>src/cli/utils/writeUpdateResult.ts:5:1</code></p>
+    <p>Report one coordinator run; exit code 2 reports blocked repositories.</p>
 </article>
     </section>
   </section><section id="view-src-features-apply-adapters-outbound-buildpackagemanagerinstallcommand-ts" class="view" data-view="src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts" hidden>
@@ -19280,10 +19486,10 @@ and never changes repository protections.</p>
   </section><section id="view-src-features-coordinate-composition-updateconfiguredrepositoriesasync-ts" class="view" data-view="src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts</h2>
-      <article class="item" data-search="updateConfiguredRepositoriesAsync src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts Run the shared coordinator for the repositories selected in the local APM configuration.">
+      <article class="item" data-search="updateConfiguredRepositoriesAsync src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts Run the shared coordinator for the repositories selected in one APM configuration file.">
     <h3>updateConfiguredRepositoriesAsync</h3>
     <p class="muted"><code>src/features/coordinate/composition/updateConfiguredRepositoriesAsync.ts:8:1</code></p>
-    <p>Run the shared coordinator for the repositories selected in the local APM configuration.</p>
+    <p>Run the shared coordinator for the repositories selected in one APM configuration file.</p>
 </article>
     </section>
   </section><section id="view-src-features-coordinate-domain-evaluatemergegate-ts" class="view" data-view="src/features/coordinate/domain/evaluateMergeGate.ts" hidden>
@@ -19341,6 +19547,19 @@ until nothing it directly or transitively consumes is still pending or failed.</
     <h3>visit</h3>
     <p class="muted"><code>src/features/coordinate/domain/planCoordinationRound.ts:78:9</code></p>
     <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-coordinate-domain-selecttriggerupdates-ts" class="view" data-view="src/features/coordinate/domain/selectTriggerUpdates.ts" hidden>
+    <section class="panel">
+      <h2>src/features/coordinate/domain/selectTriggerUpdates.ts</h2>
+      <article class="item" data-search="selectTriggerUpdates src/features/coordinate/domain/selectTriggerUpdates.ts Map a GitHub Actions trigger to the coordinator runs it owes, in order.&#10;&#10;A `repository_dispatch` release only wakes the coordinator: every internal dependency is&#10;reconciled against the registry, so a lost or superseded event needs no replay. The schedule&#10;additionally installs external updates.">
+    <h3>selectTriggerUpdates</h3>
+    <p class="muted"><code>src/features/coordinate/domain/selectTriggerUpdates.ts:10:1</code></p>
+    <p>Map a GitHub Actions trigger to the coordinator runs it owes, in order.
+
+A `repository_dispatch` release only wakes the coordinator: every internal dependency is
+reconciled against the registry, so a lost or superseded event needs no replay. The schedule
+additionally installs external updates.</p>
 </article>
     </section>
   </section><section id="view-src-features-plan-adapters-outbound-applystagedplantargetsasync-ts" class="view" data-view="src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts" hidden>

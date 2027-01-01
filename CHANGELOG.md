@@ -1,5 +1,12 @@
 # @ankhorage/apm
 
+## 0.8.133
+
+### Patch Changes
+
+- 26a4a78: Add the unattended update runner which a central GitHub Actions workflow invokes for
+  `package-release` dispatches and on a daily schedule, using the same coordinator as `apm update`.
+
 ## 0.8.132
 
 ### Patch Changes
