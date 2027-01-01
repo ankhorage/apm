@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.8.132
+
+### Patch Changes
+
+- e232ff1: Update dependencies: `@ankhorage/repository`.
+
 ## 0.8.131
 
 ### Patch Changes
