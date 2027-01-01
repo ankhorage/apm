@@ -1,5 +1,4 @@
-import { readApmConfigAsync } from '../../features/config/adapters/outbound/readApmConfigAsync.js';
-import { coordinateUpdatesProjectAsync } from '../../features/coordinate/composition/coordinateUpdatesProjectAsync.js';
+import { updateConfiguredRepositoriesAsync } from '../../features/coordinate/composition/updateConfiguredRepositoriesAsync.js';
 import type { ApmCliCommand } from '../../types/cli.js';
 import { readGitHubToken } from '../utils/readGitHubToken.js';
 
@@ -14,14 +13,8 @@ export const update = {
     const [target, ...rest] = argv;
     if (target === undefined || rest.length > 0 || target.startsWith('-')) throw new Error(USAGE);
     const accessToken = readGitHubToken('update', context);
-    const { repositories } = await readApmConfigAsync();
-    if (repositories.length === 0) {
-      throw new Error('No repositories are configured. Run apm config first.');
-    }
-
-    const result = await coordinateUpdatesProjectAsync({
+    const result = await updateConfiguredRepositoriesAsync({
       accessToken,
-      repositories,
       selector:
         target === 'ankhorage/*' ? { kind: 'ankhorage' } : { kind: 'package', name: target },
     });
