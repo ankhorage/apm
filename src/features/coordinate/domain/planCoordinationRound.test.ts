@@ -15,6 +15,17 @@ describe('planCoordinationRound', () => {
     expect(round.ready.map(({ repository: name }) => name)).toEqual(['owner/base']);
     expect(round.blocked).toEqual([{ repository: 'owner/top', reason: 'Waits for owner/base.' }]);
   });
+
+  test('proceeds with a lockfile-only change and ignores an unchanged repository', () => {
+    const idle = { ...repository('idle'), edits: [], releases: [] };
+    const round = planCoordinationRound({
+      failed: new Set(),
+      publishedVersions: {},
+      repositories: [idle, { ...idle, repository: 'owner/locked', lockfileDigest: 'digest' }],
+    });
+
+    expect(round.ready.map(({ repository: name }) => name)).toEqual(['owner/locked']);
+  });
 });
 
 /*** Describe one repository with a pending external update which requires its own release. */

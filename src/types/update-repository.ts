@@ -61,12 +61,21 @@ export interface ApmUpdateRepositoryPorts {
   ) => Promise<void>;
   readonly listChangedFilesAsync: () => Promise<readonly string[]>;
   readonly readManifestsAsync: () => Promise<readonly ApmUpdateManifest[]>;
+  /** Fresh maximal lock content, or `undefined` when the current lockfile already matches it. */
+  readonly resolveLockfileAsync: (
+    candidates: readonly ApmUpdateCandidate[],
+    targets: readonly (string | undefined)[],
+    edits: readonly ApmUpdateEdit[],
+  ) => Promise<string | undefined>;
   /** Jointly compatible stable version per candidate, shared with maximal project planning. */
   readonly resolveTargetsAsync: (
     candidates: readonly ApmUpdateCandidate[],
     manifests: readonly ApmUpdateManifest[],
   ) => Promise<readonly (string | undefined)[]>;
   readonly synchronizeAsync: (input: { readonly toolchainChanged: boolean }) => Promise<void>;
+  /** Conservative lockfile update used by a named package update. */
   readonly updateLockfileAsync: (names: readonly string[]) => Promise<void>;
   readonly writeEditsAsync: (edits: readonly ApmUpdateEdit[]) => Promise<void>;
+  /** Write a fresh lockfile and install exactly it. */
+  readonly writeLockfileAsync: (content: string) => Promise<void>;
 }

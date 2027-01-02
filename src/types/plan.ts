@@ -2,6 +2,7 @@ import type { ApmPlanStepExecution } from './plan-execution.js';
 import type { ApmResolutionPolicy } from './resolution.js';
 import type { ApmProjectStatusPort } from './status-project.js';
 import type {
+  ApmLockedPackageEvidence,
   ApmPackageManagerName,
   ApmStatusAvailabilityMode,
   ApmStatusDiagnostic,
@@ -163,6 +164,8 @@ export interface ApmPlanResolutionRequest {
   readonly linker?: string;
   readonly lockfilePath?: string;
   readonly managerVersion?: string;
+  /** Lock graph a fresh resolution replaces, used to refuse silent downgrades. */
+  readonly previousPackages?: readonly ApmLockedPackageEvidence[];
 }
 
 export interface ApmPlanResolutionEffects {

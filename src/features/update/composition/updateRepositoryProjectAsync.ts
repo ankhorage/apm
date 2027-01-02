@@ -1,9 +1,13 @@
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import type {
   ApmUpdateRepositoryInput,
   ApmUpdateRepositoryResult,
 } from '../../../types/update-repository.js';
 import { createNpmPackageVersionsPort } from '../../resolution/adapters/outbound/createNpmPackageVersionsPort.js';
 import { readUpdateManifestsAsync } from '../adapters/outbound/readUpdateManifestsAsync.js';
+import { resolveFreshLockfileAsync } from '../adapters/outbound/resolveFreshLockfileAsync.js';
 import { resolveUpdateTargetsAsync } from '../adapters/outbound/resolveUpdateTargetsAsync.js';
 import { runUpdateCommandAsync } from '../adapters/outbound/runUpdateCommandAsync.js';
 import { writeUpdateEditsAsync } from '../adapters/outbound/writeUpdateEditsAsync.js';
@@ -37,7 +41,13 @@ export function updateRepositoryProjectAsync(
         manifests,
         versions,
       }),
+    resolveLockfileAsync: (candidates, targets, edits) =>
+      resolveFreshLockfileAsync({ rootPath, candidates, targets, edits }),
     writeEditsAsync: (edits) => writeUpdateEditsAsync(rootPath, edits),
+    writeLockfileAsync: async (content) => {
+      await writeFile(path.join(rootPath, 'bun.lock'), content, 'utf8');
+      await bunAsync(['install', '--frozen-lockfile', '--ignore-scripts']);
+    },
     updateLockfileAsync: async (names) => {
       // An unnamed `bun update` would bypass the policy exclusions, so reconcile with install.
       await bunAsync(

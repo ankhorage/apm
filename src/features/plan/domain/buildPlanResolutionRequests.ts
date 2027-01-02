@@ -32,6 +32,7 @@ export function buildPlanResolutionRequests(
           ? {
               ...resolved,
               freshResolution: true,
+              previousPackages: root.lockedPackages,
               held: held.filter(({ installRootId }) => installRootId === root.id),
             }
           : resolved;

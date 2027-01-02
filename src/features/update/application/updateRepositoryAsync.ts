@@ -1,5 +1,6 @@
 import type {
   ApmUpdateCandidate,
+  ApmUpdateEdit,
   ApmUpdateManifest,
   ApmUpdateRepositoryInput,
   ApmUpdateRepositoryPorts,
@@ -33,8 +34,7 @@ export async function updateRepositoryAsync(
   const targets = await ports.resolveTargetsAsync(candidates, before);
   const edits = buildUpdateEdits(candidates, targets);
 
-  await ports.writeEditsAsync(edits);
-  await ports.updateLockfileAsync(listRootUpdateNames(candidates));
+  await applyEditsAsync(input, ports, { candidates, targets, edits });
   await ports.synchronizeAsync({
     toolchainChanged: edits.some(({ name }) => name === '@ankhorage/devtools'),
   });
@@ -50,6 +50,33 @@ export async function updateRepositoryAsync(
     ownerBoundaries,
     releasedPackages,
   };
+}
+
+/***
+ * Write the edits and their lockfile.
+ *
+ * Update waves resolve the whole graph anew, so the old lockfile cannot cap transitive versions. A
+ * named package update stays narrow.
+ */
+async function applyEditsAsync(
+  { selector }: ApmUpdateRepositoryInput,
+  ports: ApmUpdateRepositoryPorts,
+  resolved: {
+    readonly candidates: readonly ApmUpdateCandidate[];
+    readonly edits: readonly ApmUpdateEdit[];
+    readonly targets: readonly (string | undefined)[];
+  },
+): Promise<void> {
+  const { candidates, targets, edits } = resolved;
+  if (selector.kind === 'package') {
+    await ports.writeEditsAsync(edits);
+    await ports.updateLockfileAsync(listRootUpdateNames(candidates));
+    return;
+  }
+  // Resolved against the current lockfile, before any manifest changes.
+  const lockfile = await ports.resolveLockfileAsync(candidates, targets, edits);
+  await ports.writeEditsAsync(edits);
+  if (lockfile !== undefined) await ports.writeLockfileAsync(lockfile);
 }
 
 /***

@@ -33,11 +33,7 @@ describe('updateRepositoryAsync', () => {
       '5.0.0',
     ]);
     expect(result.releasedPackages).toEqual(['@ankhorage/fixture']);
-    expect(run.calls).toEqual([
-      'lockfile @ankhorage/contracts @ankhorage/devtools',
-      'sync true',
-      'changeset @ankhorage/fixture',
-    ]);
+    expect(run.calls).toEqual(['fresh lockfile', 'sync true', 'changeset @ankhorage/fixture']);
   });
 
   test('creates no Changeset for development-only updates', async () => {
@@ -47,13 +43,13 @@ describe('updateRepositoryAsync', () => {
 
     expect(result.edits.map((edit) => edit.targetRange)).toEqual(['~8.0.0']);
     expect(result.releasedPackages).toEqual([]);
-    expect(run.calls).toEqual(['lockfile semver', 'sync false']);
+    expect(run.calls).toEqual(['fresh lockfile', 'sync false']);
   });
 
-  test('does not name peer-only dependencies to the lockfile update', async () => {
+  test('keeps a named update narrow and does not name peer-only dependencies', async () => {
     const run = fakeRepository([{ kind: 'peer', name: 'semver', range: '^7.0.0' }]);
 
-    await updateRepositoryAsync(input({ kind: 'external' }), run.ports);
+    await updateRepositoryAsync(input({ kind: 'package', name: 'semver' }), run.ports);
 
     expect(run.calls.at(0)).toBe('lockfile ');
   });
@@ -83,6 +79,8 @@ function fakeRepository(declarations: readonly ApmUpdateDeclaration[]) {
     resolveTargetsAsync: (candidates) =>
       Promise.resolve(candidates.map((candidate) => TARGETS[candidate.packageName])),
     writeEditsAsync: (changes) => Promise.resolve(void edits.push(...changes)),
+    resolveLockfileAsync: () => Promise.resolve('fresh'),
+    writeLockfileAsync: () => Promise.resolve(void calls.push('fresh lockfile')),
     updateLockfileAsync: (names) => Promise.resolve(void calls.push(`lockfile ${names.join(' ')}`)),
     synchronizeAsync: ({ toolchainChanged }) =>
       Promise.resolve(void calls.push(`sync ${String(toolchainChanged)}`)),
