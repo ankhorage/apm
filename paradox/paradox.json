@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.133",
+      "value": "v0.8.134",
       "color": "cb3837"
     },
     {
@@ -3123,10 +3123,19 @@
       ]
     },
     {
+      "path": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+        "src/features/update/domain/listPublishedManifestPaths.ts",
         "src/types/update-repository.ts"
       ],
       "exports": [
@@ -3211,6 +3220,14 @@
       ],
       "exports": [
         "buildUpdateEdits"
+      ]
+    },
+    {
+      "path": "src/features/update/domain/listPublishedManifestPaths.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "listPublishedManifestPaths"
       ]
     },
     {
@@ -12601,7 +12618,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -12867,7 +12884,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 41,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -13291,7 +13308,7 @@
       "modulePath": "src/types/update-repository.ts",
       "sourceLocation": {
         "filePath": "src/types/update-repository.ts",
-        "line": 46,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -24742,13 +24759,24 @@
       }
     },
     {
+      "name": "createRepositoryAsync",
+      "description": "Create a temporary repository holding the given package manifests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
       "name": "readUpdateManifestsAsync",
       "description": "Read the direct declarations of every package manifest detected in the repository.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -24759,7 +24787,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
-        "line": 43,
+        "line": 45,
         "column": 1
       }
     },
@@ -24770,7 +24798,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
-        "line": 50,
+        "line": 52,
         "column": 1
       }
     },
@@ -24903,6 +24931,17 @@
       "sourceLocation": {
         "filePath": "src/features/update/domain/buildUpdateEdits.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "listPublishedManifestPaths",
+      "description": "Name the manifests a repository release can publish: the root package and the members of the\nroot workspace. Examples and fixtures outside that boundary are never published.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/update/domain/listPublishedManifestPaths.ts",
+        "line": 7,
         "column": 1
       }
     },
@@ -29840,6 +29879,11 @@
         "sourcePath": "src/features/status/adapters/outbound/resolveBunRequiredPackageIds.ts"
       },
       {
+        "fromPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
         "fromPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
         "toPath": "src/types/update-repository.ts",
         "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
@@ -29847,6 +29891,11 @@
       {
         "fromPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
         "toPath": "src/features/status/adapters/outbound/inspectApmProjectAsync.ts",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts",
+        "toPath": "src/features/update/domain/listPublishedManifestPaths.ts",
         "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
       },
       {
@@ -41200,9 +41249,81 @@
         "sourcePath": "src/features/status/adapters/outbound/resolveBunRequiredPackageIds.ts"
       },
       {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createRepositoryAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createRepositoryAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "createRepositoryAsync",
+        "callExpression": "createRepositoryAsync",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "readUpdateManifestsAsync",
+        "callExpression": "readUpdateManifestsAsync",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"
+      },
+      {
         "fromSymbol": "readUpdateManifestsAsync",
         "toSymbol": "inspectApmProjectAsync",
         "callExpression": "inspectApmProjectAsync",
+        "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
+      },
+      {
+        "fromSymbol": "readUpdateManifestsAsync",
+        "toSymbol": "listPublishedManifestPaths",
+        "callExpression": "listPublishedManifestPaths",
         "sourcePath": "src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"
       },
       {

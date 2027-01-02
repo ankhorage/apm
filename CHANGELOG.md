@@ -1,5 +1,12 @@
 # @ankhorage/apm
 
+## 0.8.134
+
+### Patch Changes
+
+- a540e71: Only await and release packages the repository publishes: the root package and its workspace
+  members. Example and fixture manifests are no longer expected on npm.
+
 ## 0.8.133
 
 ### Patch Changes

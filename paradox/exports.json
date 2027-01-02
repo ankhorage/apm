@@ -8380,7 +8380,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 26,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -8646,7 +8646,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 41,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -9070,7 +9070,7 @@
     "modulePath": "src/types/update-repository.ts",
     "sourceLocation": {
       "filePath": "src/types/update-repository.ts",
-      "line": 46,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
