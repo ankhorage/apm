@@ -8,6 +8,8 @@ import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-stag
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import { readOptionalTextAsync } from '../../utils/readOptionalTextAsync.js';
 
+import { stageLocalReferencesAsync } from './stageLocalReferencesAsync.js';
+
 const CONFIG_FILES = [
   '.npmrc',
   '.yarnrc',
@@ -42,6 +44,11 @@ export async function stagePlanInstallRootAsync(
     CONFIG_FILES.map((relativePath) =>
       stageOptionalFileAsync(request.installRootPath, stageRoot, relativePath, 'configuration'),
     ),
+  );
+  await stageLocalReferencesAsync(
+    request.installRootPath,
+    stageRoot,
+    mutablePaths.filter((relativePath) => relativePath.endsWith('package.json')),
   );
   return {
     rootPath: stageRoot,
