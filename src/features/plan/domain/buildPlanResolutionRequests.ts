@@ -22,7 +22,11 @@ export function buildPlanResolutionRequests(
     (result, root) => {
       const rootTargets = targets.filter(({ installRootId }) => installRootId === root.id);
       if (rootTargets.length === 0 && !needsInstallRepair(status, policy, root.id)) return result;
-      const request = resolutionRequest(status, root, rootTargets);
+      const resolved = resolutionRequest(status, root, rootTargets);
+      const request =
+        resolved !== undefined && policy.dependencyUpdates === 'maximal'
+          ? { ...resolved, freshResolution: true }
+          : resolved;
       return request === undefined
         ? {
             requests: result.requests,

@@ -52,4 +52,22 @@ export const CAPABILITIES = [
     label: 'Update managed repositories',
     description: 'Update dependencies across the managed repositories and verify their releases.',
   },
+  {
+    id: 'apm.health',
+    owner: '@ankhorage/apm',
+    access: ['invoke'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Report project package health',
+    description:
+      'Report direct package states and the maximal compatible targets without mutating the project.',
+  },
+  {
+    id: 'apm.maximize',
+    owner: '@ankhorage/apm',
+    access: ['invoke'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Maximize project dependencies',
+    description:
+      'Install and verify the maximal compatible dependency configuration of a project in one step.',
+  },
 ] as const satisfies readonly Capability[];

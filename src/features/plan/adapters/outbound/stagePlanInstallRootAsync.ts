@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -24,9 +24,19 @@ export async function stagePlanInstallRootAsync(
   const stageRoot = await mkdtemp(path.join(tmpdir(), 'ankhorage-apm-plan-'));
   const mutablePaths = mutableRelativePaths(request);
   const mutableFiles = await Promise.all(
-    mutablePaths.map((relativePath) =>
-      stageFileAsync(request.installRootPath, stageRoot, relativePath, 'mutable'),
-    ),
+    mutablePaths.map(async (relativePath) => {
+      const file = await stageFileAsync(
+        request.installRootPath,
+        stageRoot,
+        relativePath,
+        'mutable',
+      );
+      // The original content stays reviewable evidence while the resolver starts without it.
+      if (request.freshResolution === true && isLockfile(relativePath)) {
+        await rm(file.stagedPath, { force: true });
+      }
+      return file;
+    }),
   );
   const configurationFiles = await Promise.all(
     CONFIG_FILES.map((relativePath) =>
@@ -105,6 +115,11 @@ function relativeWithinRoot(rootPath: string, candidate: string, allowRoot: bool
   if (relative === '' && allowRoot) return '';
   resolvePathWithinRoot(rootPath, relative);
   return toPortablePath(relative);
+}
+
+/*** Recognize the lockfiles a fresh resolution replaces. */
+function isLockfile(relativePath: string): boolean {
+  return /(?:^|\/)(?:bun\.lock|package-lock\.json)$/u.test(relativePath);
 }
 
 /*** Map the selected manager to the lockfile it is expected to create in staging. */

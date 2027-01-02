@@ -3,6 +3,8 @@ import type { ApmCliContext } from '../types/cli.js';
 
 import { apply } from './commands/apply.js';
 import { config } from './commands/config.js';
+import { health } from './commands/health.js';
+import { maximize } from './commands/maximize.js';
 import { plan } from './commands/plan.js';
 import { status } from './commands/status.js';
 import { update } from './commands/update.js';
@@ -10,7 +12,7 @@ import { verify } from './commands/verify.js';
 import { createProcessContext } from './utils/createProcessContext.js';
 
 /***
- * Run standalone `apm status|plan|apply|verify|config|update` commands.
+ * Run standalone `apm status|plan|apply|verify|config|update|health|maximize` commands.
  *
  * Exit codes are 0 for success, 1 for invalid invocation/unhandled execution errors, 2 for
  * blocked/incomplete/unverified outcomes, 4 for a known failed apply, 5 for cancellation, and 6
@@ -23,6 +25,9 @@ import { createProcessContext } from './utils/createProcessContext.js';
  * `apm update <pkg_name>` one existing dependency: one grouped pull request per repository is merged
  * when green, conflict-free and without review findings, and releases are verified before consumers
  * proceed. Exit code 2 reports blocked repositories.
+ * `apm health` reports the local project's direct package states and jointly feasible targets
+ * without mutation. `apm maximize` installs and verifies that configuration in one step;
+ * `--allow-owner-code` permits the installed Devtools sync and `expo install --fix`.
  * @readme
  */
 export async function runAsync(argv: readonly string[], context: ApmCliContext): Promise<number> {
@@ -38,6 +43,8 @@ export async function runAsync(argv: readonly string[], context: ApmCliContext):
     if (command === 'verify') return verify.executeAsync(args, context);
     if (command === 'config') return await config.executeAsync(args, context);
     if (command === 'update') return await update.executeAsync(args, context);
+    if (command === 'health') return await health.executeAsync(args, context);
+    if (command === 'maximize') return await maximize.executeAsync(args, context);
     throw new Error(`Unknown command: ${command}`);
   } catch (error) {
     context.writeStderr(`${error instanceof Error ? error.message : String(error)}\n`);
@@ -52,6 +59,8 @@ const HELP_TEXT = `Usage:
   apm verify --operation <operationId> [directory] [--json]
   apm config
   apm update ('ankhorage/*' | <pkg_name>)
+  apm health [directory] [--json] [--no-latest-ankhorage]
+  apm maximize [directory] [--json] [--no-latest-ankhorage] [--allow-owner-code]
 
 Exit codes:
   0 success

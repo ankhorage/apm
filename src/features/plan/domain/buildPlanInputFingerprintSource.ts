@@ -112,6 +112,14 @@ function availabilitySnapshot(availability: ApmPackageAvailabilityEvidence): obj
 function policySnapshot(policy: ApmPlanPolicy): object {
   return {
     dependencyUpdates: policy.dependencyUpdates,
+    ...(policy.maximal === undefined
+      ? {}
+      : {
+          maximal: {
+            latestAnkhorage: policy.maximal.latestAnkhorage,
+            repository: policy.maximal.repository ?? null,
+          },
+        }),
     selections: [...policy.selections].sort((left, right) =>
       compareText(selectionKey(left), selectionKey(right)),
     ),

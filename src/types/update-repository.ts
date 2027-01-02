@@ -61,9 +61,10 @@ export interface ApmUpdateRepositoryPorts {
   ) => Promise<void>;
   readonly listChangedFilesAsync: () => Promise<readonly string[]>;
   readonly readManifestsAsync: () => Promise<readonly ApmUpdateManifest[]>;
-  /** Latest published stable version per candidate which also satisfies its allowed range. */
+  /** Jointly compatible stable version per candidate, shared with maximal project planning. */
   readonly resolveTargetsAsync: (
     candidates: readonly ApmUpdateCandidate[],
+    manifests: readonly ApmUpdateManifest[],
   ) => Promise<readonly (string | undefined)[]>;
   readonly synchronizeAsync: (input: { readonly toolchainChanged: boolean }) => Promise<void>;
   readonly updateLockfileAsync: (names: readonly string[]) => Promise<void>;

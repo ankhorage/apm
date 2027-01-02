@@ -6,6 +6,7 @@ import { isMissingPathError } from '@ankhorage/utility/node/fs';
 import type { ApmCoordinatedRepository } from '../../../../types/coordinate-updates.js';
 import type { ApmStatusAvailabilityPort } from '../../../../types/status.js';
 import type { ApmUpdateManifest, ApmUpdateSelector } from '../../../../types/update-repository.js';
+import { createNpmPackageVersionsPort } from '../../../resolution/adapters/outbound/createNpmPackageVersionsPort.js';
 import { readUpdateManifestsAsync } from '../../../update/adapters/outbound/readUpdateManifestsAsync.js';
 import { resolveUpdateTargetsAsync } from '../../../update/adapters/outbound/resolveUpdateTargetsAsync.js';
 import { buildUpdateEdits } from '../../../update/domain/buildUpdateEdits.js';
@@ -34,9 +35,20 @@ export async function readCheckoutStateAsync({
 }: CheckoutStateInput): Promise<ApmCoordinatedRepository> {
   const revision = (await runGitAsync(['rev-parse', 'HEAD'], rootPath, accessToken)).trim();
   const manifests = await readUpdateManifestsAsync(rootPath);
+  const versions = createNpmPackageVersionsPort(rootPath, {
+    env: { ...process.env, GH_TOKEN: undefined, GITHUB_TOKEN: undefined },
+  });
   const candidates = selectUpdateCandidates(repository, manifests, selector, propagated);
   const targets =
-    candidates.length === 0 ? [] : await resolveUpdateTargetsAsync(rootPath, registry, candidates);
+    candidates.length === 0
+      ? []
+      : await resolveUpdateTargetsAsync({
+          rootPath,
+          repository,
+          candidates,
+          manifests,
+          versions,
+        });
   const edits = buildUpdateEdits(candidates, targets);
   const edited = manifests.map((manifest) => ({
     ...manifest,

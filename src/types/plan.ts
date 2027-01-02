@@ -1,4 +1,5 @@
 import type { ApmPlanStepExecution } from './plan-execution.js';
+import type { ApmResolutionPolicy } from './resolution.js';
 import type { ApmProjectStatusPort } from './status-project.js';
 import type {
   ApmPackageManagerName,
@@ -9,7 +10,7 @@ import type {
 } from './status.js';
 import type { ApmReleaseEffect } from './update-protocol.js';
 
-export type ApmPlanDependencyUpdateMode = 'none' | 'safe' | 'selected';
+export type ApmPlanDependencyUpdateMode = 'maximal' | 'none' | 'safe' | 'selected';
 
 export interface ApmPlanPackageSelector {
   readonly name: string;
@@ -41,6 +42,8 @@ export interface ApmPlanPackageSelection {
 export interface ApmPlanPolicyInput {
   readonly dependencyUpdates?: ApmPlanDependencyUpdateMode;
   readonly maxGeneratorIterations?: number;
+  /** Applies when `dependencyUpdates` is `maximal`. */
+  readonly maximal?: Partial<ApmResolutionPolicy>;
   readonly repairInstallations?: boolean;
   readonly repairProjections?: boolean;
   readonly selections?: readonly ApmPlanPackageSelection[];
@@ -52,6 +55,7 @@ export interface ApmPlanPolicy {
   readonly repairInstallations: boolean;
   readonly repairProjections: boolean;
   readonly selections: readonly ApmPlanPackageSelection[];
+  readonly maximal?: ApmResolutionPolicy;
 }
 
 export type ApmPlanBlockerCode =
@@ -62,6 +66,10 @@ export type ApmPlanBlockerCode =
   | 'plan.generator-selection-conflict'
   | 'plan.host-upgrade-required'
   | 'plan.input-changed'
+  | 'plan.maximal-expo-unknown'
+  | 'plan.maximal-incomplete'
+  | 'plan.maximal-unsatisfiable'
+  | 'plan.maximal-unsupported-manager'
   | 'plan.native-impact-unknown'
   | 'plan.non-registry-selection-unsupported'
   | 'plan.peer-conflict'
@@ -146,6 +154,8 @@ export interface ApmPlanResolutionRequest {
   readonly packagePaths: readonly string[];
   readonly rootPath: string;
   readonly targets: readonly ApmPlanDependencyTarget[];
+  /** Resolve without the existing lockfile so it cannot cap transitive versions. */
+  readonly freshResolution?: boolean;
   readonly linker?: string;
   readonly lockfilePath?: string;
   readonly managerVersion?: string;
@@ -252,9 +262,19 @@ export interface ApmPlanProjectOptions {
   readonly status?: ApmProjectStatusPort;
 }
 
+export interface ApmPlanMaximalSelectionPort {
+  readonly selectAsync: (input: {
+    readonly excluded: ReadonlySet<string>;
+    readonly policy: ApmPlanPolicy;
+    readonly status: ApmStatusResult;
+  }) => Promise<ApmPlanTargetSelectionResult>;
+}
+
 export interface ApmPlanPorts {
   readonly digest: ApmPlanDigestPort;
   readonly resolution: ApmPlanResolutionPort;
+  /** Required for the `maximal` dependency update mode. */
+  readonly maximal?: ApmPlanMaximalSelectionPort;
   readonly protocol?: ApmPlanProtocolPort;
 }
 

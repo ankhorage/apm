@@ -30,7 +30,7 @@ export async function updateRepositoryAsync(
   if (candidates.length === 0) {
     return { changedFiles: [], edits: [], ownerBoundaries, releasedPackages: [] };
   }
-  const targets = await ports.resolveTargetsAsync(candidates);
+  const targets = await ports.resolveTargetsAsync(candidates, before);
   const edits = buildUpdateEdits(candidates, targets);
 
   await ports.writeEditsAsync(edits);

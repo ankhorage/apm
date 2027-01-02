@@ -1,11 +1,15 @@
 import metadata from '../../../../package.json' with { type: 'json' };
 import type {
+  ApmPlanInput,
   ApmPlanProjectInput,
   ApmPlanProjectOptions,
   ApmPlanResult,
 } from '../../../types/plan.js';
+import type { ApmStatusResult } from '../../../types/status.js';
+import { createNpmPackageVersionsPort } from '../../resolution/adapters/outbound/createNpmPackageVersionsPort.js';
 import { inspectProjectStatusAsync } from '../../status/composition/inspectProjectStatusAsync.js';
 import { createNativePlanResolutionPort } from '../adapters/outbound/createNativePlanResolutionPort.js';
+import { createNodeMaximalSelectionPort } from '../adapters/outbound/createNodeMaximalSelectionPort.js';
 import { createSha256PlanDigestPort } from '../adapters/outbound/createSha256PlanDigestPort.js';
 import { planAsync } from '../application/planAsync.js';
 
@@ -24,10 +28,19 @@ export async function planProjectAsync(
     },
     options.status,
   );
+  return planInspectedProjectAsync(status, input.policy, options);
+}
+
+/*** Plan from already inspected status with the same native Node adapters. */
+export function planInspectedProjectAsync(
+  status: ApmStatusResult,
+  policy: ApmPlanInput['policy'],
+  options: ApmPlanProjectOptions = {},
+): Promise<ApmPlanResult> {
   return planAsync(
     {
       status,
-      ...(input.policy === undefined ? {} : { policy: input.policy }),
+      ...(policy === undefined ? {} : { policy }),
       executor: {
         apmVersion: metadata.version,
         runtime: 'node',
@@ -37,6 +50,7 @@ export async function planProjectAsync(
     {
       digest: digestPort,
       resolution: resolutionPort,
+      maximal: createNodeMaximalSelectionPort(createNpmPackageVersionsPort(status.rootPath)),
       ...(options.protocol === undefined ? {} : { protocol: options.protocol }),
     },
   );

@@ -62,6 +62,7 @@ function isPlanPolicy(value: unknown): value is ApmPlanPolicy {
   return (
     isRecord(value) &&
     (value.dependencyUpdates === 'safe' ||
+      value.dependencyUpdates === 'maximal' ||
       value.dependencyUpdates === 'selected' ||
       value.dependencyUpdates === 'none') &&
     Array.isArray(value.selections) &&

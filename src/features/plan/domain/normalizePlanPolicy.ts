@@ -8,5 +8,8 @@ export function normalizePlanPolicy(input: ApmPlanPolicyInput | undefined): ApmP
     repairInstallations: input?.repairInstallations ?? true,
     repairProjections: input?.repairProjections ?? true,
     maxGeneratorIterations: input?.maxGeneratorIterations ?? 4,
+    ...(input?.dependencyUpdates === 'maximal'
+      ? { maximal: { ...input.maximal, latestAnkhorage: input.maximal?.latestAnkhorage ?? true } }
+      : {}),
   };
 }
