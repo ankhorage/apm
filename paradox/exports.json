@@ -1487,7 +1487,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 24,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -1674,6 +1674,13 @@
         "description": null
       },
       {
+        "name": "lockfileDigest",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "packages",
         "kind": "property",
         "type": "readonly ApmReleasePackage[]",
@@ -1762,7 +1769,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 77,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [
@@ -1833,7 +1840,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 67,
+      "line": 69,
       "column": 1
     },
     "exportPaths": [
@@ -1873,7 +1880,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 56,
+      "line": 58,
       "column": 1
     },
     "exportPaths": [
@@ -1911,7 +1918,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 61,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -2544,6 +2551,58 @@
     "structuredRows": []
   },
   {
+    "name": "ApmFailedTarget",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 30,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "installRootId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetVersion",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmInstallationState",
     "title": null,
     "description": null,
@@ -2736,6 +2795,46 @@
         "name": "rootPath",
         "kind": "property",
         "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmJointResolution",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 65,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmResolutionConflict"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "conflicts",
+        "kind": "property",
+        "type": "readonly ApmResolutionConflict[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "versions",
+        "kind": "property",
+        "type": "ReadonlyMap<string, string>",
         "required": true,
         "description": null
       }
@@ -2952,6 +3051,295 @@
     "structuredRows": []
   },
   {
+    "name": "ApmMaximizeBlocker",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "code",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "evidence",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmMaximizeInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmApplyPermissions"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "latestAnkhorage",
+        "kind": "property",
+        "type": "boolean",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "\"apply\" | \"plan\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "permissions",
+        "kind": "property",
+        "type": "ApmApplyPermissions",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "rootPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmMaximizePorts",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 71,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmApplyPermissions",
+      "ApmApplyResult",
+      "ApmFailedTarget",
+      "ApmMaximizeInput",
+      "ApmPackageDeclarationEvidence",
+      "ApmPlanResult",
+      "ApmReconcileResult",
+      "ApmVerifyResult"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "applyAsync",
+        "kind": "property",
+        "type": "(plan: ApmPlanResult, permissions: ApmApplyPermissions) => Promise<ApmApplyResult>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listReconcilersAsync",
+        "kind": "property",
+        "type": "(rootPath: string) => Promise<readonly string[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "planAsync",
+        "kind": "property",
+        "type": "(input: ApmMaximizeInput) => Promise<{ readonly declarations: readonly ApmPackageDeclarationEvidence[]; readonly plan: ApmPlanResult; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readFailedTargetsAsync",
+        "kind": "property",
+        "type": "(rootPath: string) => Promise<readonly ApmFailedTarget[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reconcileAsync",
+        "kind": "property",
+        "type": "(plan: ApmPlanResult) => Promise<ApmReconcileResult>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "recordFailureAsync",
+        "kind": "property",
+        "type": "(input: { readonly operationId: string; readonly reason: string; readonly rootPath: string; }) => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "verifyAsync",
+        "kind": "property",
+        "type": "(rootPath: string, operationId: string) => Promise<ApmVerifyResult>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmMaximizeResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 58,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmApplyResult",
+      "ApmMaximizeBlocker",
+      "ApmPackageHealth",
+      "ApmPlanResult",
+      "ApmReconcileResult",
+      "ApmVerifyResult"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "apply",
+        "kind": "property",
+        "type": "ApmApplyResult",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "blockers",
+        "kind": "property",
+        "type": "readonly ApmMaximizeBlocker[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operation",
+        "kind": "property",
+        "type": "\"maximize\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "packages",
+        "kind": "property",
+        "type": "readonly ApmPackageHealth[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "plan",
+        "kind": "property",
+        "type": "ApmPlanResult",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reconcile",
+        "kind": "property",
+        "type": "ApmReconcileResult",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "rootPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "schemaVersion",
+        "kind": "property",
+        "type": "1",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"current\" | \"failed\" | \"blocked\" | \"planned\" | \"updated\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "verify",
+        "kind": "property",
+        "type": "ApmVerifyResult",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmMergeDecision",
     "title": null,
     "description": null,
@@ -2962,7 +3350,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 53,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -4097,6 +4485,215 @@
     "structuredRows": []
   },
   {
+    "name": "ApmPackageDeclarationEvidence",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 94,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmDependencyKind"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "declaredRange",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "installedVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "installRootId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "ApmDependencyKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lockedVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ownerPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmPackageHealth",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmPackageHealthState",
+      "ApmPackageUpdateLevel"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "declaredRange",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "evidence",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "installedVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "installRootId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"dependency\" | \"development\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lockedVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ownerPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "state",
+        "kind": "property",
+        "type": "ApmPackageHealthState",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "update",
+        "kind": "property",
+        "type": "ApmPackageUpdateLevel",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmPackageHealthState",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ApmPackageManagerEvidence",
     "title": null,
     "description": null,
@@ -4162,6 +4759,29 @@
     "sourceLocation": {
       "filePath": "src/types/status.ts",
       "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmPackageUpdateLevel",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -4260,6 +4880,39 @@
     "structuredRows": []
   },
   {
+    "name": "ApmPackageVersionsPort",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 71,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmRegistryPackageVersions"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "readVersionsAsync",
+        "kind": "property",
+        "type": "(packageName: string) => Promise<ApmRegistryPackageVersions>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmPlanArtifactIdentity",
     "title": null,
     "description": null,
@@ -4270,7 +4923,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 122,
+      "line": 133,
       "column": 1
     },
     "exportPaths": [
@@ -4336,7 +4989,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 85,
+      "line": 94,
       "column": 1
     },
     "exportPaths": [
@@ -4398,7 +5051,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 57,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -4421,7 +5074,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 79,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -4466,7 +5119,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 93,
+      "line": 102,
       "column": 1
     },
     "exportPaths": [
@@ -4574,7 +5227,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 12,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -4597,7 +5250,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 198,
+      "line": 215,
       "column": 1
     },
     "exportPaths": [
@@ -4628,7 +5281,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 180,
+      "line": 197,
       "column": 1
     },
     "exportPaths": [
@@ -4673,7 +5326,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 113,
+      "line": 124,
       "column": 1
     },
     "exportPaths": [
@@ -4739,7 +5392,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 186,
+      "line": 203,
       "column": 1
     },
     "exportPaths": [
@@ -4788,7 +5441,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 202,
+      "line": 219,
       "column": 1
     },
     "exportPaths": [
@@ -4823,6 +5476,41 @@
     "structuredRows": []
   },
   {
+    "name": "ApmPlanMaximalSelectionPort",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/plan.ts",
+    "sourceLocation": {
+      "filePath": "src/types/plan.ts",
+      "line": 272,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmPlanPolicy",
+      "ApmPlanTargetSelectionResult",
+      "ApmStatusResult"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "selectAsync",
+        "kind": "property",
+        "type": "(input: { readonly excluded: ReadonlySet<string>; readonly policy: ApmPlanPolicy; readonly status: ApmStatusResult; }) => Promise<ApmPlanTargetSelectionResult>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ApmPlanPackageSelection",
     "title": null,
     "description": null,
@@ -4833,7 +5521,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 36,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -4874,7 +5562,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 14,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -4926,7 +5614,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 49,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -4935,7 +5623,8 @@
     ],
     "relatedSymbols": [
       "ApmPlanDependencyUpdateMode",
-      "ApmPlanPackageSelection"
+      "ApmPlanPackageSelection",
+      "ApmResolutionPolicy"
     ],
     "signatures": [],
     "members": [
@@ -4951,6 +5640,13 @@
         "kind": "property",
         "type": "number",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "maximal",
+        "kind": "property",
+        "type": "ApmResolutionPolicy",
+        "required": false,
         "description": null
       },
       {
@@ -4988,7 +5684,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 41,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -4997,7 +5693,8 @@
     ],
     "relatedSymbols": [
       "ApmPlanDependencyUpdateMode",
-      "ApmPlanPackageSelection"
+      "ApmPlanPackageSelection",
+      "ApmResolutionPolicy"
     ],
     "signatures": [],
     "members": [
@@ -5012,6 +5709,13 @@
         "name": "maxGeneratorIterations",
         "kind": "property",
         "type": "number",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maximal",
+        "kind": "property",
+        "type": "Partial<ApmResolutionPolicy>",
         "required": false,
         "description": null
       },
@@ -5050,7 +5754,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 255,
+      "line": 280,
       "column": 1
     },
     "exportPaths": [
@@ -5059,6 +5763,7 @@
     ],
     "relatedSymbols": [
       "ApmPlanDigestPort",
+      "ApmPlanMaximalSelectionPort",
       "ApmPlanProtocolPort",
       "ApmPlanResolutionPort"
     ],
@@ -5069,6 +5774,13 @@
         "kind": "property",
         "type": "ApmPlanDigestPort",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "maximal",
+        "kind": "property",
+        "type": "ApmPlanMaximalSelectionPort",
+        "required": false,
         "description": null
       },
       {
@@ -5099,7 +5811,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 192,
+      "line": 209,
       "column": 1
     },
     "exportPaths": [
@@ -5147,7 +5859,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 250,
+      "line": 267,
       "column": 1
     },
     "exportPaths": [
@@ -5188,7 +5900,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 246,
+      "line": 263,
       "column": 1
     },
     "exportPaths": [
@@ -5222,7 +5934,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 226,
+      "line": 243,
       "column": 1
     },
     "exportPaths": [
@@ -5287,7 +5999,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 234,
+      "line": 251,
       "column": 1
     },
     "exportPaths": [
@@ -5383,7 +6095,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 154,
+      "line": 171,
       "column": 1
     },
     "exportPaths": [
@@ -5435,7 +6147,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 176,
+      "line": 193,
       "column": 1
     },
     "exportPaths": [
@@ -5469,7 +6181,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 142,
+      "line": 153,
       "column": 1
     },
     "exportPaths": [
@@ -5477,11 +6189,26 @@
       "src/nodeApm.ts"
     ],
     "relatedSymbols": [
+      "ApmLockedPackageEvidence",
       "ApmPackageManagerName",
       "ApmPlanDependencyTarget"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "freshResolution",
+        "kind": "property",
+        "type": "boolean",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "held",
+        "kind": "property",
+        "type": "readonly ApmPlanDependencyTarget[]",
+        "required": false,
+        "description": null
+      },
       {
         "name": "installRootId",
         "kind": "property",
@@ -5532,6 +6259,13 @@
         "description": null
       },
       {
+        "name": "previousPackages",
+        "kind": "property",
+        "type": "readonly ApmLockedPackageEvidence[]",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "rootPath",
         "kind": "property",
         "type": "string",
@@ -5559,7 +6293,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 161,
+      "line": 178,
       "column": 1
     },
     "exportPaths": [
@@ -5675,7 +6409,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 131,
+      "line": 142,
       "column": 1
     },
     "exportPaths": [
@@ -5755,7 +6489,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 261,
+      "line": 288,
       "column": 1
     },
     "exportPaths": [
@@ -5911,7 +6645,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 208,
+      "line": 225,
       "column": 1
     },
     "exportPaths": [
@@ -6016,7 +6750,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 21,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -6039,7 +6773,7 @@
     "modulePath": "src/types/plan.ts",
     "sourceLocation": {
       "filePath": "src/types/plan.ts",
-      "line": 108,
+      "line": 117,
       "column": 1
     },
     "exportPaths": [
@@ -6057,6 +6791,13 @@
         "kind": "property",
         "type": "readonly ApmPlanBlocker[]",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "held",
+        "kind": "property",
+        "type": "readonly ApmPlanDependencyTarget[]",
+        "required": false,
         "description": null
       },
       {
@@ -6618,7 +7359,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 30,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -6677,7 +7418,7 @@
     "modulePath": "src/types/coordinate-updates.ts",
     "sourceLocation": {
       "filePath": "src/types/coordinate-updates.ts",
-      "line": 38,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -6756,6 +7497,44 @@
         "name": "unresolvedThreads",
         "kind": "property",
         "type": "boolean",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmReconcileResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/maximize.ts",
+    "sourceLocation": {
+      "filePath": "src/types/maximize.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "evidence",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "state",
+        "kind": "property",
+        "type": "\"failed\" | \"completed\" | \"skipped\"",
         "required": true,
         "description": null
       }
@@ -6858,6 +7637,46 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmRegistryPackageVersions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmResolutionVersion"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "latestVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "versions",
+        "kind": "property",
+        "type": "readonly ApmResolutionVersion[]",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -7300,6 +8119,369 @@
         "name": "waitsFor",
         "kind": "property",
         "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionConflict",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 58,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "code",
+        "kind": "property",
+        "type": "\"incomplete-search\" | \"missing-evidence\" | \"unsatisfiable\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "evidence",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionDeclaration",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmDependencyKind"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "ApmDependencyKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lockedVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "manifestPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "packageName",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "versionRange",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionEnvironment",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 39,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "expoRanges",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>>",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "nodeVersion",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionPeer",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "optional",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionPolicy",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "latestAnkhorage",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionVariable",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 46,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmResolutionVersion"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "current",
+        "kind": "property",
+        "type": "ApmResolutionVersion",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "fixed",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "line",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "manifestPaths",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "versions",
+        "kind": "property",
+        "type": "readonly ApmResolutionVersion[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ApmResolutionVersion",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/resolution.ts",
+    "sourceLocation": {
+      "filePath": "src/types/resolution.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmResolutionPeer"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "deprecated",
+        "kind": "property",
+        "type": "boolean",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "nodeEngine",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "peers",
+        "kind": "property",
+        "type": "Readonly<Record<string, ApmResolutionPeer>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }
@@ -9771,7 +10953,7 @@
     "modulePath": "src/cli/createCliProvider.ts",
     "sourceLocation": {
       "filePath": "src/cli/createCliProvider.ts",
-      "line": 15,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -9807,7 +10989,7 @@
     "modulePath": "src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts",
     "sourceLocation": {
       "filePath": "src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts",
-      "line": 31,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -9818,8 +11000,15 @@
     ],
     "signatures": [
       {
-        "label": "() => ApmPlanResolutionPort",
-        "parameters": [],
+        "label": "(options?: { readonly env?: CommandEnvironment; }) => ApmPlanResolutionPort",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "{ readonly env?: CommandEnvironment; }",
+            "required": false,
+            "description": null
+          }
+        ],
         "returnType": "ApmPlanResolutionPort",
         "returnDescription": null
       }
@@ -9929,6 +11118,60 @@
     "structuredRows": []
   },
   {
+    "name": "evaluatePackageHealth",
+    "title": null,
+    "description": "Classify every direct runtime and development declaration from one maximal plan.\n\n`available` means jointly feasible, `failed` requires a recorded attempt, and incomplete evidence\nis never reported as current.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/maximize/domain/evaluatePackageHealth.ts",
+    "sourceLocation": {
+      "filePath": "src/features/maximize/domain/evaluatePackageHealth.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmFailedTarget",
+      "ApmPackageDeclarationEvidence",
+      "ApmPackageHealth",
+      "ApmPlanResult"
+    ],
+    "signatures": [
+      {
+        "label": "(declarations: readonly ApmPackageDeclarationEvidence[], plan: ApmPlanResult, failures: readonly ApmFailedTarget[]) => readonly ApmPackageHealth[]",
+        "parameters": [
+          {
+            "name": "declarations",
+            "type": "readonly ApmPackageDeclarationEvidence[]",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "failures",
+            "type": "readonly ApmFailedTarget[]",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "plan",
+            "type": "ApmPlanResult",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly ApmPackageHealth[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "inspectDependencyInventoryAsync",
     "title": null,
     "description": "Inspect package declarations, lock instances, and installed state without running package code.",
@@ -9960,6 +11203,92 @@
           }
         ],
         "returnType": "Promise<ApmDependencyInventory>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "maximizeDependenciesAsync",
+    "title": null,
+    "description": "Plan the maximal compatible configuration and, when requested, apply and verify it in one step.\n\nApply mode runs the same reviewed plan through apply and verify before owner reconciliation.\nOwner commands require `ownerCode` permission, which is checked before anything is written.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/maximize/application/maximizeDependenciesAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/maximize/application/maximizeDependenciesAsync.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/apm.ts",
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmMaximizeInput",
+      "ApmMaximizePorts",
+      "ApmMaximizeResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmMaximizeInput, ports: ApmMaximizePorts) => Promise<ApmMaximizeResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmMaximizeInput",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "ports",
+            "type": "ApmMaximizePorts",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmMaximizeResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "maximizeProjectAsync",
+    "title": null,
+    "description": "Run the shared maximal dependency operation for one local project root.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/maximize/composition/maximizeProjectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/maximize/composition/maximizeProjectAsync.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/nodeApm.ts"
+    ],
+    "relatedSymbols": [
+      "ApmMaximizeInput",
+      "ApmMaximizeResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: ApmMaximizeInput) => Promise<ApmMaximizeResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "ApmMaximizeInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<ApmMaximizeResult>",
         "returnDescription": null
       }
     ],
@@ -10016,7 +11345,7 @@
     "modulePath": "src/features/plan/application/planAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/plan/application/planAsync.ts",
-      "line": 24,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -10063,7 +11392,7 @@
     "modulePath": "src/features/plan/composition/planProjectAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/plan/composition/planProjectAsync.ts",
-      "line": 16,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -10366,7 +11695,7 @@
     "modulePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/update/composition/updateRepositoryProjectAsync.ts",
-      "line": 20,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [

@@ -1,5 +1,11 @@
 # @ankhorage/apm
 
+## 0.9.0
+
+### Minor Changes
+
+- 558fa43: Add maximal joint dependency resolution with `apm health` and one-step `apm maximize`, and let the repository updater use the same resolution.
+
 ## 0.8.134
 
 ### Patch Changes

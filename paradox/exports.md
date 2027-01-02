@@ -490,7 +490,7 @@ Source: `src/types/status.ts:162:1`
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:24:1`
+Source: `src/types/coordinate-updates.ts:26:1`
 
 ### Members
 
@@ -551,6 +551,7 @@ Source: `src/types/coordinate-updates.ts:11:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | edits | property | `readonly ApmUpdateEdit[]` | yes |  |
+| lockfileDigest | property | `string` | no |  |
 | packages | property | `readonly ApmReleasePackage[]` | yes |  |
 | releases | property | `readonly string[]` | yes |  |
 | repository | property | `string` | yes |  |
@@ -574,7 +575,7 @@ Source: `src/types/coordinate-updates.ts:4:1`
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:77:1`
+Source: `src/types/coordinate-updates.ts:79:1`
 
 ### Members
 
@@ -591,7 +592,7 @@ Source: `src/types/coordinate-updates.ts:77:1`
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:67:1`
+Source: `src/types/coordinate-updates.ts:69:1`
 
 ### Members
 
@@ -604,7 +605,7 @@ Source: `src/types/coordinate-updates.ts:67:1`
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:56:1`
+Source: `src/types/coordinate-updates.ts:58:1`
 
 ### Members
 
@@ -617,7 +618,7 @@ Source: `src/types/coordinate-updates.ts:56:1`
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:61:1`
+Source: `src/types/coordinate-updates.ts:63:1`
 
 ### Members
 
@@ -793,6 +794,21 @@ Source: `src/types/update-extension.ts:81:1`
 | reason | property | `string` | no |  |
 | valid | property | `boolean` | yes |  |
 
+## ApmFailedTarget
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:30:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| installRootId | property | `string` | yes |  |
+| name | property | `string` | yes |  |
+| reason | property | `string` | yes |  |
+| targetVersion | property | `string` | yes |  |
+
 ## ApmInstallationState
 
 Kind: `unknown`
@@ -837,6 +853,19 @@ Source: `src/types/status.ts:136:1`
 | manager | property | `ApmPackageManagerEvidence` | yes |  |
 | packagePaths | property | `readonly string[]` | yes |  |
 | rootPath | property | `string` | yes |  |
+
+## ApmJointResolution
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:65:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| conflicts | property | `readonly ApmResolutionConflict[]` | yes |  |
+| versions | property | `ReadonlyMap<string, string>` | yes |  |
 
 ## ApmJsonValue
 
@@ -893,11 +922,80 @@ Source: `src/types/status.ts:128:1`
 | state | property | `"conflict" \| "missing" \| "supported" \| "unsupported"` | yes |  |
 | version | property | `string` | no |  |
 
+## ApmMaximizeBlocker
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:52:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `string` | yes |  |
+| evidence | property | `readonly string[]` | yes |  |
+| reason | property | `string` | yes |  |
+
+## ApmMaximizeInput
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:42:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| latestAnkhorage | property | `boolean` | no |  |
+| mode | property | `"apply" \| "plan"` | yes |  |
+| permissions | property | `ApmApplyPermissions` | no |  |
+| repository | property | `string` | no |  |
+| rootPath | property | `string` | yes |  |
+
+## ApmMaximizePorts
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:71:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| applyAsync | property | `(plan: ApmPlanResult, permissions: ApmApplyPermissions) => Promise<ApmApplyResult>` | yes |  |
+| listReconcilersAsync | property | `(rootPath: string) => Promise<readonly string[]>` | yes |  |
+| planAsync | property | `(input: ApmMaximizeInput) => Promise<{ readonly declarations: readonly ApmPackageDeclarationEvidence[]; readonly plan: ApmPlanResult; }>` | yes |  |
+| readFailedTargetsAsync | property | `(rootPath: string) => Promise<readonly ApmFailedTarget[]>` | yes |  |
+| reconcileAsync | property | `(plan: ApmPlanResult) => Promise<ApmReconcileResult>` | yes |  |
+| recordFailureAsync | property | `(input: { readonly operationId: string; readonly reason: string; readonly rootPath: string; }) => Promise<void>` | yes |  |
+| verifyAsync | property | `(rootPath: string, operationId: string) => Promise<ApmVerifyResult>` | yes |  |
+
+## ApmMaximizeResult
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:58:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| apply | property | `ApmApplyResult` | no |  |
+| blockers | property | `readonly ApmMaximizeBlocker[]` | yes |  |
+| operation | property | `"maximize"` | yes |  |
+| packages | property | `readonly ApmPackageHealth[]` | yes |  |
+| plan | property | `ApmPlanResult` | yes |  |
+| reconcile | property | `ApmReconcileResult` | no |  |
+| rootPath | property | `string` | yes |  |
+| schemaVersion | property | `1` | yes |  |
+| status | property | `"current" \| "failed" \| "blocked" \| "planned" \| "updated"` | yes |  |
+| verify | property | `ApmVerifyResult` | no |  |
+
 ## ApmMergeDecision
 
 Kind: `unknown`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:53:1`
+Source: `src/types/coordinate-updates.ts:55:1`
 
 ## ApmMigrationArtifactRole
 
@@ -1204,6 +1302,53 @@ Source: `src/types/status.ts:171:1`
 | registry | property | `string` | no |  |
 | state | property | `"unknown" \| "not-applicable" \| "known"` | yes |  |
 
+## ApmPackageDeclarationEvidence
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:94:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| declaredRange | property | `string` | yes |  |
+| installedVersion | property | `string` | no |  |
+| installRootId | property | `string` | yes |  |
+| kind | property | `ApmDependencyKind` | yes |  |
+| lockedVersion | property | `string` | no |  |
+| name | property | `string` | yes |  |
+| ownerPath | property | `string` | yes |  |
+
+## ApmPackageHealth
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:11:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| declaredRange | property | `string` | yes |  |
+| evidence | property | `readonly string[]` | yes |  |
+| installedVersion | property | `string` | no |  |
+| installRootId | property | `string` | yes |  |
+| kind | property | `"dependency" \| "development"` | yes |  |
+| lockedVersion | property | `string` | no |  |
+| name | property | `string` | yes |  |
+| ownerPath | property | `string` | yes |  |
+| reason | property | `string` | no |  |
+| state | property | `ApmPackageHealthState` | yes |  |
+| targetVersion | property | `string` | no |  |
+| update | property | `ApmPackageUpdateLevel` | no |  |
+
+## ApmPackageHealthState
+
+Kind: `unknown`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:6:1`
+
 ## ApmPackageManagerEvidence
 
 Kind: `type`
@@ -1224,6 +1369,12 @@ Source: `src/types/status.ts:121:1`
 Kind: `unknown`
 Module: `src/types/status.ts`
 Source: `src/types/status.ts:7:1`
+
+## ApmPackageUpdateLevel
+
+Kind: `unknown`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:8:1`
 
 ## ApmPackageUpdateMetadata
 
@@ -1252,11 +1403,23 @@ Source: `src/types/update-validation.ts:57:1`
 | metadata | property | `ApmPackageUpdateMetadata` | no |  |
 | valid | property | `boolean` | yes |  |
 
+## ApmPackageVersionsPort
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:71:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| readVersionsAsync | property | `(packageName: string) => Promise<ApmRegistryPackageVersions>` | yes |  |
+
 ## ApmPlanArtifactIdentity
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:122:1`
+Source: `src/types/plan.ts:133:1`
 
 ### Members
 
@@ -1273,7 +1436,7 @@ Source: `src/types/plan.ts:122:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:85:1`
+Source: `src/types/plan.ts:94:1`
 
 ### Members
 
@@ -1289,13 +1452,13 @@ Source: `src/types/plan.ts:85:1`
 
 Kind: `unknown`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:57:1`
+Source: `src/types/plan.ts:62:1`
 
 ## ApmPlanBlockerScope
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:79:1`
+Source: `src/types/plan.ts:88:1`
 
 ### Members
 
@@ -1309,7 +1472,7 @@ Source: `src/types/plan.ts:79:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:93:1`
+Source: `src/types/plan.ts:102:1`
 
 ### Members
 
@@ -1332,13 +1495,13 @@ Source: `src/types/plan.ts:93:1`
 
 Kind: `unknown`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:12:1`
+Source: `src/types/plan.ts:14:1`
 
 ## ApmPlanDigestPort
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:198:1`
+Source: `src/types/plan.ts:215:1`
 
 ### Members
 
@@ -1350,7 +1513,7 @@ Source: `src/types/plan.ts:198:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:180:1`
+Source: `src/types/plan.ts:197:1`
 
 ### Members
 
@@ -1364,7 +1527,7 @@ Source: `src/types/plan.ts:180:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:113:1`
+Source: `src/types/plan.ts:124:1`
 
 ### Members
 
@@ -1381,7 +1544,7 @@ Source: `src/types/plan.ts:113:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:186:1`
+Source: `src/types/plan.ts:203:1`
 
 ### Members
 
@@ -1395,7 +1558,7 @@ Source: `src/types/plan.ts:186:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:202:1`
+Source: `src/types/plan.ts:219:1`
 
 ### Members
 
@@ -1405,11 +1568,23 @@ Source: `src/types/plan.ts:202:1`
 | statusSchemaVersion | property | `number` | yes |  |
 | value | property | `string` | yes |  |
 
+## ApmPlanMaximalSelectionPort
+
+Kind: `type`
+Module: `src/types/plan.ts`
+Source: `src/types/plan.ts:272:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| selectAsync | property | `(input: { readonly excluded: ReadonlySet<string>; readonly policy: ApmPlanPolicy; readonly status: ApmStatusResult; }) => Promise<ApmPlanTargetSelectionResult>` | yes |  |
+
 ## ApmPlanPackageSelection
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:36:1`
+Source: `src/types/plan.ts:38:1`
 
 ### Members
 
@@ -1422,7 +1597,7 @@ Source: `src/types/plan.ts:36:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:14:1`
+Source: `src/types/plan.ts:16:1`
 
 ### Members
 
@@ -1437,7 +1612,7 @@ Source: `src/types/plan.ts:14:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:49:1`
+Source: `src/types/plan.ts:53:1`
 
 ### Members
 
@@ -1445,6 +1620,7 @@ Source: `src/types/plan.ts:49:1`
 | --- | --- | --- | --- | --- |
 | dependencyUpdates | property | `ApmPlanDependencyUpdateMode` | yes |  |
 | maxGeneratorIterations | property | `number` | yes |  |
+| maximal | property | `ApmResolutionPolicy` | no |  |
 | repairInstallations | property | `boolean` | yes |  |
 | repairProjections | property | `boolean` | yes |  |
 | selections | property | `readonly ApmPlanPackageSelection[]` | yes |  |
@@ -1453,7 +1629,7 @@ Source: `src/types/plan.ts:49:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:41:1`
+Source: `src/types/plan.ts:43:1`
 
 ### Members
 
@@ -1461,6 +1637,7 @@ Source: `src/types/plan.ts:41:1`
 | --- | --- | --- | --- | --- |
 | dependencyUpdates | property | `ApmPlanDependencyUpdateMode` | no |  |
 | maxGeneratorIterations | property | `number` | no |  |
+| maximal | property | `Partial<ApmResolutionPolicy>` | no |  |
 | repairInstallations | property | `boolean` | no |  |
 | repairProjections | property | `boolean` | no |  |
 | selections | property | `readonly ApmPlanPackageSelection[]` | no |  |
@@ -1469,13 +1646,14 @@ Source: `src/types/plan.ts:41:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:255:1`
+Source: `src/types/plan.ts:280:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | digest | property | `ApmPlanDigestPort` | yes |  |
+| maximal | property | `ApmPlanMaximalSelectionPort` | no |  |
 | protocol | property | `ApmPlanProtocolPort` | no |  |
 | resolution | property | `ApmPlanResolutionPort` | yes |  |
 
@@ -1483,7 +1661,7 @@ Source: `src/types/plan.ts:255:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:192:1`
+Source: `src/types/plan.ts:209:1`
 
 ### Members
 
@@ -1497,7 +1675,7 @@ Source: `src/types/plan.ts:192:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:250:1`
+Source: `src/types/plan.ts:267:1`
 
 ### Members
 
@@ -1510,7 +1688,7 @@ Source: `src/types/plan.ts:250:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:246:1`
+Source: `src/types/plan.ts:263:1`
 
 ### Members
 
@@ -1522,7 +1700,7 @@ Source: `src/types/plan.ts:246:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:226:1`
+Source: `src/types/plan.ts:243:1`
 
 ### Members
 
@@ -1538,7 +1716,7 @@ Source: `src/types/plan.ts:226:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:234:1`
+Source: `src/types/plan.ts:251:1`
 
 ### Members
 
@@ -1558,7 +1736,7 @@ Source: `src/types/plan.ts:234:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:154:1`
+Source: `src/types/plan.ts:171:1`
 
 ### Members
 
@@ -1573,7 +1751,7 @@ Source: `src/types/plan.ts:154:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:176:1`
+Source: `src/types/plan.ts:193:1`
 
 ### Members
 
@@ -1585,12 +1763,14 @@ Source: `src/types/plan.ts:176:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:142:1`
+Source: `src/types/plan.ts:153:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| freshResolution | property | `boolean` | no |  |
+| held | property | `readonly ApmPlanDependencyTarget[]` | no |  |
 | installRootId | property | `string` | yes |  |
 | installRootPath | property | `string` | yes |  |
 | linker | property | `string` | no |  |
@@ -1598,6 +1778,7 @@ Source: `src/types/plan.ts:142:1`
 | manager | property | `ApmPackageManagerName` | yes |  |
 | managerVersion | property | `string` | no |  |
 | packagePaths | property | `readonly string[]` | yes |  |
+| previousPackages | property | `readonly ApmLockedPackageEvidence[]` | no |  |
 | rootPath | property | `string` | yes |  |
 | targets | property | `readonly ApmPlanDependencyTarget[]` | yes |  |
 
@@ -1605,7 +1786,7 @@ Source: `src/types/plan.ts:142:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:161:1`
+Source: `src/types/plan.ts:178:1`
 
 ### Members
 
@@ -1628,7 +1809,7 @@ Source: `src/types/plan.ts:161:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:131:1`
+Source: `src/types/plan.ts:142:1`
 
 ### Members
 
@@ -1647,7 +1828,7 @@ Source: `src/types/plan.ts:131:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:261:1`
+Source: `src/types/plan.ts:288:1`
 
 ### Members
 
@@ -1675,7 +1856,7 @@ Source: `src/types/plan.ts:261:1`
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:208:1`
+Source: `src/types/plan.ts:225:1`
 
 ### Members
 
@@ -1700,19 +1881,20 @@ Source: `src/types/plan-execution.ts:27:1`
 
 Kind: `unknown`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:21:1`
+Source: `src/types/plan.ts:23:1`
 
 ## ApmPlanTargetSelectionResult
 
 Kind: `type`
 Module: `src/types/plan.ts`
-Source: `src/types/plan.ts:108:1`
+Source: `src/types/plan.ts:117:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | blockers | property | `readonly ApmPlanBlocker[]` | yes |  |
+| held | property | `readonly ApmPlanDependencyTarget[]` | no |  |
 | targets | property | `readonly ApmPlanDependencyTarget[]` | yes |  |
 
 ## ApmPlanValidationCheck
@@ -1866,7 +2048,7 @@ Reusable project-status boundary shared by planning, apply validation, and verif
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:30:1`
+Source: `src/types/coordinate-updates.ts:32:1`
 
 ### Members
 
@@ -1882,7 +2064,7 @@ Source: `src/types/coordinate-updates.ts:30:1`
 
 Kind: `type`
 Module: `src/types/coordinate-updates.ts`
-Source: `src/types/coordinate-updates.ts:38:1`
+Source: `src/types/coordinate-updates.ts:40:1`
 
 ### Members
 
@@ -1898,6 +2080,19 @@ Source: `src/types/coordinate-updates.ts:38:1`
 | sameRepository | property | `boolean` | yes |  |
 | statuses | property | `readonly { readonly context: string; readonly state: string; }[]` | yes |  |
 | unresolvedThreads | property | `boolean` | yes |  |
+
+## ApmReconcileResult
+
+Kind: `type`
+Module: `src/types/maximize.ts`
+Source: `src/types/maximize.ts:37:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| evidence | property | `readonly string[]` | yes |  |
+| state | property | `"failed" \| "completed" \| "skipped"` | yes |  |
 
 ## ApmRegistryAvailabilityOptions
 
@@ -1922,6 +2117,19 @@ Source: `src/types/registry.ts:12:1`
 Kind: `unknown`
 Module: `src/types/registry.ts`
 Source: `src/types/registry.ts:1:1`
+
+## ApmRegistryPackageVersions
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| latestVersion | property | `string` | no |  |
+| versions | property | `readonly ApmResolutionVersion[]` | yes |  |
 
 ## ApmRegistryRequestOptions
 
@@ -2050,6 +2258,110 @@ Source: `src/types/release-order.ts:23:1`
 | releases | property | `readonly string[]` | yes |  |
 | repository | property | `string` | yes |  |
 | waitsFor | property | `readonly string[]` | yes |  |
+
+## ApmResolutionConflict
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:58:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `"incomplete-search" \| "missing-evidence" \| "unsatisfiable"` | yes |  |
+| evidence | property | `readonly string[]` | yes |  |
+| name | property | `string` | yes |  |
+| reason | property | `string` | yes |  |
+
+## ApmResolutionDeclaration
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:20:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `ApmDependencyKind` | yes |  |
+| lockedVersion | property | `string` | no |  |
+| manifestPath | property | `string` | yes |  |
+| name | property | `string` | yes |  |
+| packageName | property | `string` | yes |  |
+| range | property | `string` | yes |  |
+| versionRange | property | `string` | yes |  |
+
+## ApmResolutionEnvironment
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:39:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| expoRanges | property | `Readonly<Record<string, string>>` | no |  |
+| nodeVersion | property | `string` | no |  |
+
+## ApmResolutionPeer
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:3:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| optional | property | `boolean` | yes |  |
+| range | property | `string` | yes |  |
+
+## ApmResolutionPolicy
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:32:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| latestAnkhorage | property | `boolean` | yes |  |
+| repository | property | `string` | no |  |
+
+## ApmResolutionVariable
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:46:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| current | property | `ApmResolutionVersion` | no |  |
+| fixed | property | `boolean` | yes |  |
+| line | property | `string` | no |  |
+| manifestPaths | property | `readonly string[]` | no |  |
+| name | property | `string` | yes |  |
+| versions | property | `readonly ApmResolutionVersion[]` | yes |  |
+
+## ApmResolutionVersion
+
+Kind: `type`
+Module: `src/types/resolution.ts`
+Source: `src/types/resolution.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| deprecated | property | `boolean` | no |  |
+| nodeEngine | property | `string` | no |  |
+| peers | property | `Readonly<Record<string, ApmResolutionPeer>>` | yes |  |
+| version | property | `string` | yes |  |
 
 ## ApmStatusAvailabilityMode
 
@@ -2746,7 +3058,7 @@ and never changes repository protections.
 
 Kind: `function`
 Module: `src/cli/createCliProvider.ts`
-Source: `src/cli/createCliProvider.ts:15:1`
+Source: `src/cli/createCliProvider.ts:17:1`
 
 Create the thin Ankh command provider over the same standalone APM command adapter.
 
@@ -2760,13 +3072,14 @@ Create the thin Ankh command provider over the same standalone APM command adapt
 
 Kind: `function`
 Module: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts`
-Source: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts:31:1`
+Source: `src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts:32:1`
 
 Create the Node native package-manager resolution adapter used by headless project planning.
 
 ### Signatures
 
-- `() => ApmPlanResolutionPort`
+- `(options?: { readonly env?: CommandEnvironment; }) => ApmPlanResolutionPort`
+  - options: `{ readonly env?: CommandEnvironment; }` (optional)
   - returns: `ApmPlanResolutionPort`
 
 ## createNodeApplyLockPort
@@ -2809,6 +3122,25 @@ Create the Node SHA-256 digest adapter used for semantic input fingerprints and 
 - `() => ApmPlanDigestPort`
   - returns: `ApmPlanDigestPort`
 
+## evaluatePackageHealth
+
+Kind: `function`
+Module: `src/features/maximize/domain/evaluatePackageHealth.ts`
+Source: `src/features/maximize/domain/evaluatePackageHealth.ts:17:1`
+
+Classify every direct runtime and development declaration from one maximal plan.
+
+`available` means jointly feasible, `failed` requires a recorded attempt, and incomplete evidence
+is never reported as current.
+
+### Signatures
+
+- `(declarations: readonly ApmPackageDeclarationEvidence[], plan: ApmPlanResult, failures: readonly ApmFailedTarget[]) => readonly ApmPackageHealth[]`
+  - declarations: `readonly ApmPackageDeclarationEvidence[]`
+  - failures: `readonly ApmFailedTarget[]`
+  - plan: `ApmPlanResult`
+  - returns: `readonly ApmPackageHealth[]`
+
 ## inspectDependencyInventoryAsync
 
 Kind: `function`
@@ -2822,6 +3154,38 @@ Inspect package declarations, lock instances, and installed state without runnin
 - `(input: { readonly inspection: ProjectInspection; }) => Promise<ApmDependencyInventory>`
   - input: `{ readonly inspection: ProjectInspection; }`
   - returns: `Promise<ApmDependencyInventory>`
+
+## maximizeDependenciesAsync
+
+Kind: `function`
+Module: `src/features/maximize/application/maximizeDependenciesAsync.ts`
+Source: `src/features/maximize/application/maximizeDependenciesAsync.ts:17:1`
+
+Plan the maximal compatible configuration and, when requested, apply and verify it in one step.
+
+Apply mode runs the same reviewed plan through apply and verify before owner reconciliation.
+Owner commands require `ownerCode` permission, which is checked before anything is written.
+
+### Signatures
+
+- `(input: ApmMaximizeInput, ports: ApmMaximizePorts) => Promise<ApmMaximizeResult>`
+  - input: `ApmMaximizeInput`
+  - ports: `ApmMaximizePorts`
+  - returns: `Promise<ApmMaximizeResult>`
+
+## maximizeProjectAsync
+
+Kind: `function`
+Module: `src/features/maximize/composition/maximizeProjectAsync.ts`
+Source: `src/features/maximize/composition/maximizeProjectAsync.ts:14:1`
+
+Run the shared maximal dependency operation for one local project root.
+
+### Signatures
+
+- `(input: ApmMaximizeInput) => Promise<ApmMaximizeResult>`
+  - input: `ApmMaximizeInput`
+  - returns: `Promise<ApmMaximizeResult>`
 
 ## parseApmConfig
 
@@ -2841,7 +3205,7 @@ Parse the shared APM configuration JSON and reject anything except repository id
 
 Kind: `function`
 Module: `src/features/plan/application/planAsync.ts`
-Source: `src/features/plan/application/planAsync.ts:24:1`
+Source: `src/features/plan/application/planAsync.ts:28:1`
 
 Build one serializable reproducible update plan without mutating the inspected project.
 
@@ -2856,7 +3220,7 @@ Build one serializable reproducible update plan without mutating the inspected p
 
 Kind: `function`
 Module: `src/features/plan/composition/planProjectAsync.ts`
-Source: `src/features/plan/composition/planProjectAsync.ts:16:1`
+Source: `src/features/plan/composition/planProjectAsync.ts:20:1`
 
 Compose project status and native Node planning adapters behind the shared headless plan use case.
 
@@ -2966,7 +3330,7 @@ Compose APM status with published Project Detector, local package-manager, regis
 
 Kind: `function`
 Module: `src/features/update/composition/updateRepositoryProjectAsync.ts`
-Source: `src/features/update/composition/updateRepositoryProjectAsync.ts:20:1`
+Source: `src/features/update/composition/updateRepositoryProjectAsync.ts:24:1`
 
 Update one Bun repository checkout with its own released toolchain.
 

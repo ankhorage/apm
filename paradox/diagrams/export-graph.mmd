@@ -7,6 +7,8 @@ graph LR
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_cli_commands_apply_ts["src/cli/commands/apply.ts"]
   module_src_cli_commands_config_ts["src/cli/commands/config.ts"]
+  module_src_cli_commands_health_ts["src/cli/commands/health.ts"]
+  module_src_cli_commands_maximize_ts["src/cli/commands/maximize.ts"]
   module_src_cli_commands_plan_ts["src/cli/commands/plan.ts"]
   module_src_cli_commands_status_ts["src/cli/commands/status.ts"]
   module_src_cli_commands_update_ts["src/cli/commands/update.ts"]
@@ -22,6 +24,7 @@ graph LR
   module_src_cli_utils_parseProjectCommandArguments_test_ts["src/cli/utils/parseProjectCommandArguments.test.ts"]
   module_src_cli_utils_parseProjectCommandArguments_ts["src/cli/utils/parseProjectCommandArguments.ts"]
   module_src_cli_utils_readGitHubToken_ts["src/cli/utils/readGitHubToken.ts"]
+  module_src_cli_utils_runMaximizeCommandAsync_ts["src/cli/utils/runMaximizeCommandAsync.ts"]
   module_src_cli_utils_writeProjectCommandResult_ts["src/cli/utils/writeProjectCommandResult.ts"]
   module_src_cli_utils_writeUpdateResult_ts["src/cli/utils/writeUpdateResult.ts"]
   module_src_features_apply_adapters_outbound_buildPackageManagerInstallCommand_ts["src/features/apply/adapters/outbound/buildPackageManagerInstallCommand.ts"]
@@ -99,16 +102,32 @@ graph LR
   module_src_features_coordinate_domain_planCoordinationRound_ts["src/features/coordinate/domain/planCoordinationRound.ts"]
   module_src_features_coordinate_domain_selectTriggerUpdates_test_ts["src/features/coordinate/domain/selectTriggerUpdates.test.ts"]
   module_src_features_coordinate_domain_selectTriggerUpdates_ts["src/features/coordinate/domain/selectTriggerUpdates.ts"]
+  module_src_features_maximize_adapters_outbound_listReconcilersAsync_ts["src/features/maximize/adapters/outbound/listReconcilersAsync.ts"]
+  module_src_features_maximize_adapters_outbound_readFailedTargetsAsync_ts["src/features/maximize/adapters/outbound/readFailedTargetsAsync.ts"]
+  module_src_features_maximize_adapters_outbound_reconcileProjectAsync_ts["src/features/maximize/adapters/outbound/reconcileProjectAsync.ts"]
+  module_src_features_maximize_adapters_outbound_recordFailureAsync_ts["src/features/maximize/adapters/outbound/recordFailureAsync.ts"]
+  module_src_features_maximize_adapters_outbound_snapshotProjectTreeAsync_test_ts["src/features/maximize/adapters/outbound/snapshotProjectTreeAsync.test.ts"]
+  module_src_features_maximize_adapters_outbound_snapshotProjectTreeAsync_ts["src/features/maximize/adapters/outbound/snapshotProjectTreeAsync.ts"]
+  module_src_features_maximize_application_maximizeDependenciesAsync_test_ts["src/features/maximize/application/maximizeDependenciesAsync.test.ts"]
+  module_src_features_maximize_application_maximizeDependenciesAsync_ts["src/features/maximize/application/maximizeDependenciesAsync.ts"]
+  module_src_features_maximize_composition_maximizeProjectAsync_ts["src/features/maximize/composition/maximizeProjectAsync.ts"]
+  module_src_features_maximize_domain_evaluatePackageHealth_ts["src/features/maximize/domain/evaluatePackageHealth.ts"]
+  module_src_features_maximize_domain_findDeclarationViolations_test_ts["src/features/maximize/domain/findDeclarationViolations.test.ts"]
+  module_src_features_maximize_domain_findDeclarationViolations_ts["src/features/maximize/domain/findDeclarationViolations.ts"]
+  module_src_features_maximize_domain_listDeclarationEvidence_ts["src/features/maximize/domain/listDeclarationEvidence.ts"]
   module_src_features_plan_adapters_outbound_applyStagedPlanTargetsAsync_ts["src/features/plan/adapters/outbound/applyStagedPlanTargetsAsync.ts"]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_test_ts["src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.test.ts"]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanCommands_ts["src/features/plan/adapters/outbound/buildPackageManagerPlanCommands.ts"]
   module_src_features_plan_adapters_outbound_buildPackageManagerPlanReconciliationCommand_ts["src/features/plan/adapters/outbound/buildPackageManagerPlanReconciliationCommand.ts"]
   module_src_features_plan_adapters_outbound_collectStagedPlanFileChangesAsync_ts["src/features/plan/adapters/outbound/collectStagedPlanFileChangesAsync.ts"]
   module_src_features_plan_adapters_outbound_createNativePlanResolutionPort_ts["src/features/plan/adapters/outbound/createNativePlanResolutionPort.ts"]
+  module_src_features_plan_adapters_outbound_createNodeMaximalSelectionPort_ts["src/features/plan/adapters/outbound/createNodeMaximalSelectionPort.ts"]
   module_src_features_plan_adapters_outbound_createSha256PlanDigestPort_ts["src/features/plan/adapters/outbound/createSha256PlanDigestPort.ts"]
   module_src_features_plan_adapters_outbound_inspectStagedPlanInventoryAsync_test_ts["src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.test.ts"]
   module_src_features_plan_adapters_outbound_inspectStagedPlanInventoryAsync_ts["src/features/plan/adapters/outbound/inspectStagedPlanInventoryAsync.ts"]
   module_src_features_plan_adapters_outbound_restoreStagedPlanManifestExpectationsAsync_ts["src/features/plan/adapters/outbound/restoreStagedPlanManifestExpectationsAsync.ts"]
+  module_src_features_plan_adapters_outbound_stageLocalReferencesAsync_test_ts["src/features/plan/adapters/outbound/stageLocalReferencesAsync.test.ts"]
+  module_src_features_plan_adapters_outbound_stageLocalReferencesAsync_ts["src/features/plan/adapters/outbound/stageLocalReferencesAsync.ts"]
   module_src_features_plan_adapters_outbound_stagePlanInstallRootAsync_test_ts["src/features/plan/adapters/outbound/stagePlanInstallRootAsync.test.ts"]
   module_src_features_plan_adapters_outbound_stagePlanInstallRootAsync_ts["src/features/plan/adapters/outbound/stagePlanInstallRootAsync.ts"]
   module_src_features_plan_adapters_outbound_toPlanCommandFailureBlocker_test_ts["src/features/plan/adapters/outbound/toPlanCommandFailureBlocker.test.ts"]
@@ -125,8 +144,11 @@ graph LR
   module_src_features_plan_application_planShipmentEvidence_test_ts["src/features/plan/application/planShipmentEvidence.test.ts"]
   module_src_features_plan_application_planSkippedMigration_test_ts["src/features/plan/application/planSkippedMigration.test.ts"]
   module_src_features_plan_application_planTransitiveUpdate_test_ts["src/features/plan/application/planTransitiveUpdate.test.ts"]
+  module_src_features_plan_application_runMaximalAttemptsAsync_ts["src/features/plan/application/runMaximalAttemptsAsync.ts"]
   module_src_features_plan_composition_planProjectAsync_ts["src/features/plan/composition/planProjectAsync.ts"]
   module_src_features_plan_constants_support_ts["src/features/plan/constants/support.ts"]
+  module_src_features_plan_domain_buildMaximalResolutionRequests_test_ts["src/features/plan/domain/buildMaximalResolutionRequests.test.ts"]
+  module_src_features_plan_domain_buildMaximalTargets_ts["src/features/plan/domain/buildMaximalTargets.ts"]
   module_src_features_plan_domain_buildPlanCore_ts["src/features/plan/domain/buildPlanCore.ts"]
   module_src_features_plan_domain_buildPlanIdSource_ts["src/features/plan/domain/buildPlanIdSource.ts"]
   module_src_features_plan_domain_buildPlanInputFingerprintSource_ts["src/features/plan/domain/buildPlanInputFingerprintSource.ts"]
@@ -138,6 +160,10 @@ graph LR
   module_src_features_plan_domain_createPlanResolutionEffects_ts["src/features/plan/domain/createPlanResolutionEffects.ts"]
   module_src_features_plan_domain_executorMatches_ts["src/features/plan/domain/executorMatches.ts"]
   module_src_features_plan_domain_isPlanStep_ts["src/features/plan/domain/isPlanStep.ts"]
+  module_src_features_plan_domain_listRejectedMaximalVersions_test_ts["src/features/plan/domain/listRejectedMaximalVersions.test.ts"]
+  module_src_features_plan_domain_listRejectedMaximalVersions_ts["src/features/plan/domain/listRejectedMaximalVersions.ts"]
+  module_src_features_plan_domain_listUnjustifiedDowngrades_test_ts["src/features/plan/domain/listUnjustifiedDowngrades.test.ts"]
+  module_src_features_plan_domain_listUnjustifiedDowngrades_ts["src/features/plan/domain/listUnjustifiedDowngrades.ts"]
   module_src_features_plan_domain_mergePlanSelections_test_ts["src/features/plan/domain/mergePlanSelections.test.ts"]
   module_src_features_plan_domain_mergePlanSelections_ts["src/features/plan/domain/mergePlanSelections.ts"]
   module_src_features_plan_domain_normalizePlanPolicy_ts["src/features/plan/domain/normalizePlanPolicy.ts"]
@@ -148,11 +174,22 @@ graph LR
   module_src_features_plan_domain_selectDependencyTargets_ts["src/features/plan/domain/selectDependencyTargets.ts"]
   module_src_features_plan_domain_selectDependencyTargetsQualifiedIdentity_test_ts["src/features/plan/domain/selectDependencyTargetsQualifiedIdentity.test.ts"]
   module_src_features_plan_domain_validateSavedPlanAsync_ts["src/features/plan/domain/validateSavedPlanAsync.ts"]
+  module_src_features_plan_domain_withExplicitTargets_ts["src/features/plan/domain/withExplicitTargets.ts"]
   module_src_features_plan_utils_readOptionalTextAsync_ts["src/features/plan/utils/readOptionalTextAsync.ts"]
   module_src_features_release_order_domain_buildReleaseEdges_ts["src/features/release-order/domain/buildReleaseEdges.ts"]
   module_src_features_release_order_domain_collectAffectedRepositories_ts["src/features/release-order/domain/collectAffectedRepositories.ts"]
   module_src_features_release_order_domain_planReleaseOrder_test_ts["src/features/release-order/domain/planReleaseOrder.test.ts"]
   module_src_features_release_order_domain_planReleaseOrder_ts["src/features/release-order/domain/planReleaseOrder.ts"]
+  module_src_features_resolution_adapters_outbound_createNpmPackageVersionsPort_ts["src/features/resolution/adapters/outbound/createNpmPackageVersionsPort.ts"]
+  module_src_features_resolution_adapters_outbound_readExpoRangesAsync_ts["src/features/resolution/adapters/outbound/readExpoRangesAsync.ts"]
+  module_src_features_resolution_application_resolveJointDependenciesAsync_ts["src/features/resolution/application/resolveJointDependenciesAsync.ts"]
+  module_src_features_resolution_domain_buildResolutionVariable_test_ts["src/features/resolution/domain/buildResolutionVariable.test.ts"]
+  module_src_features_resolution_domain_buildResolutionVariable_ts["src/features/resolution/domain/buildResolutionVariable.ts"]
+  module_src_features_resolution_domain_groupCompatibilityLines_test_ts["src/features/resolution/domain/groupCompatibilityLines.test.ts"]
+  module_src_features_resolution_domain_groupCompatibilityLines_ts["src/features/resolution/domain/groupCompatibilityLines.ts"]
+  module_src_features_resolution_domain_selectionKey_ts["src/features/resolution/domain/selectionKey.ts"]
+  module_src_features_resolution_domain_solveJointVersions_test_ts["src/features/resolution/domain/solveJointVersions.test.ts"]
+  module_src_features_resolution_domain_solveJointVersions_ts["src/features/resolution/domain/solveJointVersions.ts"]
   module_src_features_status_acceptance_ownerAwareProjectLifecycle_test_ts["src/features/status/acceptance/ownerAwareProjectLifecycle.test.ts"]
   module_src_features_status_adapters_outbound_bunOptionalReachability_test_ts["src/features/status/adapters/outbound/bunOptionalReachability.test.ts"]
   module_src_features_status_adapters_outbound_bunPlacement_test_ts["src/features/status/adapters/outbound/bunPlacement.test.ts"]
@@ -248,6 +285,7 @@ graph LR
   module_src_features_update_protocol_utils_migrationIdentity_ts["src/features/update-protocol/utils/migrationIdentity.ts"]
   module_src_features_update_adapters_outbound_readUpdateManifestsAsync_test_ts["src/features/update/adapters/outbound/readUpdateManifestsAsync.test.ts"]
   module_src_features_update_adapters_outbound_readUpdateManifestsAsync_ts["src/features/update/adapters/outbound/readUpdateManifestsAsync.ts"]
+  module_src_features_update_adapters_outbound_resolveFreshLockfileAsync_ts["src/features/update/adapters/outbound/resolveFreshLockfileAsync.ts"]
   module_src_features_update_adapters_outbound_resolveUpdateTargetsAsync_ts["src/features/update/adapters/outbound/resolveUpdateTargetsAsync.ts"]
   module_src_features_update_adapters_outbound_runUpdateCommandAsync_ts["src/features/update/adapters/outbound/runUpdateCommandAsync.ts"]
   module_src_features_update_adapters_outbound_writeUpdateEditsAsync_ts["src/features/update/adapters/outbound/writeUpdateEditsAsync.ts"]
@@ -275,6 +313,7 @@ graph LR
   module_src_types_cli_ts["src/types/cli.ts"]
   module_src_types_coordinate_updates_ts["src/types/coordinate-updates.ts"]
   module_src_types_extension_artifact_ts["src/types/extension-artifact.ts"]
+  module_src_types_maximize_ts["src/types/maximize.ts"]
   module_src_types_package_manager_command_ts["src/types/package-manager-command.ts"]
   module_src_types_plan_execution_ts["src/types/plan-execution.ts"]
   module_src_types_plan_staging_ts["src/types/plan-staging.ts"]
@@ -282,6 +321,7 @@ graph LR
   module_src_types_public_ts["src/types/public.ts"]
   module_src_types_registry_ts["src/types/registry.ts"]
   module_src_types_release_order_ts["src/types/release-order.ts"]
+  module_src_types_resolution_ts["src/types/resolution.ts"]
   module_src_types_status_inventory_ts["src/types/status-inventory.ts"]
   module_src_types_status_project_ts["src/types/status-project.ts"]
   module_src_types_status_registry_ts["src/types/status-registry.ts"]
@@ -472,6 +512,8 @@ graph LR
   module_src_types_update_extension_ts --> export_ApmExtensionProjectWritePort
   export_ApmExtensionVerificationResult["ApmExtensionVerificationResult"]
   module_src_types_update_extension_ts --> export_ApmExtensionVerificationResult
+  export_ApmFailedTarget["ApmFailedTarget"]
+  module_src_types_maximize_ts --> export_ApmFailedTarget
   export_ApmInstallationState["ApmInstallationState"]
   module_src_types_status_ts --> export_ApmInstallationState
   export_ApmInstalledPackageEvidence["ApmInstalledPackageEvidence"]
@@ -485,6 +527,9 @@ graph LR
   export_ApmInstallRootInventory -.-> export_ApmLockfileEvidence
   export_ApmInstallRootInventory -.-> export_ApmPackageManagerEvidence
   export_ApmInstallRootInventory -.-> export_ApmStatusDiagnostic
+  export_ApmJointResolution["ApmJointResolution"]
+  module_src_types_resolution_ts --> export_ApmJointResolution
+  export_ApmJointResolution -.-> export_ApmResolutionConflict
   export_ApmJsonValue["ApmJsonValue"]
   module_src_types_update_protocol_ts --> export_ApmJsonValue
   export_ApmLockedDependencyEdge["ApmLockedDependencyEdge"]
@@ -494,6 +539,29 @@ graph LR
   export_ApmLockedPackageEvidence -.-> export_ApmLockedDependencyEdge
   export_ApmLockfileEvidence["ApmLockfileEvidence"]
   module_src_types_status_ts --> export_ApmLockfileEvidence
+  export_ApmMaximizeBlocker["ApmMaximizeBlocker"]
+  module_src_types_maximize_ts --> export_ApmMaximizeBlocker
+  export_ApmMaximizeInput["ApmMaximizeInput"]
+  module_src_types_maximize_ts --> export_ApmMaximizeInput
+  export_ApmMaximizeInput -.-> export_ApmApplyPermissions
+  export_ApmMaximizePorts["ApmMaximizePorts"]
+  module_src_types_maximize_ts --> export_ApmMaximizePorts
+  export_ApmMaximizePorts -.-> export_ApmApplyPermissions
+  export_ApmMaximizePorts -.-> export_ApmApplyResult
+  export_ApmMaximizePorts -.-> export_ApmFailedTarget
+  export_ApmMaximizePorts -.-> export_ApmMaximizeInput
+  export_ApmMaximizePorts -.-> export_ApmPackageDeclarationEvidence
+  export_ApmMaximizePorts -.-> export_ApmPlanResult
+  export_ApmMaximizePorts -.-> export_ApmReconcileResult
+  export_ApmMaximizePorts -.-> export_ApmVerifyResult
+  export_ApmMaximizeResult["ApmMaximizeResult"]
+  module_src_types_maximize_ts --> export_ApmMaximizeResult
+  export_ApmMaximizeResult -.-> export_ApmApplyResult
+  export_ApmMaximizeResult -.-> export_ApmMaximizeBlocker
+  export_ApmMaximizeResult -.-> export_ApmPackageHealth
+  export_ApmMaximizeResult -.-> export_ApmPlanResult
+  export_ApmMaximizeResult -.-> export_ApmReconcileResult
+  export_ApmMaximizeResult -.-> export_ApmVerifyResult
   export_ApmMergeDecision["ApmMergeDecision"]
   module_src_types_coordinate_updates_ts --> export_ApmMergeDecision
   export_ApmMigrationArtifactRole["ApmMigrationArtifactRole"]
@@ -580,17 +648,31 @@ graph LR
   module_src_types_update_protocol_ts --> export_ApmOtaEligibilityEffect
   export_ApmPackageAvailabilityEvidence["ApmPackageAvailabilityEvidence"]
   module_src_types_status_ts --> export_ApmPackageAvailabilityEvidence
+  export_ApmPackageDeclarationEvidence["ApmPackageDeclarationEvidence"]
+  module_src_types_maximize_ts --> export_ApmPackageDeclarationEvidence
+  export_ApmPackageDeclarationEvidence -.-> export_ApmDependencyKind
+  export_ApmPackageHealth["ApmPackageHealth"]
+  module_src_types_maximize_ts --> export_ApmPackageHealth
+  export_ApmPackageHealth -.-> export_ApmPackageHealthState
+  export_ApmPackageHealth -.-> export_ApmPackageUpdateLevel
+  export_ApmPackageHealthState["ApmPackageHealthState"]
+  module_src_types_maximize_ts --> export_ApmPackageHealthState
   export_ApmPackageManagerEvidence["ApmPackageManagerEvidence"]
   module_src_types_status_ts --> export_ApmPackageManagerEvidence
   export_ApmPackageManagerEvidence -.-> export_ApmPackageManagerName
   export_ApmPackageManagerName["ApmPackageManagerName"]
   module_src_types_status_ts --> export_ApmPackageManagerName
+  export_ApmPackageUpdateLevel["ApmPackageUpdateLevel"]
+  module_src_types_maximize_ts --> export_ApmPackageUpdateLevel
   export_ApmPackageUpdateMetadata["ApmPackageUpdateMetadata"]
   module_src_types_update_protocol_ts --> export_ApmPackageUpdateMetadata
   export_ApmPackageUpdateMetadataValidationResult["ApmPackageUpdateMetadataValidationResult"]
   module_src_types_update_validation_ts --> export_ApmPackageUpdateMetadataValidationResult
   export_ApmPackageUpdateMetadataValidationResult -.-> export_ApmPackageUpdateMetadata
   export_ApmPackageUpdateMetadataValidationResult -.-> export_ApmUpdateProtocolBlocker
+  export_ApmPackageVersionsPort["ApmPackageVersionsPort"]
+  module_src_types_resolution_ts --> export_ApmPackageVersionsPort
+  export_ApmPackageVersionsPort -.-> export_ApmRegistryPackageVersions
   export_ApmPlanArtifactIdentity["ApmPlanArtifactIdentity"]
   module_src_types_plan_ts --> export_ApmPlanArtifactIdentity
   export_ApmPlanBlocker["ApmPlanBlocker"]
@@ -618,6 +700,11 @@ graph LR
   export_ApmPlanInput -.-> export_ApmStatusResult
   export_ApmPlanInputFingerprint["ApmPlanInputFingerprint"]
   module_src_types_plan_ts --> export_ApmPlanInputFingerprint
+  export_ApmPlanMaximalSelectionPort["ApmPlanMaximalSelectionPort"]
+  module_src_types_plan_ts --> export_ApmPlanMaximalSelectionPort
+  export_ApmPlanMaximalSelectionPort -.-> export_ApmPlanPolicy
+  export_ApmPlanMaximalSelectionPort -.-> export_ApmPlanTargetSelectionResult
+  export_ApmPlanMaximalSelectionPort -.-> export_ApmStatusResult
   export_ApmPlanPackageSelection["ApmPlanPackageSelection"]
   module_src_types_plan_ts --> export_ApmPlanPackageSelection
   export_ApmPlanPackageSelection -.-> export_ApmPlanPackageSelector
@@ -628,13 +715,16 @@ graph LR
   module_src_types_plan_ts --> export_ApmPlanPolicy
   export_ApmPlanPolicy -.-> export_ApmPlanDependencyUpdateMode
   export_ApmPlanPolicy -.-> export_ApmPlanPackageSelection
+  export_ApmPlanPolicy -.-> export_ApmResolutionPolicy
   export_ApmPlanPolicyInput["ApmPlanPolicyInput"]
   module_src_types_plan_ts --> export_ApmPlanPolicyInput
   export_ApmPlanPolicyInput -.-> export_ApmPlanDependencyUpdateMode
   export_ApmPlanPolicyInput -.-> export_ApmPlanPackageSelection
+  export_ApmPlanPolicyInput -.-> export_ApmResolutionPolicy
   export_ApmPlanPorts["ApmPlanPorts"]
   module_src_types_plan_ts --> export_ApmPlanPorts
   export_ApmPlanPorts -.-> export_ApmPlanDigestPort
+  export_ApmPlanPorts -.-> export_ApmPlanMaximalSelectionPort
   export_ApmPlanPorts -.-> export_ApmPlanProtocolPort
   export_ApmPlanPorts -.-> export_ApmPlanResolutionPort
   export_ApmPlanProjectInput["ApmPlanProjectInput"]
@@ -674,6 +764,7 @@ graph LR
   export_ApmPlanResolutionPort -.-> export_ApmPlanResolutionResult
   export_ApmPlanResolutionRequest["ApmPlanResolutionRequest"]
   module_src_types_plan_ts --> export_ApmPlanResolutionRequest
+  export_ApmPlanResolutionRequest -.-> export_ApmLockedPackageEvidence
   export_ApmPlanResolutionRequest -.-> export_ApmPackageManagerName
   export_ApmPlanResolutionRequest -.-> export_ApmPlanDependencyTarget
   export_ApmPlanResolutionResult["ApmPlanResolutionResult"]
@@ -758,11 +849,16 @@ graph LR
   export_ApmPullState["ApmPullState"]
   module_src_types_coordinate_updates_ts --> export_ApmPullState
   export_ApmPullState -.-> export_ApmPullCheck
+  export_ApmReconcileResult["ApmReconcileResult"]
+  module_src_types_maximize_ts --> export_ApmReconcileResult
   export_ApmRegistryAvailabilityOptions["ApmRegistryAvailabilityOptions"]
   module_src_types_registry_ts --> export_ApmRegistryAvailabilityOptions
   export_ApmRegistryAvailabilityOptions -.-> export_ApmRegistryFetch
   export_ApmRegistryFetch["ApmRegistryFetch"]
   module_src_types_registry_ts --> export_ApmRegistryFetch
+  export_ApmRegistryPackageVersions["ApmRegistryPackageVersions"]
+  module_src_types_resolution_ts --> export_ApmRegistryPackageVersions
+  export_ApmRegistryPackageVersions -.-> export_ApmResolutionVersion
   export_ApmRegistryRequestOptions["ApmRegistryRequestOptions"]
   module_src_types_registry_ts --> export_ApmRegistryRequestOptions
   export_ApmRegistryRequestOptions -.-> export_ApmRegistryFetch
@@ -790,6 +886,23 @@ graph LR
   module_src_types_update_protocol_ts --> export_ApmReleaseRequirementEffectKind
   export_ApmReleaseStep["ApmReleaseStep"]
   module_src_types_release_order_ts --> export_ApmReleaseStep
+  export_ApmResolutionConflict["ApmResolutionConflict"]
+  module_src_types_resolution_ts --> export_ApmResolutionConflict
+  export_ApmResolutionDeclaration["ApmResolutionDeclaration"]
+  module_src_types_resolution_ts --> export_ApmResolutionDeclaration
+  export_ApmResolutionDeclaration -.-> export_ApmDependencyKind
+  export_ApmResolutionEnvironment["ApmResolutionEnvironment"]
+  module_src_types_resolution_ts --> export_ApmResolutionEnvironment
+  export_ApmResolutionPeer["ApmResolutionPeer"]
+  module_src_types_resolution_ts --> export_ApmResolutionPeer
+  export_ApmResolutionPolicy["ApmResolutionPolicy"]
+  module_src_types_resolution_ts --> export_ApmResolutionPolicy
+  export_ApmResolutionVariable["ApmResolutionVariable"]
+  module_src_types_resolution_ts --> export_ApmResolutionVariable
+  export_ApmResolutionVariable -.-> export_ApmResolutionVersion
+  export_ApmResolutionVersion["ApmResolutionVersion"]
+  module_src_types_resolution_ts --> export_ApmResolutionVersion
+  export_ApmResolutionVersion -.-> export_ApmResolutionPeer
   export_ApmStatusAvailabilityMode["ApmStatusAvailabilityMode"]
   module_src_types_status_ts --> export_ApmStatusAvailabilityMode
   export_ApmStatusAvailabilityPort["ApmStatusAvailabilityPort"]
@@ -987,9 +1100,24 @@ graph LR
   export_createSha256PlanDigestPort["createSha256PlanDigestPort"]
   module_src_features_plan_adapters_outbound_createSha256PlanDigestPort_ts --> export_createSha256PlanDigestPort
   export_createSha256PlanDigestPort -.-> export_ApmPlanDigestPort
+  export_evaluatePackageHealth["evaluatePackageHealth"]
+  module_src_features_maximize_domain_evaluatePackageHealth_ts --> export_evaluatePackageHealth
+  export_evaluatePackageHealth -.-> export_ApmFailedTarget
+  export_evaluatePackageHealth -.-> export_ApmPackageDeclarationEvidence
+  export_evaluatePackageHealth -.-> export_ApmPackageHealth
+  export_evaluatePackageHealth -.-> export_ApmPlanResult
   export_inspectDependencyInventoryAsync["inspectDependencyInventoryAsync"]
   module_src_features_status_adapters_outbound_inspectDependencyInventoryAsync_ts --> export_inspectDependencyInventoryAsync
   export_inspectDependencyInventoryAsync -.-> export_ApmDependencyInventory
+  export_maximizeDependenciesAsync["maximizeDependenciesAsync"]
+  module_src_features_maximize_application_maximizeDependenciesAsync_ts --> export_maximizeDependenciesAsync
+  export_maximizeDependenciesAsync -.-> export_ApmMaximizeInput
+  export_maximizeDependenciesAsync -.-> export_ApmMaximizePorts
+  export_maximizeDependenciesAsync -.-> export_ApmMaximizeResult
+  export_maximizeProjectAsync["maximizeProjectAsync"]
+  module_src_features_maximize_composition_maximizeProjectAsync_ts --> export_maximizeProjectAsync
+  export_maximizeProjectAsync -.-> export_ApmMaximizeInput
+  export_maximizeProjectAsync -.-> export_ApmMaximizeResult
   export_parseApmConfig["parseApmConfig"]
   module_src_features_config_domain_parseApmConfig_ts --> export_parseApmConfig
   export_parseApmConfig -.-> export_ApmConfig
