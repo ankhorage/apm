@@ -8,6 +8,7 @@ import type {
   ApmUpdateManifest,
 } from '../../../../types/update-repository.js';
 import { inspectApmProjectAsync } from '../../../status/adapters/outbound/inspectApmProjectAsync.js';
+import { listPublishedManifestPaths } from '../../domain/listPublishedManifestPaths.js';
 
 const SECTIONS = [
   ['dependencies', 'dependency'],
@@ -21,6 +22,7 @@ export async function readUpdateManifestsAsync(
   rootPath: string,
 ): Promise<readonly ApmUpdateManifest[]> {
   const inspection = await inspectApmProjectAsync(rootPath);
+  const publishedPaths = listPublishedManifestPaths(inspection);
   return Promise.all(
     inspection.packages.map(async ({ manifestPath }) => {
       const relativePath = path.relative(rootPath, path.resolve(rootPath, manifestPath));
@@ -30,7 +32,7 @@ export async function readUpdateManifestsAsync(
       if (!isRecord(manifest)) throw new Error(`Invalid package manifest: ${relativePath}`);
       return {
         manifestPath: relativePath,
-        isPrivate: manifest.private === true,
+        isPrivate: manifest.private === true || !publishedPaths.has(relativePath),
         ...(typeof manifest.name === 'string' ? { name: manifest.name } : {}),
         ...(typeof manifest.version === 'string' ? { version: manifest.version } : {}),
         declarations: toManifestDeclarations(new Map(Object.entries(manifest))),
