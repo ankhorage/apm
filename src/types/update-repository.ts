@@ -17,6 +17,7 @@ export interface ApmUpdateRepositoryInput {
 
 export interface ApmUpdateManifest {
   readonly declarations: readonly ApmUpdateDeclaration[];
+  /** Never published: declared private, or outside the root package and its workspaces. */
   readonly isPrivate: boolean;
   readonly manifestPath: string;
   readonly name?: string;
