@@ -2347,7 +2347,7 @@ Source: `src/types/update-protocol.ts:29:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:26:1`
+Source: `src/types/update-repository.ts:27:1`
 
 ### Members
 
@@ -2416,7 +2416,7 @@ Source: `src/types/update-validation.ts:73:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:41:1`
+Source: `src/types/update-repository.ts:42:1`
 
 ### Members
 
@@ -2533,7 +2533,7 @@ Source: `src/types/update-repository.ts:8:1`
 
 Kind: `type`
 Module: `src/types/update-repository.ts`
-Source: `src/types/update-repository.ts:46:1`
+Source: `src/types/update-repository.ts:47:1`
 
 ### Members
 
