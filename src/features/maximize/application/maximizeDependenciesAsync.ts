@@ -70,25 +70,39 @@ async function installAsync(
         evidence,
         reason: reason ?? id,
       }));
+    await recordAsync(plan, apply.operationId, blockers, ports);
     return { apply, verify, status: 'failed', blockers };
   }
   const reconcile = await ports.reconcileAsync(plan);
   const isReconciled = reconcile.state !== 'failed';
+  const conflicts = isReconciled
+    ? []
+    : [
+        {
+          code: 'maximize.reconcile-conflict',
+          evidence: reconcile.evidence,
+          reason: 'Owner reconciliation failed or contradicted the reviewed resolution.',
+        },
+      ];
+  if (!isReconciled) await recordAsync(plan, apply.operationId, conflicts, ports);
   return {
     apply,
     verify,
     reconcile,
     status: isReconciled ? 'updated' : 'failed',
-    blockers: isReconciled
-      ? []
-      : [
-          {
-            code: 'maximize.reconcile-conflict',
-            evidence: reconcile.evidence,
-            reason: 'Owner reconciliation failed or contradicted the reviewed resolution.',
-          },
-        ],
+    blockers: conflicts,
   };
+}
+
+/*** Keep the reason of a failed verification or reconciliation for later health reports. */
+function recordAsync(
+  { rootPath }: ApmMaximizeResult['plan'],
+  operationId: string,
+  blockers: readonly ApmMaximizeBlocker[],
+  ports: ApmMaximizePorts,
+): Promise<void> {
+  const reason = blockers.map((blocker) => blocker.reason).join(' ');
+  return ports.recordFailureAsync({ rootPath, operationId, reason });
 }
 
 /*** Keep the stable identity of plan, apply and verify blockers. */

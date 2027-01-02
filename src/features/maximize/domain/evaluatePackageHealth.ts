@@ -46,7 +46,7 @@ function evaluateDeclaration(
     (item) =>
       item.installRootId === installRootId &&
       item.name === name &&
-      isNewer(item.targetVersion, from),
+      !isSurpassed(item.targetVersion, from),
   );
   if (failure !== undefined) {
     return {
@@ -86,6 +86,11 @@ function describeBlocked(
         reason: 'The joint resolution of this project is incomplete.',
         evidence: blockers.map(({ code }) => code),
       };
+}
+
+/*** A failure stops mattering once the project runs something newer than the attempted target. */
+function isSurpassed(target: string, current: string | undefined): boolean {
+  return current !== undefined && valid(current) !== null && gt(current, target);
 }
 
 /*** Compare versions only when both are exact. */

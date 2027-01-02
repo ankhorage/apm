@@ -3,6 +3,7 @@ import { validRange } from 'semver';
 import type { ApmPlanDependencyTarget } from '../../../types/plan.js';
 import type { ApmResolutionDeclaration } from '../../../types/resolution.js';
 import type { ApmInstallRootInventory, ApmStatusResult } from '../../../types/status.js';
+import { selectionKey } from '../../resolution/domain/selectionKey.js';
 import { parseDependencyDeclaration } from '../../update/domain/parseDependencyDeclaration.js';
 import { rewriteDeclaredRange } from '../../update/domain/rewriteDeclaredRange.js';
 
@@ -46,6 +47,35 @@ export function listMaximalDeclarations(
   });
 }
 
+/*** Pin every declaration which does not move to the version the lockfile already selects. */
+export function buildHeldTargets(
+  installRootId: string,
+  declarations: readonly MaximalDeclaration[],
+  targets: readonly ApmPlanDependencyTarget[],
+): readonly ApmPlanDependencyTarget[] {
+  const moved = new Set(targets.map(({ ownerPath, name }) => `${ownerPath ?? ''}\0${name}`));
+  return declarations.flatMap((declaration): readonly ApmPlanDependencyTarget[] => {
+    const { lockedVersion, manifestPath, name, range } = declaration;
+    if (lockedVersion === undefined || moved.has(`${manifestPath}\0${name}`)) return [];
+    return [
+      {
+        installRootId,
+        packageId: declaration.packageId,
+        ownerPath: manifestPath,
+        name,
+        direct: true,
+        kind: declaration.kind,
+        currentRange: range,
+        currentVersion: lockedVersion,
+        targetVersion: lockedVersion,
+        targetRange: range,
+        source: 'compatible',
+        reason: 'Held at the locked version during the fresh resolution.',
+      },
+    ];
+  });
+}
+
 /*** Emit one target for every declaration whose range or locked version has to move. */
 export function buildMaximalTargets(
   installRootId: string,
@@ -53,7 +83,7 @@ export function buildMaximalTargets(
   versions: ReadonlyMap<string, string>,
 ): readonly ApmPlanDependencyTarget[] {
   return declarations.flatMap((declaration): readonly ApmPlanDependencyTarget[] => {
-    const targetVersion = versions.get(declaration.packageName);
+    const targetVersion = versions.get(selectionKey(declaration));
     if (targetVersion === undefined) return [];
     const targetRange = rewriteDeclaredRange({ ...declaration, allowed: '*' }, targetVersion);
     const { lockedVersion, range } = declaration;

@@ -15,6 +15,9 @@ export function withExplicitTargets(
         ({ installRootId, name }) => !overridden.has(`${installRootId}\0${name}`),
       ),
     ],
+    held: (maximal.held ?? []).filter(
+      ({ installRootId, name }) => !overridden.has(`${installRootId}\0${name}`),
+    ),
     blockers: [...maximal.blockers, ...explicit.blockers],
   };
 }

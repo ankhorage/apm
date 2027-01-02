@@ -6,6 +6,7 @@ import { verifyProjectAsync } from '../../verify/composition/verifyProjectAsync.
 import { listReconcilersAsync } from '../adapters/outbound/listReconcilersAsync.js';
 import { readFailedTargetsAsync } from '../adapters/outbound/readFailedTargetsAsync.js';
 import { reconcileProjectAsync } from '../adapters/outbound/reconcileProjectAsync.js';
+import { recordFailureAsync } from '../adapters/outbound/recordFailureAsync.js';
 import { maximizeDependenciesAsync } from '../application/maximizeDependenciesAsync.js';
 import { listDeclarationEvidence } from '../domain/listDeclarationEvidence.js';
 
@@ -24,6 +25,7 @@ export function maximizeProjectAsync(input: ApmMaximizeInput): Promise<ApmMaximi
       return { plan, declarations: listDeclarationEvidence(status) };
     },
     readFailedTargetsAsync,
+    recordFailureAsync,
     listReconcilersAsync,
     applyAsync: (plan, permissions) => applyProjectAsync({ mode: 'start', plan, permissions }),
     verifyAsync: (rootPath, operationId) => verifyProjectAsync({ rootPath, operationId }),

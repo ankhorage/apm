@@ -7,6 +7,7 @@ import type {
 import type { ApmUpdateCandidate, ApmUpdateManifest } from '../../../../types/update-repository.js';
 import { readExpoRangesAsync } from '../../../resolution/adapters/outbound/readExpoRangesAsync.js';
 import { resolveJointDependenciesAsync } from '../../../resolution/application/resolveJointDependenciesAsync.js';
+import { selectionKey } from '../../../resolution/domain/selectionKey.js';
 import { parseDependencyDeclaration } from '../../domain/parseDependencyDeclaration.js';
 
 export interface ResolveUpdateTargetsInput {
@@ -20,8 +21,9 @@ export interface ResolveUpdateTargetsInput {
 /***
  * Resolve all update candidates of one repository with the shared joint resolution.
  *
- * Unselected declarations stay where they are and constrain the candidates. Missing evidence or an
- * unsolvable combination fails the whole operation so it cannot be mistaken for being current.
+ * Unselected declarations stay where they are and constrain the candidates. Peer violations the
+ * repository already has never block an update. Missing candidate evidence, or a mandatory release
+ * which a package APM may not move rejects, fails the operation.
  */
 export async function resolveUpdateTargetsAsync({
   candidates,
@@ -47,10 +49,10 @@ export async function resolveUpdateTargetsAsync({
   const resolved = await resolveJointDependenciesAsync(
     {
       declarations,
-      environment: {
-        nodeVersion: process.versions.node,
-        ...(expoRanges === undefined ? {} : { expoRanges }),
-      },
+      // Bun does not enforce engines, so the updater does not newly restrict by them.
+      environment: expoRanges === undefined ? {} : { expoRanges },
+      holdUnmovable: true,
+      tolerateExisting: true,
       policy: { latestAnkhorage: true, repository },
       pinned: new Set(
         declarations
@@ -67,5 +69,5 @@ export async function resolveUpdateTargetsAsync({
         .join('\n'),
     );
   }
-  return candidates.map(({ packageName }) => resolved.versions.get(packageName));
+  return candidates.map((candidate) => resolved.versions.get(selectionKey(candidate)));
 }

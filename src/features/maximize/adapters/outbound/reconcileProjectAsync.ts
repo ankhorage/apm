@@ -1,43 +1,31 @@
-import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { pathExists } from '@ankhorage/utility/node/fs';
 
 import type { ApmReconcileResult } from '../../../../types/maximize.js';
 import type { ApmPlanResult } from '../../../../types/plan.js';
-import { readOptionalTextAsync } from '../../../plan/utils/readOptionalTextAsync.js';
 import { readUpdateManifestsAsync } from '../../../update/adapters/outbound/readUpdateManifestsAsync.js';
 import { runUpdateCommandAsync } from '../../../update/adapters/outbound/runUpdateCommandAsync.js';
 import { findDeclarationViolations } from '../../domain/findDeclarationViolations.js';
 
 import { DEVTOOLS_SYNC, listReconcilersAsync } from './listReconcilersAsync.js';
+import { snapshotProjectTreeAsync } from './snapshotProjectTreeAsync.js';
 
 /***
  * Run the installed Devtools sync and Expo fix, then hold them to the reviewed resolution.
  *
- * A command which fails, removes, lowers or rejects a reviewed declaration gets the manifests and
- * lockfile of the verified installation restored.
+ * A command which fails, removes, lowers or rejects a reviewed declaration gets every project file
+ * of the verified installation restored.
  */
 export async function reconcileProjectAsync(plan: ApmPlanResult): Promise<ApmReconcileResult> {
   const { rootPath, targets } = plan;
   const commands = await listReconcilersAsync(rootPath);
   if (commands.length === 0) return { state: 'skipped', evidence: [] };
-  const manager = (await pathExists(path.join(rootPath, 'package-lock.json'))) ? 'npm' : 'bun';
+  const manager = await selectManagerAsync(rootPath);
   const before = await readUpdateManifestsAsync(rootPath);
-  const snapshot = await Promise.all(
-    [...before.map(({ manifestPath }) => manifestPath), 'bun.lock', 'package-lock.json'].map(
-      async (file) => {
-        const filePath = path.join(rootPath, file);
-        return { filePath, content: await readOptionalTextAsync(filePath) };
-      },
-    ),
-  );
+  const snapshot = await snapshotProjectTreeAsync(rootPath);
   const restoreAsync = async (evidence: readonly string[]): Promise<ApmReconcileResult> => {
-    await Promise.all(
-      snapshot.map(async ({ filePath, content }) => {
-        if (content !== undefined) await writeFile(filePath, content, 'utf8');
-      }),
-    );
+    await snapshot.restoreAsync();
     await runUpdateCommandAsync(manager, ['install', '--ignore-scripts'], rootPath);
     return { state: 'failed', evidence };
   };
@@ -53,8 +41,16 @@ export async function reconcileProjectAsync(plan: ApmPlanResult): Promise<ApmRec
       ? await restoreAsync(violations)
       : { state: 'completed', evidence: commands };
   } catch (error) {
-    return restoreAsync([error instanceof Error ? error.message : String(error)]);
+    return await restoreAsync([error instanceof Error ? error.message : String(error)]);
+  } finally {
+    await snapshot.disposeAsync();
   }
+}
+
+/*** Reinstall with the manager which owns the lockfile. */
+async function selectManagerAsync(rootPath: string): Promise<'bun' | 'npm' | 'pnpm'> {
+  if (await pathExists(path.join(rootPath, 'package-lock.json'))) return 'npm';
+  return (await pathExists(path.join(rootPath, 'pnpm-lock.yaml'))) ? 'pnpm' : 'bun';
 }
 
 /*** Give a newly installed Devtools release its own second synchronization pass. */

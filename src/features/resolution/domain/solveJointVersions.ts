@@ -8,6 +8,8 @@ import type {
   ApmResolutionVersion,
 } from '../../../types/resolution.js';
 
+import { selectionKey } from './selectionKey.js';
+
 const DEFAULT_SEARCH_BUDGET = 20_000;
 
 /***
@@ -20,18 +22,21 @@ const DEFAULT_SEARCH_BUDGET = 20_000;
 export function solveJointVersions(
   variables: readonly ApmResolutionVariable[],
   budget: number = DEFAULT_SEARCH_BUDGET,
+  /** Accept peer violations which the current versions already have. */
+  tolerateExisting = false,
 ): ApmJointResolution {
   const ordered = [...variables].sort(
     (left, right) => rank(left.name) - rank(right.name) || (left.name < right.name ? -1 : 1),
   );
-  const search: SearchState = { remaining: budget };
+  const search: SearchState = { remaining: budget, tolerateExisting };
   const solution = assign(ordered, new Map(), search);
-  if (solution !== undefined) return { versions: solution, conflicts: [] };
+  if (solution !== undefined) return { versions: toSelections(ordered, solution), conflicts: [] };
   return { versions: new Map(), conflicts: [describeFailure(search)] };
 }
 
 interface SearchState {
   remaining: number;
+  readonly tolerateExisting: boolean;
   conflict?: { readonly evidence: readonly string[]; readonly name: string };
 }
 
@@ -50,7 +55,7 @@ function assign(
     const narrowed = rest.map((other) => narrow(other, variable, candidate, search));
     const solution = narrowed.some(({ versions }) => versions.length === 0)
       ? undefined
-      : assign(narrowed, new Map(selected).set(variable.name, candidate.version), search);
+      : assign(narrowed, new Map(selected).set(variableId(variable), candidate.version), search);
     return solution ?? tryVersion(index + 1);
   };
   return tryVersion(0);
@@ -64,7 +69,8 @@ function narrow(
   search: SearchState,
 ): ApmResolutionVariable {
   // Conflicts between two packages which may not move already exist and are not introduced here.
-  if (other.fixed && chosen.fixed) return other;
+  if ((other.fixed && chosen.fixed) || !isRelated(other, chosen)) return other;
+  if (search.tolerateExisting && isAlreadyViolated(chosen, other)) return other;
   const versions = other.versions.filter(
     (candidate) =>
       accepts(version, other.name, candidate.version) &&
@@ -80,6 +86,45 @@ function narrow(
     };
   }
   return { ...other, versions };
+}
+
+/*** Separate lines of one package only constrain declarations they share a manifest with. */
+function isRelated(left: ApmResolutionVariable, right: ApmResolutionVariable): boolean {
+  if (left.name === right.name) return false;
+  if (left.line === undefined && right.line === undefined) return true;
+  const own = new Set(left.manifestPaths);
+  return (right.manifestPaths ?? []).some((path) => own.has(path) || path === 'package.json');
+}
+
+/*** Detect a peer violation which exists before any update. */
+function isAlreadyViolated(left: ApmResolutionVariable, right: ApmResolutionVariable): boolean {
+  if (left.current === undefined || right.current === undefined) return false;
+  return (
+    !accepts(left.current, right.name, right.current.version) ||
+    !accepts(right.current, left.name, left.current.version)
+  );
+}
+
+/*** Identify one variable among the lines of a package. */
+function variableId({ name, line }: ApmResolutionVariable): string {
+  return line === undefined ? name : `${name}\0${line}`;
+}
+
+/*** Report the solution per manifest and package. */
+function toSelections(
+  variables: readonly ApmResolutionVariable[],
+  solution: ReadonlyMap<string, string>,
+): ReadonlyMap<string, string> {
+  return new Map(
+    variables.flatMap((variable) => {
+      const version = solution.get(variableId(variable));
+      if (version === undefined) return [];
+      return (variable.manifestPaths ?? []).map(
+        (manifestPath) =>
+          [selectionKey({ manifestPath, packageName: variable.name }), version] as const,
+      );
+    }),
+  );
 }
 
 /*** Read one declared peer requirement. */

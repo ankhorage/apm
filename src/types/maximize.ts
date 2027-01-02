@@ -82,6 +82,12 @@ export interface ApmMaximizePorts {
   readonly readFailedTargetsAsync: (rootPath: string) => Promise<readonly ApmFailedTarget[]>;
   /** Run the installed Devtools sync and Expo fix without letting them undo the reviewed targets. */
   readonly reconcileAsync: (plan: ApmPlanResult) => Promise<ApmReconcileResult>;
+  /** Persist a failure the apply journal does not cover. */
+  readonly recordFailureAsync: (input: {
+    readonly operationId: string;
+    readonly reason: string;
+    readonly rootPath: string;
+  }) => Promise<void>;
   readonly verifyAsync: (rootPath: string, operationId: string) => Promise<ApmVerifyResult>;
 }
 

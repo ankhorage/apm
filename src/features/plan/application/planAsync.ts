@@ -132,7 +132,12 @@ async function resolveDependencyIterationAsync(
   const statusBlockers = input.status.complete ? [] : [incompleteStatusBlocker(input)];
   const explicit = selectDependencyTargets(input.status, policy);
   const selected = maximal === undefined ? explicit : withExplicitTargets(maximal, explicit);
-  const requests = buildPlanResolutionRequests(input.status, policy, selected.targets);
+  const requests = buildPlanResolutionRequests(
+    input.status,
+    policy,
+    selected.targets,
+    selected.held,
+  );
   const preliminaryBlockers = [...statusBlockers, ...selected.blockers, ...requests.blockers];
   const resolutions =
     preliminaryBlockers.length === 0 ? await resolveAllAsync(requests.requests, ports) : [];

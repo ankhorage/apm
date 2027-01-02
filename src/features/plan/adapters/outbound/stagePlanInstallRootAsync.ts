@@ -119,7 +119,7 @@ function relativeWithinRoot(rootPath: string, candidate: string, allowRoot: bool
 
 /*** Recognize the lockfiles a fresh resolution replaces. */
 function isLockfile(relativePath: string): boolean {
-  return /(?:^|\/)(?:bun\.lock|package-lock\.json)$/u.test(relativePath);
+  return /(?:^|\/)(?:bun\.lock|package-lock\.json|pnpm-lock\.yaml)$/u.test(relativePath);
 }
 
 /*** Map the selected manager to the lockfile it is expected to create in staging. */

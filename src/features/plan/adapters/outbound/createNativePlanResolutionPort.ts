@@ -119,8 +119,12 @@ async function reconcileReviewedManifestsAsync(
   request: ApmPlanResolutionRequest,
   cwd: string,
 ): Promise<FailedCommand | undefined> {
-  if (!request.targets.some(({ direct }) => direct)) return undefined;
-  return runCommandsAsync([buildPackageManagerPlanReconciliationCommand(request.manager)], cwd);
+  const pinned = [...request.targets, ...(request.held ?? [])];
+  if (!pinned.some(({ direct }) => direct)) return undefined;
+  return runCommandsAsync(
+    [buildPackageManagerPlanReconciliationCommand(request.manager, request.freshResolution)],
+    cwd,
+  );
 }
 
 /*** Execute native resolver commands sequentially and return the first command failure with identity intact. */

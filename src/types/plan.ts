@@ -116,6 +116,8 @@ export interface ApmPlanDependencyTarget {
 export interface ApmPlanTargetSelectionResult {
   readonly blockers: readonly ApmPlanBlocker[];
   readonly targets: readonly ApmPlanDependencyTarget[];
+  /** Unchanged direct versions which a fresh maximal resolution must not move. */
+  readonly held?: readonly ApmPlanDependencyTarget[];
 }
 
 export interface ApmPlanFileChange {
@@ -156,6 +158,8 @@ export interface ApmPlanResolutionRequest {
   readonly targets: readonly ApmPlanDependencyTarget[];
   /** Resolve without the existing lockfile so it cannot cap transitive versions. */
   readonly freshResolution?: boolean;
+  /** Direct versions pinned while resolving; they are not update targets. */
+  readonly held?: readonly ApmPlanDependencyTarget[];
   readonly linker?: string;
   readonly lockfilePath?: string;
   readonly managerVersion?: string;

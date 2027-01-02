@@ -37,9 +37,10 @@ export interface ApmResolutionPolicy {
 }
 
 export interface ApmResolutionEnvironment {
-  readonly nodeVersion: string;
   /** Data-only Expo SDK compatibility ranges of the installed, trusted `expo` package. */
   readonly expoRanges?: Readonly<Record<string, string>>;
+  /** Omitted where the package manager does not enforce engines. */
+  readonly nodeVersion?: string;
 }
 
 export interface ApmResolutionVariable {
@@ -47,6 +48,11 @@ export interface ApmResolutionVariable {
   readonly fixed: boolean;
   readonly name: string;
   readonly versions: readonly ApmResolutionVersion[];
+  readonly current?: ApmResolutionVersion;
+  /** Present when workspaces must keep one package on separate compatibility lines. */
+  readonly line?: string;
+  /** Manifests whose declarations this variable decides. */
+  readonly manifestPaths?: readonly string[];
 }
 
 export interface ApmResolutionConflict {
@@ -58,7 +64,7 @@ export interface ApmResolutionConflict {
 
 export interface ApmJointResolution {
   readonly conflicts: readonly ApmResolutionConflict[];
-  /** Jointly selected version per registry package name; empty when conflicts exist. */
+  /** Jointly selected version per manifest and package; empty when conflicts exist. */
   readonly versions: ReadonlyMap<string, string>;
 }
 

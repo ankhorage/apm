@@ -1,4 +1,13 @@
-import { compare, gte, maxSatisfying, minVersion, prerelease, satisfies, valid } from 'semver';
+import {
+  compare,
+  gte,
+  maxSatisfying,
+  minVersion,
+  prerelease,
+  satisfies,
+  valid,
+  validRange,
+} from 'semver';
 
 import type {
   ApmRegistryPackageVersions,
@@ -18,6 +27,8 @@ export interface BuildResolutionVariableInput {
   readonly name: string;
   readonly policy: ApmResolutionPolicy;
   readonly published: ApmRegistryPackageVersions;
+  /** Hold a package with no admissible release instead of reporting a conflict. */
+  readonly holdUnmovable?: boolean;
   /** Keep the current version and only contribute its peer constraints. */
   readonly pinned?: boolean;
 }
@@ -47,13 +58,22 @@ export function buildResolutionVariable(
     ),
   ];
   const versions = published.versions
-    .filter((candidate) => isStableCandidate(candidate, published.latestVersion, floor))
+    .filter((candidate) =>
+      isStableCandidate(candidate, published.latestVersion, floor, isMandatory),
+    )
     .filter(({ version }) => !isMandatory || version === published.latestVersion)
     .filter(({ version }) => limits.every((range) => satisfies(version, range)))
     .filter(({ nodeEngine }) => satisfiesEngine(input.environment.nodeVersion, nodeEngine))
     .filter(({ version }) => !excluded.has(`${name}@${version}`))
     .sort((left, right) => compare(right.version, left.version));
-  if (versions.length > 0) return { name, fixed: false, versions };
+  // A prerelease with no newer stable release stays where it is instead of blocking the graph.
+  if (versions.length === 0 && (input.holdUnmovable === true || prerelease(floor) !== null)) {
+    return fixedVariable(input);
+  }
+  if (versions.length > 0) {
+    const current = fixedVariable(input)?.current;
+    return { name, fixed: false, versions, ...(current === undefined ? {} : { current }) };
+  }
   return {
     code: 'unsatisfiable',
     name,
@@ -100,7 +120,8 @@ function fixedVariable({
     );
   const current = locked?.lockedVersion ?? maxSatisfying(admitted, '*');
   const versions = published.versions.filter(({ version }) => version === current);
-  return versions.length === 0 ? undefined : { name, fixed: true, versions };
+  const [installed] = versions;
+  return installed === undefined ? undefined : { name, fixed: true, versions, current: installed };
 }
 
 /*** Accept stable, undeprecated releases between the current floor and the latest tag. */
@@ -108,13 +129,16 @@ function isStableCandidate(
   { version, deprecated }: ApmResolutionVersion,
   latestVersion: string | undefined,
   floor: string,
+  isMandatory: boolean,
 ): boolean {
   if (prerelease(version) !== null || !gte(version, floor)) return false;
   if (version === floor) return true;
-  return deprecated !== true && (latestVersion === undefined || gte(latestVersion, version));
+  const isWithdrawn = deprecated === true && !isMandatory;
+  return !isWithdrawn && (latestVersion === undefined || gte(latestVersion, version));
 }
 
 /*** Treat a missing or unparsable engine declaration as unrestricted. */
-function satisfiesEngine(nodeVersion: string, range: string | undefined): boolean {
-  return range === undefined || satisfies(nodeVersion, range) || minVersion(range) === null;
+function satisfiesEngine(nodeVersion: string | undefined, range: string | undefined): boolean {
+  if (nodeVersion === undefined || range === undefined) return true;
+  return validRange(range) === null || satisfies(nodeVersion, range);
 }

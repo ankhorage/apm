@@ -11,6 +11,7 @@ export function buildPlanResolutionRequests(
   status: ApmStatusResult,
   policy: ApmPlanPolicy,
   targets: readonly ApmPlanDependencyTarget[],
+  held: readonly ApmPlanDependencyTarget[] = [],
 ): {
   readonly blockers: readonly ApmPlanBlocker[];
   readonly requests: readonly ApmPlanResolutionRequest[];
@@ -21,11 +22,18 @@ export function buildPlanResolutionRequests(
   }>(
     (result, root) => {
       const rootTargets = targets.filter(({ installRootId }) => installRootId === root.id);
-      if (rootTargets.length === 0 && !needsInstallRepair(status, policy, root.id)) return result;
+      // A maximal plan re-resolves every root so the lockfile cannot cap transitive versions.
+      const isMaximal = policy.dependencyUpdates === 'maximal' && root.declarations.length > 0;
+      const isIdle = rootTargets.length === 0 && !needsInstallRepair(status, policy, root.id);
+      if (isIdle && !isMaximal) return result;
       const resolved = resolutionRequest(status, root, rootTargets);
       const request =
-        resolved !== undefined && policy.dependencyUpdates === 'maximal'
-          ? { ...resolved, freshResolution: true }
+        resolved !== undefined && isMaximal
+          ? {
+              ...resolved,
+              freshResolution: true,
+              held: held.filter(({ installRootId }) => installRootId === root.id),
+            }
           : resolved;
       return request === undefined
         ? {

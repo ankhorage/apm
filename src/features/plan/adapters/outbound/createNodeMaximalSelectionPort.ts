@@ -13,7 +13,11 @@ import type {
 import type { ApmInstallRootInventory, ApmStatusResult } from '../../../../types/status.js';
 import { readExpoRangesAsync } from '../../../resolution/adapters/outbound/readExpoRangesAsync.js';
 import { resolveJointDependenciesAsync } from '../../../resolution/application/resolveJointDependenciesAsync.js';
-import { buildMaximalTargets, listMaximalDeclarations } from '../../domain/buildMaximalTargets.js';
+import {
+  buildHeldTargets,
+  buildMaximalTargets,
+  listMaximalDeclarations,
+} from '../../domain/buildMaximalTargets.js';
 
 /*** Select jointly compatible maximal targets per install root from registry and Expo evidence. */
 export function createNodeMaximalSelectionPort(
@@ -28,6 +32,7 @@ export function createNodeMaximalSelectionPort(
       );
       return {
         targets: results.flatMap(({ targets }) => targets),
+        held: results.flatMap(({ held }) => held ?? []),
         blockers: results.flatMap(({ blockers }) => blockers),
       };
     },
@@ -44,26 +49,12 @@ async function selectRootAsync(
 ): Promise<ApmPlanTargetSelectionResult> {
   const declarations = listMaximalDeclarations(status, root);
   if (declarations.length === 0) return { targets: [], blockers: [] };
-  const manager = root.manager.name;
-  if (manager !== 'bun' && manager !== 'npm') {
-    return blocked(root, {
-      code: 'plan.maximal-unsupported-manager',
-      evidence: [manager ?? 'unknown'],
-      reason: 'Maximal resolution can verify peer constraints only for Bun and npm install roots.',
-    });
-  }
   const usesExpo = declarations.some(({ packageName }) => packageName === 'expo');
   const expoRanges = usesExpo
     ? await readExpoRangesAsync(path.resolve(status.rootPath, root.rootPath))
     : undefined;
-  if (usesExpo && expoRanges === undefined) {
-    return blocked(root, {
-      code: 'plan.maximal-expo-unknown',
-      evidence: ['node_modules/expo/bundledNativeModules.json'],
-      reason: 'The installed Expo SDK compatibility constraints are unavailable.',
-      nextAction: 'Install the project dependencies before planning maximal updates.',
-    });
-  }
+  const limitation = findRootLimitation(root, usesExpo && expoRanges === undefined);
+  if (limitation !== undefined) return blocked(root, limitation);
   const resolved = await resolveJointDependenciesAsync(
     {
       declarations,
@@ -81,7 +72,33 @@ async function selectRootAsync(
     declarations,
     resolved.versions,
   );
-  return { targets, blockers: resolved.conflicts.map((conflict) => toBlocker(root, conflict)) };
+  return {
+    targets,
+    held: buildHeldTargets(root.id, declarations, targets),
+    blockers: resolved.conflicts.map((conflict) => toBlocker(root, conflict)),
+  };
+}
+
+/*** Name why an install root cannot be resolved with complete evidence. */
+function findRootLimitation(
+  { manager: { name } }: ApmInstallRootInventory,
+  isExpoUnknown: boolean,
+): Omit<ApmPlanBlocker, 'scope'> | undefined {
+  if (name !== 'bun' && name !== 'npm' && name !== 'pnpm') {
+    return {
+      code: 'plan.maximal-unsupported-manager',
+      evidence: [name ?? 'unknown'],
+      reason:
+        'Maximal resolution can verify peer constraints only for Bun, npm and pnpm install roots.',
+    };
+  }
+  if (!isExpoUnknown) return undefined;
+  return {
+    code: 'plan.maximal-expo-unknown',
+    evidence: ['node_modules/expo/bundledNativeModules.json'],
+    reason: 'The installed Expo SDK compatibility constraints are unavailable.',
+    nextAction: 'Install the project dependencies before planning maximal updates.',
+  };
 }
 
 /*** Translate one resolution conflict into plan evidence. */

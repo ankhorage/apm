@@ -46,6 +46,7 @@ function ports(complete: boolean, failures: readonly ApmFailedTarget[] = []): Ap
   return {
     planAsync: () => Promise.resolve({ plan: plan(complete), declarations: [declaration] }),
     readFailedTargetsAsync: () => Promise.resolve(failures),
+    recordFailureAsync: unexpected,
     listReconcilersAsync: () => Promise.resolve(['./node_modules/.bin/expo install --fix']),
     applyAsync: unexpected,
     verifyAsync: unexpected,
