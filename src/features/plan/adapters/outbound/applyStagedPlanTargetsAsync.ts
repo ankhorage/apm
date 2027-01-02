@@ -13,7 +13,7 @@ export async function applyStagedPlanTargetsAsync(
   request: ApmPlanResolutionRequest,
   stage: ApmPlanStage,
 ): Promise<ReadonlyMap<string, string>> {
-  const byManifest = groupDirectTargets(request.targets);
+  const byManifest = groupDirectTargets([...request.targets, ...(request.held ?? [])]);
   await updateTargetManifestsAsync(request, stage, byManifest, applyTargetRange);
   const expectations = await readManifestExpectationsAsync(stage);
   await updateTargetManifestsAsync(request, stage, byManifest, applyTargetVersion);
@@ -57,7 +57,13 @@ function applyTargetRange(content: string, target: ApmPlanDependencyTarget): str
 
 /*** Pin one direct dependency to the reviewed exact target only inside disposable resolver staging. */
 function applyTargetVersion(content: string, target: ApmPlanDependencyTarget): string {
-  return applyTargetValue(content, target, target.targetVersion);
+  return applyTargetValue(content, target, exactTargetValue(target));
+}
+
+/*** Keep an npm alias pointing at its package while pinning the exact version. */
+function exactTargetValue({ targetRange, targetVersion }: ApmPlanDependencyTarget): string {
+  if (targetRange?.startsWith('npm:') !== true) return targetVersion;
+  return `${targetRange.slice(0, targetRange.lastIndexOf('@') + 1)}${targetVersion}`;
 }
 
 /*** Apply one dependency value using the declaration section already owned by status evidence. */

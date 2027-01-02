@@ -1,4 +1,5 @@
-type ApmOperation = 'apply' | 'config' | 'plan' | 'status' | 'update' | 'verify';
+type ApmOperation =
+  'apply' | 'config' | 'health' | 'maximize' | 'plan' | 'status' | 'update' | 'verify';
 
 export interface ApmCliContext {
   readonly cwd: string;

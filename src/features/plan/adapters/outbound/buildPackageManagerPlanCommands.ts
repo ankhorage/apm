@@ -7,10 +7,12 @@ import { buildPackageManagerPlanReconciliationCommand } from './buildPackageMana
 export function buildPackageManagerPlanCommands(
   request: ApmPlanResolutionRequest,
 ): readonly ApmPackageManagerPlanCommand[] {
-  const direct = request.targets.filter(({ direct }) => direct);
+  const isPinned = [...request.targets, ...(request.held ?? [])].some(({ direct }) => direct);
   const transitive = request.targets.filter(({ direct }) => !direct);
   const base =
-    direct.length === 0 ? [] : [buildPackageManagerPlanReconciliationCommand(request.manager)];
+    isPinned || request.freshResolution === true
+      ? [buildPackageManagerPlanReconciliationCommand(request.manager, request.freshResolution)]
+      : [];
   return [
     ...base,
     ...transitive.map((target) =>

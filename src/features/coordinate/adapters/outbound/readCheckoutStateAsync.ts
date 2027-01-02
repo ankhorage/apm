@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -5,9 +6,16 @@ import { isMissingPathError } from '@ankhorage/utility/node/fs';
 
 import type { ApmCoordinatedRepository } from '../../../../types/coordinate-updates.js';
 import type { ApmStatusAvailabilityPort } from '../../../../types/status.js';
-import type { ApmUpdateManifest, ApmUpdateSelector } from '../../../../types/update-repository.js';
+import type {
+  ApmUpdateEdit,
+  ApmUpdateManifest,
+  ApmUpdateSelector,
+} from '../../../../types/update-repository.js';
+import { createNpmPackageVersionsPort } from '../../../resolution/adapters/outbound/createNpmPackageVersionsPort.js';
 import { readUpdateManifestsAsync } from '../../../update/adapters/outbound/readUpdateManifestsAsync.js';
+import { resolveFreshLockfileAsync } from '../../../update/adapters/outbound/resolveFreshLockfileAsync.js';
 import { resolveUpdateTargetsAsync } from '../../../update/adapters/outbound/resolveUpdateTargetsAsync.js';
+import { runUpdateCommandAsync } from '../../../update/adapters/outbound/runUpdateCommandAsync.js';
 import { buildUpdateEdits } from '../../../update/domain/buildUpdateEdits.js';
 import { listReleaseImpactedPackages } from '../../../update/domain/listReleaseImpactedPackages.js';
 import { selectUpdateCandidates } from '../../../update/domain/selectUpdateCandidates.js';
@@ -34,11 +42,47 @@ export async function readCheckoutStateAsync({
 }: CheckoutStateInput): Promise<ApmCoordinatedRepository> {
   const revision = (await runGitAsync(['rev-parse', 'HEAD'], rootPath, accessToken)).trim();
   const manifests = await readUpdateManifestsAsync(rootPath);
+  const versions = createNpmPackageVersionsPort(rootPath, {
+    env: { ...process.env, GH_TOKEN: undefined, GITHUB_TOKEN: undefined },
+  });
+  const unreleased = await listUnreleasedAsync(rootPath, manifests, registry);
   const candidates = selectUpdateCandidates(repository, manifests, selector, propagated);
+  if (candidates.length > 0) await installExpoAsync(rootPath, manifests);
   const targets =
-    candidates.length === 0 ? [] : await resolveUpdateTargetsAsync(rootPath, registry, candidates);
+    candidates.length === 0
+      ? []
+      : await resolveUpdateTargetsAsync({
+          rootPath,
+          repository,
+          candidates,
+          manifests,
+          versions,
+        });
   const edits = buildUpdateEdits(candidates, targets);
-  const edited = manifests.map((manifest) => ({
+  // A repository which awaits its release only needs no new lock graph yet.
+  const isWave = selector.kind !== 'package' && candidates.length > 0 && unreleased.length === 0;
+  const lockfile = isWave
+    ? await resolveFreshLockfileAsync({ rootPath, candidates, targets, edits })
+    : undefined;
+  return {
+    repository,
+    revision,
+    packages: manifests.map((manifest) => ({ ...manifest, repository })),
+    edits,
+    ...(lockfile === undefined
+      ? {}
+      : { lockfileDigest: createHash('sha256').update(lockfile).digest('hex') }),
+    releases: listReleaseImpactedPackages(manifests, applyEdits(manifests, edits)),
+    unreleased,
+  };
+}
+
+/*** Describe the manifests as the edits would leave them. */
+function applyEdits(
+  manifests: readonly ApmUpdateManifest[],
+  edits: readonly ApmUpdateEdit[],
+): readonly ApmUpdateManifest[] {
+  return manifests.map((manifest) => ({
     ...manifest,
     declarations: manifest.declarations.map((declaration) => {
       const edit = edits.find(
@@ -50,14 +94,22 @@ export async function readCheckoutStateAsync({
       return edit === undefined ? declaration : { ...declaration, range: edit.targetRange };
     }),
   }));
-  return {
-    repository,
-    revision,
-    packages: manifests.map((manifest) => ({ ...manifest, repository })),
-    edits,
-    releases: listReleaseImpactedPackages(manifests, edited),
-    unreleased: await listUnreleasedAsync(rootPath, manifests, registry),
-  };
+}
+
+/*** Expo compatibility evidence is only readable from an installed checkout. */
+async function installExpoAsync(
+  rootPath: string,
+  manifests: readonly ApmUpdateManifest[],
+): Promise<void> {
+  const usesExpo = manifests.some(({ declarations }) =>
+    declarations.some(({ name }) => name === 'expo'),
+  );
+  if (!usesExpo) return;
+  await runUpdateCommandAsync(
+    'bun',
+    ['install', '--frozen-lockfile', '--ignore-scripts'],
+    rootPath,
+  );
 }
 
 /***

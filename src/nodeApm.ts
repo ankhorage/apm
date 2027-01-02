@@ -3,6 +3,8 @@ export {
   APM_STATUS_SUPPORT,
   applyAsync,
   coordinateUpdatesAsync,
+  evaluatePackageHealth,
+  maximizeDependenciesAsync,
   parseApmConfig,
   planAsync,
   planReleaseOrder,
@@ -19,6 +21,7 @@ export { createNodeApplyLockPort } from './features/apply/adapters/outbound/crea
 export { applyProjectAsync } from './features/apply/composition/applyProjectAsync.js';
 export { readApmConfigAsync } from './features/config/adapters/outbound/readApmConfigAsync.js';
 export { coordinateUpdatesProjectAsync } from './features/coordinate/composition/coordinateUpdatesProjectAsync.js';
+export { maximizeProjectAsync } from './features/maximize/composition/maximizeProjectAsync.js';
 export { createNativePlanResolutionPort } from './features/plan/adapters/outbound/createNativePlanResolutionPort.js';
 export { createSha256PlanDigestPort } from './features/plan/adapters/outbound/createSha256PlanDigestPort.js';
 export { planProjectAsync } from './features/plan/composition/planProjectAsync.js';

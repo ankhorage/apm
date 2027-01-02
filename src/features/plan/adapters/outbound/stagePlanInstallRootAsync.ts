@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -7,6 +7,8 @@ import { resolvePathWithinRoot, toPortablePath } from '@ankhorage/utility/node/p
 import type { ApmPlanStage, ApmPlanStageFile } from '../../../../types/plan-staging.js';
 import type { ApmPlanResolutionRequest } from '../../../../types/plan.js';
 import { readOptionalTextAsync } from '../../utils/readOptionalTextAsync.js';
+
+import { stageLocalReferencesAsync } from './stageLocalReferencesAsync.js';
 
 const CONFIG_FILES = [
   '.npmrc',
@@ -24,14 +26,29 @@ export async function stagePlanInstallRootAsync(
   const stageRoot = await mkdtemp(path.join(tmpdir(), 'ankhorage-apm-plan-'));
   const mutablePaths = mutableRelativePaths(request);
   const mutableFiles = await Promise.all(
-    mutablePaths.map((relativePath) =>
-      stageFileAsync(request.installRootPath, stageRoot, relativePath, 'mutable'),
-    ),
+    mutablePaths.map(async (relativePath) => {
+      const file = await stageFileAsync(
+        request.installRootPath,
+        stageRoot,
+        relativePath,
+        'mutable',
+      );
+      // The original content stays reviewable evidence while the resolver starts without it.
+      if (request.freshResolution === true && isLockfile(relativePath)) {
+        await rm(file.stagedPath, { force: true });
+      }
+      return file;
+    }),
   );
   const configurationFiles = await Promise.all(
     CONFIG_FILES.map((relativePath) =>
       stageOptionalFileAsync(request.installRootPath, stageRoot, relativePath, 'configuration'),
     ),
+  );
+  await stageLocalReferencesAsync(
+    request.installRootPath,
+    stageRoot,
+    mutablePaths.filter((relativePath) => relativePath.endsWith('package.json')),
   );
   return {
     rootPath: stageRoot,
@@ -105,6 +122,11 @@ function relativeWithinRoot(rootPath: string, candidate: string, allowRoot: bool
   if (relative === '' && allowRoot) return '';
   resolvePathWithinRoot(rootPath, relative);
   return toPortablePath(relative);
+}
+
+/*** Recognize the lockfiles a fresh resolution replaces. */
+function isLockfile(relativePath: string): boolean {
+  return /(?:^|\/)(?:bun\.lock|package-lock\.json|pnpm-lock\.yaml)$/u.test(relativePath);
 }
 
 /*** Map the selected manager to the lockfile it is expected to create in staging. */

@@ -15,6 +15,7 @@ import type { ApmStatusDiagnostic } from '../../../../types/status.js';
 import { runPackageManagerCommandAsync } from '../../../../utils/runPackageManagerCommandAsync.js';
 import { createFailedPlanResolution } from '../../domain/createFailedPlanResolution.js';
 import { createPlanResolutionEffects } from '../../domain/createPlanResolutionEffects.js';
+import { listUnjustifiedDowngrades } from '../../domain/listUnjustifiedDowngrades.js';
 
 import { applyStagedPlanTargetsAsync } from './applyStagedPlanTargetsAsync.js';
 import { buildPackageManagerPlanCommands } from './buildPackageManagerPlanCommands.js';
@@ -28,17 +29,23 @@ import { toPlanResolutionGraph } from './toPlanResolutionGraph.js';
 import { validateStagedPlanTargets } from './validateStagedPlanTargets.js';
 
 /*** Create the Node native package-manager resolution adapter used by headless project planning. */
-export function createNativePlanResolutionPort(): ApmPlanResolutionPort {
-  return { resolveAsync: resolveNativePlanAsync };
+export function createNativePlanResolutionPort(
+  /** Environment overrides of every resolver command, for example to withhold access tokens. */
+  options: { readonly env?: CommandEnvironment } = {},
+): ApmPlanResolutionPort {
+  return { resolveAsync: (request) => resolveNativePlanAsync(request, options.env ?? {}) };
 }
+
+type CommandEnvironment = Readonly<Record<string, string | undefined>>;
 
 /*** Own disposable staging lifecycle independently from native resolution semantics. */
 async function resolveNativePlanAsync(
   request: ApmPlanResolutionRequest,
+  env: CommandEnvironment,
 ): Promise<ApmPlanResolutionResult> {
   const stage = await stagePlanInstallRootAsync(request);
   try {
-    return await resolveStagedPlanAsync(request, stage);
+    return await resolveStagedPlanAsync(request, stage, env);
   } finally {
     await rm(stage.rootPath, { recursive: true, force: true });
   }
@@ -48,22 +55,27 @@ async function resolveNativePlanAsync(
 async function resolveStagedPlanAsync(
   request: ApmPlanResolutionRequest,
   stage: ApmPlanStage,
+  env: CommandEnvironment,
 ): Promise<ApmPlanResolutionResult> {
   const manifestExpectations = await applyStagedPlanTargetsAsync(request, stage);
   const versionResult = await runPackageManagerCommandAsync(
     { executable: request.manager, args: ['--version'] },
     stage.rootPath,
-    { lifecycleScripts: false },
+    { lifecycleScripts: false, env },
   );
   if (versionResult.exitCode !== 0) {
     return createFailedPlanResolution(request, [
       toPlanCommandFailureBlocker(request, versionCommand(request), versionResult),
     ]);
   }
-  const failed = await runCommandsAsync(buildPackageManagerPlanCommands(request), stage.rootPath);
+  const failed = await runCommandsAsync(
+    buildPackageManagerPlanCommands(request),
+    stage.rootPath,
+    env,
+  );
   if (failed !== undefined) return commandFailureResolution(request, failed);
   await restoreStagedPlanManifestExpectationsAsync(stage, manifestExpectations);
-  const reconciliationFailure = await reconcileReviewedManifestsAsync(request, stage.rootPath);
+  const reconciliationFailure = await reconcileReviewedManifestsAsync(request, stage.rootPath, env);
   if (reconciliationFailure !== undefined) {
     return commandFailureResolution(request, reconciliationFailure);
   }
@@ -90,6 +102,9 @@ async function finalizeStagedResolutionAsync(
   const graph = toPlanResolutionGraph(root, request.installRootId);
   const blockers = [
     ...validateStagedPlanTargets(request, root),
+    ...(request.previousPackages === undefined
+      ? []
+      : listUnjustifiedDowngrades(request.previousPackages, root.lockedPackages)),
     ...fileChanges.blockers,
     ...graph.blockers,
   ];
@@ -118,21 +133,31 @@ interface FailedCommand {
 async function reconcileReviewedManifestsAsync(
   request: ApmPlanResolutionRequest,
   cwd: string,
+  env: CommandEnvironment,
 ): Promise<FailedCommand | undefined> {
-  if (!request.targets.some(({ direct }) => direct)) return undefined;
-  return runCommandsAsync([buildPackageManagerPlanReconciliationCommand(request.manager)], cwd);
+  const pinned = [...request.targets, ...(request.held ?? [])];
+  if (!pinned.some(({ direct }) => direct)) return undefined;
+  return runCommandsAsync(
+    [buildPackageManagerPlanReconciliationCommand(request.manager, request.freshResolution)],
+    cwd,
+    env,
+  );
 }
 
 /*** Execute native resolver commands sequentially and return the first command failure with identity intact. */
 async function runCommandsAsync(
   commands: readonly ApmPackageManagerPlanCommand[],
   cwd: string,
+  env: CommandEnvironment,
 ): Promise<FailedCommand | undefined> {
   const [command, ...remaining] = commands;
   if (command === undefined) return undefined;
-  const result = await runPackageManagerCommandAsync(command, cwd, { lifecycleScripts: false });
+  const result = await runPackageManagerCommandAsync(command, cwd, {
+    lifecycleScripts: false,
+    env,
+  });
   if (result.exitCode !== 0) return { command, result };
-  return runCommandsAsync(remaining, cwd);
+  return runCommandsAsync(remaining, cwd, env);
 }
 
 /*** Convert one failed native command into a bounded incomplete resolution. */

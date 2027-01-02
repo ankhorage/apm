@@ -26,7 +26,8 @@ export function planCoordinationRound({
   failed,
 }: RoundInput): ApmCoordinationRound {
   const pending = repositories.filter(
-    ({ edits, unreleased }) => edits.length > 0 || unreleased.length > 0,
+    ({ edits, lockfileDigest, unreleased }) =>
+      edits.length > 0 || lockfileDigest !== undefined || unreleased.length > 0,
   );
   const order = planReleaseOrder({
     packages: repositories.flatMap(({ packages }) => packages),

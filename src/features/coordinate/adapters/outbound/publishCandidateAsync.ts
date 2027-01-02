@@ -33,9 +33,9 @@ interface PublishInput {
  */
 export async function publishCandidateAsync(input: PublishInput): Promise<ApmCandidatePull> {
   const { accessToken, state } = input;
-  const { repository, revision, edits } = state;
+  const { repository, revision, edits, lockfileDigest } = state;
   const fingerprint = createHash('sha256')
-    .update(JSON.stringify([revision, edits]))
+    .update(JSON.stringify([revision, edits, lockfileDigest]))
     .digest('hex');
   const tip = await readBranchTipAsync(accessToken, repository);
   if (tip !== undefined && !tip.message.includes(TRAILER)) {
@@ -132,7 +132,7 @@ async function readViewerAsync(accessToken: string): Promise<string> {
 /*** Reuse the open pull request of the candidate branch or open it. */
 async function ensurePullAsync(
   accessToken: string,
-  { repository, edits }: ApmCoordinatedRepository,
+  { repository, edits, lockfileDigest }: ApmCoordinatedRepository,
 ): Promise<number> {
   const [owner] = repository.split('/');
   const path = `/repos/${repository}/pulls`;
@@ -152,9 +152,12 @@ async function ensurePullAsync(
       title: TITLE,
       head: BRANCH,
       base: isRecord(repositoryValue) ? repositoryValue.default_branch : undefined,
-      body: edits
-        .map(({ name, range, targetRange }) => `- \`${name}\`: \`${range}\` → \`${targetRange}\``)
-        .join('\n'),
+      body: [
+        ...edits.map(
+          ({ name, range, targetRange }) => `- \`${name}\`: \`${range}\` → \`${targetRange}\``,
+        ),
+        ...(lockfileDigest === undefined ? [] : ['- Resolved `bun.lock` anew.']),
+      ].join('\n'),
     },
   });
   if (!isRecord(created) || typeof created.number !== 'number') {

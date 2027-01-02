@@ -7,6 +7,7 @@ import type {
   ApmPlanResolutionRequest,
   ApmPlanResolutionResult,
   ApmPlanResult,
+  ApmPlanTargetSelectionResult,
 } from '../../../types/plan.js';
 import type { ApmReleaseEffect } from '../../../types/update-protocol.js';
 import { buildPlanCore } from '../domain/buildPlanCore.js';
@@ -19,6 +20,9 @@ import { mergePlanSelections } from '../domain/mergePlanSelections.js';
 import { normalizePlanPolicy } from '../domain/normalizePlanPolicy.js';
 import { orderPlanSteps } from '../domain/orderPlanSteps.js';
 import { selectDependencyTargets } from '../domain/selectDependencyTargets.js';
+import { withExplicitTargets } from '../domain/withExplicitTargets.js';
+
+import { runMaximalAttemptsAsync } from './runMaximalAttemptsAsync.js';
 
 /*** Build one serializable reproducible update plan without mutating the inspected project. */
 export async function planAsync(input: ApmPlanInput, ports: ApmPlanPorts): Promise<ApmPlanResult> {
@@ -61,7 +65,17 @@ async function buildPlanEvidenceAsync(
   inputFingerprint: ApmPlanInputFingerprint,
   ports: ApmPlanPorts,
 ): Promise<PlanEvidence> {
-  return runPlanIterationAsync(input, policy, policy, inputFingerprint, ports, 1);
+  if (policy.dependencyUpdates !== 'maximal') {
+    return runPlanIterationAsync(input, policy, policy, inputFingerprint, ports, 1);
+  }
+  return runMaximalAttemptsAsync({
+    policy,
+    ports,
+    status: input.status,
+    resolveAsync: (selection) =>
+      runPlanIterationAsync(input, policy, policy, inputFingerprint, ports, 1, selection),
+    block: (evidence, blockers) => ({ ...evidence, effects: [], steps: [], blockers }),
+  });
 }
 
 /*** Run one native/protocol planning iteration and either converge, block, or request another pass. */
@@ -72,8 +86,9 @@ async function runPlanIterationAsync(
   inputFingerprint: ApmPlanInputFingerprint,
   ports: ApmPlanPorts,
   iteration: number,
+  maximal?: ApmPlanTargetSelectionResult,
 ): Promise<PlanEvidence> {
-  const dependency = await resolveDependencyIterationAsync(input, workingPolicy, ports);
+  const dependency = await resolveDependencyIterationAsync(input, workingPolicy, ports, maximal);
   if (dependency.blockers.length > 0) {
     return blockedEvidence(dependency, EMPTY_PROTOCOL_RESULT, dependency.blockers);
   }
@@ -103,6 +118,7 @@ async function runPlanIterationAsync(
     inputFingerprint,
     ports,
     iteration + 1,
+    maximal,
   );
 }
 
@@ -111,10 +127,17 @@ async function resolveDependencyIterationAsync(
   input: ApmPlanInput,
   policy: ReturnType<typeof normalizePlanPolicy>,
   ports: ApmPlanPorts,
+  maximal?: ApmPlanTargetSelectionResult,
 ): Promise<DependencyIterationEvidence> {
   const statusBlockers = input.status.complete ? [] : [incompleteStatusBlocker(input)];
-  const selected = selectDependencyTargets(input.status, policy);
-  const requests = buildPlanResolutionRequests(input.status, policy, selected.targets);
+  const explicit = selectDependencyTargets(input.status, policy);
+  const selected = maximal === undefined ? explicit : withExplicitTargets(maximal, explicit);
+  const requests = buildPlanResolutionRequests(
+    input.status,
+    policy,
+    selected.targets,
+    selected.held,
+  );
   const preliminaryBlockers = [...statusBlockers, ...selected.blockers, ...requests.blockers];
   const resolutions =
     preliminaryBlockers.length === 0 ? await resolveAllAsync(requests.requests, ports) : [];

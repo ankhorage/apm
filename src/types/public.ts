@@ -3,6 +3,7 @@ export type * from './apply-project.js';
 export type * from './apply.js';
 export type * from './coordinate-updates.js';
 export type * from './extension-artifact.js';
+export type * from './maximize.js';
 export type * from './plan-execution.js';
 export type * from './plan.js';
 export type {
@@ -11,6 +12,7 @@ export type {
   ApmRegistryRequestOptions,
 } from './registry.js';
 export type * from './release-order.js';
+export type * from './resolution.js';
 export type * from './status-project.js';
 export type {
   ApmAvailabilityEvidence,

@@ -170,6 +170,36 @@
         },
         "label": "Update managed repositories",
         "description": "Update dependencies across the managed repositories and verify their releases."
+      },
+      {
+        "id": "apm.health",
+        "owner": "@ankhorage/apm",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Report project package health",
+        "description": "Report direct package states and the maximal compatible targets without mutating the project."
+      },
+      {
+        "id": "apm.maximize",
+        "owner": "@ankhorage/apm",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Maximize project dependencies",
+        "description": "Install and verify the maximal compatible dependency configuration of a project in one step."
       }
     ]
   },
@@ -195,10 +225,10 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/contracts": "^31.17.1",
+    "@ankhorage/contracts": "^31.18.0",
     "@ankhorage/project-detector": "^0.3.7",
     "@ankhorage/repository": "^0.15.44",
-    "@ankhorage/utility": "^1.15.3",
+    "@ankhorage/utility": "^1.16.0",
     "jsonc-parser": "^3.3.1",
     "semver": "^7.8.6",
     "yaml": "^2.9.1"
@@ -214,7 +244,7 @@
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.70",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/devtools": "^4.0.91",
+    "@ankhorage/devtools": "^4.0.92",
     "@ankhorage/paradox": "^0.7.8",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",

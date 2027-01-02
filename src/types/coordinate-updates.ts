@@ -18,6 +18,8 @@ export interface ApmCoordinatedRepository {
   readonly revision: string;
   /** Publishable packages whose release from the default branch is not yet published. */
   readonly unreleased: readonly string[];
+  /** Present when a fresh maximal resolution would change the lockfile. */
+  readonly lockfileDigest?: string;
 }
 
 /** The single grouped dependency pull request of one repository. */
