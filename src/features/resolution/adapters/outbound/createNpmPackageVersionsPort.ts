@@ -81,11 +81,13 @@ function parsePeers(
   manifest: Readonly<Record<string, unknown>>,
 ): Readonly<Record<string, ApmResolutionPeer>> {
   if (!isRecord(manifest.peerDependencies)) return {};
-  const meta = isRecord(manifest.peerDependenciesMeta) ? manifest.peerDependenciesMeta : {};
+  const meta = new Map(
+    isRecord(manifest.peerDependenciesMeta) ? Object.entries(manifest.peerDependenciesMeta) : [],
+  );
   return Object.fromEntries(
     Object.entries(manifest.peerDependencies).flatMap(([peer, range]) => {
       if (typeof range !== 'string') return [];
-      const marker = meta[peer];
+      const marker = meta.get(peer);
       return [[peer, { range, optional: isRecord(marker) && marker.optional === true }]];
     }),
   );

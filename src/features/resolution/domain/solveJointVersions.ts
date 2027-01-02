@@ -3,6 +3,7 @@ import { satisfies } from 'semver';
 import type {
   ApmJointResolution,
   ApmResolutionConflict,
+  ApmResolutionPeer,
   ApmResolutionVariable,
   ApmResolutionVersion,
 } from '../../../types/resolution.js';
@@ -81,9 +82,14 @@ function narrow(
   return { ...other, versions };
 }
 
+/*** Read one declared peer requirement. */
+function findPeer({ peers }: ApmResolutionVersion, name: string): ApmResolutionPeer | undefined {
+  return Object.entries(peers).find(([peerName]) => peerName === name)?.[1];
+}
+
 /*** Check one declared peer requirement against a selected version. */
 function accepts(version: ApmResolutionVersion, peerName: string, peerVersion: string): boolean {
-  const peer = version.peers[peerName];
+  const peer = findPeer(version, peerName);
   return peer === undefined || satisfies(peerVersion, peer.range, { includePrerelease: true });
 }
 
@@ -93,11 +99,11 @@ function conflictRanges(
   version: ApmResolutionVersion,
   other: ApmResolutionVariable,
 ): readonly string[] {
-  const required = version.peers[other.name];
+  const required = findPeer(version, other.name);
   return [
     ...(required === undefined ? [] : [`requires ${other.name}@${required.range}`]),
     ...other.versions.slice(0, 3).flatMap((candidate) => {
-      const peer = candidate.peers[chosenName];
+      const peer = findPeer(candidate, chosenName);
       return peer === undefined
         ? []
         : [`${other.name}@${candidate.version} requires ${chosenName}@${peer.range}`];

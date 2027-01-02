@@ -42,9 +42,9 @@ export function buildResolutionVariable(
   const isMandatory = input.policy.latestAnkhorage && name.startsWith('@ankhorage/');
   const limits = [
     ...ranges.filter((range) => range !== undefined),
-    ...(input.environment.expoRanges?.[name] === undefined
-      ? []
-      : [input.environment.expoRanges[name]]),
+    ...Object.entries(input.environment.expoRanges ?? {}).flatMap(([expoName, range]) =>
+      expoName === name ? [range] : [],
+    ),
   ];
   const versions = published.versions
     .filter((candidate) => isStableCandidate(candidate, published.latestVersion, floor))
